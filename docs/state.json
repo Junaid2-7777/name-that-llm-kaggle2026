@@ -24,7 +24,7 @@
     "selected_versions": []
   },
   "last_check": {
-    "observed_at_utc": "2026-12-18T23:33Z",
+    "observed_at_utc": "2026-12-18T23:48Z",
     "attempts_on_utc_date": 5,
     "latest_submitted_version": 19,
     "scoring_in_progress": [19],
@@ -134,6 +134,21 @@
     "free_kaggle_gpu": true,
     "submission": true,
     "authorized_attempts_per_day": 5
+  },
+  "synthetic_pilot": {
+    "run_id": "synthetic-flash-01",
+    "scope": "private_score_improvement",
+    "one_time_limits_usd": {"gemini": 10, "adaption": 300},
+    "collection_closed_utc": "2026-12-18T23:45:06Z",
+    "original_questions_with_eligible_answers": 164,
+    "training_rows": 181,
+    "held_out_rows": 57,
+    "decision": "stop_collection_no_reliable_gain",
+    "style_mixed_change_vs_unmodified_readers": 0.00006221789643974138,
+    "style_mixed_change_interval_95": [-0.0007479412791290081, 0.0009194055016121962],
+    "scoring_model_changed": false,
+    "submitted": false,
+    "evidence": "evidence/synthetic.md"
   },
   "routes": {
     "agent_instructions": "AGENTS.md",

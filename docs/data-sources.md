@@ -33,6 +33,8 @@ A fit means a private training experiment. Evaluation uses frozen models. An aud
 | Release | Terms | Coverage and use |
 |---|---|---|
 | [Kaggle competition](https://www.kaggle.com/competitions/name-that-llm/data) | [Competition rules](reference/competition.md) | Official training and validation, 150 prompt groups. Preview rows only for output checks. |
+| [Private Flash pilot](evidence/synthetic.md), Google AI Studio, December 18 | [Gemini terms](https://aistudio.google.com/docs/terms) | 40 screened 3.6 Flash and 48 screened 3.8 Flash answers. Fitted 34 and 36 respectively. No new 3.7 labels. |
+| [Private Flash pilot](evidence/synthetic.md), Adaption, December 18 | [Adaption terms](https://adaptionlabs.ai/terms-of-service) | 150 screened GLM 5.3 Flash answers. Fitted 111. Eight other models probed once each and excluded. Shared original questions with the Google collection. |
 | [crtproduction/name-that-llm-open-pool](https://www.kaggle.com/datasets/crtproduction/name-that-llm-open-pool/versions/25) | BY-SA | 482,593 responses. [Screen and training](evidence/open-pool.md). Kaggle dataset version 25 carries internal release v23. See [contributors](#open-pool-contributors). |
 | [alisheryusufov/name-that-llm-13k-api-responses-with-provenance](https://www.kaggle.com/datasets/alisheryusufov/name-that-llm-13k-api-responses-with-provenance/versions/1) | BY and WordNet | 13,141 rows. [CPU fits](evidence/cpu-01.md) and matched diagnostics. |
 | [kaanefekeles/ntl-claude-api-generations](https://www.kaggle.com/datasets/kaanefekeles/ntl-claude-api-generations/versions/1) | CC0 | 24,153 Claude generations. [Panel checks](evidence/panels.md) and specialist tests. |
@@ -104,7 +106,7 @@ These sources provide weights, precomputed features or code. They are tracked se
 
 - [Milleo](https://huggingface.co/datasets/Milleo/namethatllm-combined-pool), [HALO](https://huggingface.co/datasets/sangramrout/name-that-llm-halo-train), [HLDKNotFound](https://huggingface.co/datasets/HLDKNotFound/name-that-llm-dataset), [Halley1812](https://huggingface.co/datasets/halley1812/name-that-llm-artifacts), [Kevlar](https://huggingface.co/datasets/kevlar-ethereal-SOTA/name-that-llm-train-eval), [Oleg](https://www.kaggle.com/datasets/olegzholobov/name-that-llm-response-corpus) and [Ppujari](https://www.kaggle.com/datasets/ppujari/name-that-llm-model-attribution-extra) lack confirmed independent, rights-cleared additions. [Review notes](evidence/more-sources.md#other-sources-checked).
 - [Mercity stories](https://huggingface.co/datasets/Mercity/kimi-k3-story-corpus-embeddings), [GLM chat distill](https://huggingface.co/datasets/best-distill/glm-5.3-flash-distillation-chat) and [r0b0tlab](https://huggingface.co/datasets/r0b0tlab/qwen3.8-max-glm5.2-kimi-k3-distillation) have unsettled terms or mixed identities. [Fable mirrors](https://huggingface.co/datasets/Crownelius/Complete-FABLE.5-traces-2M) mix versions and harnesses. [MARGO](https://huggingface.co/datasets/gurneetgill/MARGO) has noncommercial terms.
-- [Tietoarc](https://www.tietoarc.com/en/tos/) restricts mining. [Adaption](https://docs.adaptionlabs.ai/inference-stacks/models) remains an unspent generation option. No API-generated corpus was obtained from that service.
+- [Tietoarc](https://www.tietoarc.com/en/tos/) restricts mining. See [direct sources](#direct-sources) for the private API trials.
 
 ## Open Pool contributors
 

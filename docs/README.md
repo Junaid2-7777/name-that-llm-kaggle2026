@@ -26,6 +26,7 @@ Read only the row relevant to the decision. Dates, data sources and evaluation m
 | Reconstruct the shared pipeline | [41 inputs, rights and workarounds](evidence/inputs.md) | [Exact .752 versions](reference/public-evidence.md#the-exact-0752-versions) |
 | Revisit the fallback encoder and first four readers | [Training and reader validation](evidence/gpu-validation.md) | [Assignment risks](winning/joint-inference.md) |
 | Track data and pending requests | [Dataset register](data-sources.md) | [Transfer tests](evidence/more-sources.md) |
+| Decide whether to generate more answers | [Synthetic pilot](evidence/synthetic.md) | [Errors on sparse groups](evidence/kaggle.md#sparse-reader-results) |
 | Resume Open Pool training | [Screening and transfer](evidence/open-pool.md) | [Source history](reference/public-evidence.md#how-uneven-is-the-pool) |
 | Resume local training | [Encoder results and limitations](evidence/encoder.md) | [CPU control and transfer pilots](evidence/cpu-01.md) · [Compute](plan.md#api-keys-and-compute) |
 | Understand the public ranking | [Standings](evidence/leaderboard.md) | [What leaders disclosed](evidence/leader-evidence.md) |
