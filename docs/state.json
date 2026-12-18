@@ -15,9 +15,9 @@
   },
   "verified_team_results": {
     "best_public": {
-      "balanced_accuracy": 0.642,
-      "version": "NTL Calibrated Qwen ensemble v1",
-      "observed_at_utc": "2026-12-18T13:15Z",
+      "balanced_accuracy": 0.679,
+      "version": "NTL Extended model validation v4",
+      "observed_at_utc": "2026-12-18T15:45Z",
       "evidence": "evidence/kaggle.md#team-submissions"
     },
     "final_private": null,
@@ -105,7 +105,7 @@
       "evaluation.md#validation-protocol",
       "reference/competition.md#notebook-submission-checklist"
     ],
-    "deliverable": "Check remaining attempts after run 1, support a better transferable model and verify the minimum within quota"
+    "deliverable": "Check remaining attempts after run 2, support a better transferable model and verify the minimum within quota"
   },
   "constraints": {
     "tracked_scope": "docs/",

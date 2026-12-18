@@ -7,13 +7,15 @@ Check [team submissions](https://www.kaggle.com/competitions/name-that-llm/submi
 | Attempt | Private notebook and version | Status | Public balanced accuracy | Quota before | Manual selection |
 |---|---|---|---:|---:|---|
 | 1 | NTL Calibrated Qwen ensemble v1 | Succeeded by 13:15 | 0.642 | 5 | None |
-| 2 | NTL Extended model validation v4 | Running at 15:22 | Pending | 4 | None |
-| 3 | NTL Extended model validation v7 | Running at 15:22 | Pending | 3 | None |
-| 4 | NTL Extended model validation v11 | Running at 15:22 | Pending | 2 | None |
+| 2 | NTL Extended model validation v4 | Succeeded by 15:45 | 0.679 | 4 | None |
+| 3 | NTL Extended model validation v7 | Running at 15:45 | Pending | 3 | None |
+| 4 | NTL Extended model validation v11 | Running at 15:45 | Pending | 2 | None |
 
 The first offline preview on two T4 cards completed the [four readers](gpu-validation.md) and validated a three-row Parquet file against the preview IDs. The inference script took 190.5 seconds. Correlations between the three stage-one readers and published training log scores on 54 diagnostic passages were 0.96892, 0.97281 and 0.99995. The fourth reader uses full training weights for prediction, so we excluded it from that check. The preview verifies compatibility only. A scoring rerun receives a different test file.
 
 The second preview completed in 16 min 31 s. It verified all six readers and the style adjustment. The recomputed 300 GLM training responses yielded a held-out pair AUC of 0.78738 and log loss of 0.55734. The published columns yielded 0.79498 and 0.55282 on the same prompt folds. The refit passed the discrimination check. None of the three preview rows reached the GLM threshold. Scoring coverage and use of optional stages during the hidden rerun remain unknown.
+
+Version 4 gained 0.037 over the initial public score. The corresponding mixed-size replay increased by 0.03353. Several stages changed together. This one pair of scores cannot isolate how much came from the larger readers, GLM or the style comparison. In particular, the gap of 0.06882 between its replay and its public result is specific to this comparison.
 
 The third preview completed in 23 min 48 s. It verified both likelihood passes on the 449 relevant training passages and fitted the style adjustment. The three preview passages again left the optional queue empty. The output has the correct three IDs. The hidden runtime, queue size and actual use of optional stages are unknown.
 
@@ -128,6 +130,8 @@ Version 13 completed all 93 Kimi layers on 43,054 token positions. The read and 
 | Average | 0.80667 | 0.90924 | 0.42859 |
 
 The alternative answer was sampled independently of the ensemble. Those examples may be easier than its actual mistakes. This two-class check establishes that the features contain useful information. A separate comparison must measure the benefit after other readers have already voted.
+
+The separate handwriting hardware check finished both adapters on 108 training passages. The Qwen3 14B and Qwen2.5 14B adapters agreed on 90 of 108 decisions. Their respective inference times were 26.32 and 25.53 seconds after loading. Total elapsed time was 786.71 seconds including a slow search for model files. Use the specific dataset and model directories in subsequent jobs. No accuracy estimate is available for these two adapters.
 
 ## Comparing nearby versions
 
