@@ -11,7 +11,7 @@
 **Check the [team submissions](evidence/kaggle.md) and rehearse the next candidate.** The [Open Pool audit and CPU trial](evidence/open-pool.md) retained 43,561 rows. The [GPU training run](evidence/gpu-validation.md) produced the fallback encoder.
 
 1. Best public score after checking run 1 is 0.642. The shortfall to 0.752 is 0.110. Evaluate transfer before committing another scoring attempt. Verify any outstanding results and recheck the quota before submitting.
-2. The additional Qwen adapters passed the [compatibility checks](evidence/kaggle.md#further-checks-on-released-examples). Check embedding model folds and the unexpected likelihood discrepancy before the next full rehearsal.
+2. The additional Qwen adapters passed the [compatibility checks](evidence/kaggle.md#further-checks-on-released-examples). The [independent checks](evidence/kaggle.md#independent-likelihood-and-embedding-checks) support a bounded ATLAS correction and a fivefold embedding reader. Verify the full private rehearsal before another attempt.
 3. The [paired refit](evidence/kaggle.md#refit-on-kaggle) passed on Kaggle. Compare the official results and check for any execution failures. Keep the remaining attempts for distinct candidates with positive evidence.
 
 The private notebook, verification and rebuild instructions are in `docs/local/README.md` on the original workstation.
