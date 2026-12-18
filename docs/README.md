@@ -17,6 +17,8 @@ Identify which of 18 language models wrote each short passage. The principal cha
 
 ## Reading guide
 
+For the question of how to get beyond 0.752, start with [the leaders' public work](winning/leader-evidence.md), [the leaderboard distribution](winning/leaderboard.md) and [the size of the required gain](winning/gap-math.md). Two detailed proposals cover [learning from matched training answers](winning/data-strategy.md) and [using uncertain prompt groups at inference](winning/joint-inference.md).
+
 | Document | What it answers |
 |---|---|
 | [Competition guide](competition.md) | Exact labels, metric, deadlines, submission procedure, sharing restrictions, external tools, staff clarifications and winner obligations |
