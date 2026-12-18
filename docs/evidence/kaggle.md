@@ -6,12 +6,15 @@ Check [team submissions](https://www.kaggle.com/competitions/name-that-llm/submi
 
 | Attempt | Private notebook and version | Status | Public balanced accuracy | Quota before | Manual selection |
 |---|---|---|---:|---:|---|
-| 1 | NTL Calibrated Qwen ensemble v1 | Running at 12:34 | Pending | 5 | None |
-| 2 | NTL Extended model validation v4 | Running at 12:34 | Pending | 4 | None |
+| 1 | NTL Calibrated Qwen ensemble v1 | Running at 12:59 | Pending | 5 | None |
+| 2 | NTL Extended model validation v4 | Running at 12:59 | Pending | 4 | None |
+| 3 | NTL Extended model validation v7 | Running at 12:59 | Pending | 3 | None |
 
 The first offline preview on two T4 cards completed the [four readers](gpu-validation.md) and validated a three-row Parquet file against the preview IDs. The inference script took 190.5 seconds. Correlations between the three stage-one readers and published training log scores on 54 diagnostic passages were 0.96892, 0.97281 and 0.99995. The fourth reader uses full training weights for prediction, so we excluded it from that check. The preview verifies compatibility only. A scoring rerun receives a different test file.
 
 The second preview completed in 16 min 31 s. It verified all six readers and the style adjustment. The recomputed 300 GLM training responses yielded a held-out pair AUC of 0.78738 and log loss of 0.55734. The published columns yielded 0.79498 and 0.55282 on the same prompt folds. The refit passed the discrimination check. None of the three preview rows reached the GLM threshold. Scoring coverage and use of optional stages during the hidden rerun remain unknown.
+
+The third preview completed in 23 min 48 s. It verified both likelihood passes on the 449 relevant training passages and fitted the style adjustment. The three preview passages again left the optional queue empty. The output has the correct three IDs. The hidden runtime, queue size and actual use of optional stages are unknown.
 
 ## Additional readers
 
@@ -37,7 +40,7 @@ On mixed sizes the improvement from four readers to six plus GLM was 2.83 percen
 
 The [GLM-5.3 INT4 store](https://www.kaggle.com/models/rameshln/ntl-glm53-int4-store) by Ramesh Arvind streamed all 78 layers on Kaggle. With 512 reference passages and 89,428 tokens the run took 609 seconds and peaked at 3,687 MiB per GPU. The average token log probability had correlation 0.99926 to its published counterpart. Its maximum absolute difference of 0.11558 exceeded the 0.05 substitution limit. We rejected direct substitution and switched to fitting the likelihood classifier on training examples recomputed with the inference code. Check discrimination on held-out prompts and retain a complete earlier candidate on failure.
 
-The published Flash features came from a different quantization than the [Flash INT4 store](https://www.kaggle.com/models/rameshln/ntl-glm53-flash-int4-store). Before any scoring run with both models, refit using new features for all 449 training responses from the three target authors. Check the contrast between both GLM versions as well as held-out three-way balanced accuracy and log loss. The figures below use published features and precede this transfer check.
+The published Flash features came from a different quantization than the [Flash INT4 store](https://www.kaggle.com/models/rameshln/ntl-glm53-flash-int4-store). The following paired simulation uses the published features. We measured transfer to the mounted models separately.
 
 | Answers per prompt | GLM alone | Both models, two labels | Both models, three labels |
 |---|---:|---:|---:|
@@ -50,3 +53,17 @@ The published Flash features came from a different quantization than the [Flash 
 The three-label method updates relative odds among Claude Fable, GLM-5.3 and GLM-5.3 Flash if their combined probability reaches 0.35. It preserves their total probability. Both models score the same whole passages. The style adjustment follows assignment as above. Mixed-size balanced accuracy improved by 2.82 percentage points over the single model with a paired 95% interval from 2.16 to 3.51 points. The improvement held over 96 thinned trials that reused the same 150 prompts. Extending the correction to all 18 authors worsened log loss. A separate adjustment within model families reversed direction across group sizes. We excluded both alternatives.
 
 Even perfect decisions within the Claude, Gemini and GPT families would raise this mixed-size result only to 0.9108 with the other errors unchanged. To reach 0.950 on that simulation we would also need to correct mistakes across families or elsewhere.
+
+## Refit on Kaggle
+
+The large Flash rehearsal finished the model computation on 1,235 released passages with 216,113 tokens in 800 seconds. Peak allocation was 10,579 MiB. Its correlation check failed on the discrimination statistic (0.9117) and top-token frequency (0.9405) across the 300 GLM passages. Both fell below 0.95, so the old Flash features cannot be substituted directly. A comparison using freshly fitted models gave pair AUC of 0.8492, up from 0.8124 on the older Flash features. Log loss fell from 0.5308 to 0.4792.
+
+In version 7 we recomputed both models on all 449 labeled responses from the three target authors. We compared the old and new features on the same five held-out prompt folds. The deployed classifier then refits on all 449 responses. It uses the same implementation and quantization for those examples and for the requested predictions.
+
+| Diagnostic | Published features | Recomputed features |
+|---|---:|---:|
+| AUC for GLM vs Flash by difference in mean log probabilities | 0.99111 | 0.99258 |
+| Balanced accuracy among Fable, GLM and Flash | 0.76603 | 0.77491 |
+| Three-author log loss | 0.57930 | 0.57500 |
+
+These diagnostics measure a conditional three-author comparison on released examples. They exclude the effect of missing the correct shortlist and the other 15 authors. They do not qualify for the team minimum.

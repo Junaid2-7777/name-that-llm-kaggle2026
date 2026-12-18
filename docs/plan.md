@@ -12,7 +12,7 @@
 
 1. Record the official team results as Kaggle finishes scoring. Preserve the best successful run and check the daily allowance before another attempt.
 2. The six-reader rehearsal passed. Keep the validated single-GLM version available while checking the three-label comparison.
-3. The three-label replay favored using both GLM variants. Check numerical transfer and memory under the live token limit, then compare the new candidate with the best scored version.
+3. The [paired refit](evidence/kaggle.md#refit-on-kaggle) passed on Kaggle. Compare the official results and check for any execution failures. Keep the remaining attempts for distinct candidates with positive evidence.
 
 The private notebook, verification and rebuild instructions are in `docs/local/README.md` on the original workstation.
 
