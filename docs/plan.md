@@ -8,11 +8,11 @@
 
 ## Next experiment
 
-**Improve both provider and exact model identification.** The [two-head encoder](evidence/encoder.md#candidate-coverage) now covers 74.35% of the reference split within its first three predictions after specialists. The winning provider is correct only 73.95% of the time. A better decision inside that provider or fixed shortlist cannot reach even the minimum on this split.
+**Rehearse an offline scoring notebook.** The [Open Pool audit and CPU trial](evidence/open-pool.md) retained 43,561 rows. External training improved all three prompt splits. The held-out collector score of 0.3118 makes cross-source transfer a concern.
 
-1. Audit a larger 18-label training source for the next supervised experiment. Start with the [Open Pool inventory and upstream dependencies](reference/public-evidence.md#how-uneven-is-the-pool). Verify archive version, rights per source, settings, source selection, label coverage, repeated ancestry and overlaps with existing panels. The published filter used all official labels. Prefer a separately acquired source before that filter for a strict claim. Keep any development-informed test exploratory.
-2. Build an eligible, source-balanced pilot with complete or near-complete author coverage. Hold out a collector as well as prompts. Measure a small mixed-length batch and project costs before a full extraction. Compare a reader trained on the new source alone, official training folds alone and the combination, using the [matched training design](winning/data-strategy.md). Keep the original fold assignments and the new independent two-head model as comparators.
-3. Require paired improvements across splits on exact balanced accuracy, especially short passages and provider mistakes. Recheck all downstream specialist decisions on the new scores and report results without external supervision separately. If the new data fails to transfer, test a compact token-level author-conditioned model on the same audited rows. Leave [batch context](evidence/encoder.md#context-experiment) off by default until larger and contaminated batches are tested. No paid or remote work is authorized.
+1. Check the private dual-T4 training run for data integrity, elapsed time, model compatibility, five-fold accuracy and a reloadable checkpoint. Compare external-only training with adaptation on official training folds.
+2. Verify the 14B readers against published predictions and check whether additional readers improve exact attribution. Keep published replays separate from measurements on new folds. Test text-derived context on sparse groups before adopting it.
+3. Validate dynamic IDs, label order, runtime and complete output in an offline scoring notebook. Check team quota before submitting. Preserve evidence of the returned score and diagnose the next material source of error.
 
 The private notebook, verification and rebuild instructions are in `docs/local/README.md` on the original workstation.
 
@@ -28,7 +28,7 @@ The private notebook, verification and rebuild instructions are in `docs/local/R
 
 ## Proposed sequence
 
-The dates below are internal targets in UTC. Only the dates in the [competition guide](reference/competition.md) reflect posted deadlines. Private local work has begun. Remote runs and submissions need separate authorization. If time is shorter, drop optional research branches before cutting rehearsal or the final buffer.
+The dates below are internal targets in UTC. Only the dates in the [competition guide](reference/competition.md) reflect posted deadlines. Private Kaggle notebooks, necessary private uploads, free GPU runs and up to five scoring attempts per day are authorized. Keep spending at zero and check the available team quota before submitting. If time is shorter, drop optional research branches before cutting rehearsal or the final buffer.
 
 | Internal dates | Work and comparison | Evidence required before moving on |
 |---|---|---|

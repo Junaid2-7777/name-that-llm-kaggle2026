@@ -2,7 +2,7 @@
   "schema_version": 2,
   "competition": "name-that-llm",
   "as_of": "2026-12-18",
-  "phase": "private_local_development",
+  "phase": "private_open_pool_training_and_kaggle_validation",
   "score_policy": {
     "metric": "balanced_accuracy",
     "labels": 18,
@@ -70,27 +70,38 @@
     },
     "evidence": "evidence/encoder.md"
   },
+  "pool_training": {
+    "run_id": "pool-02",
+    "source": "local_grouped",
+    "screened_rows": 43561,
+    "labels": 18,
+    "split_seed": 2026,
+    "balanced_accuracy": 0.47083768332090487,
+    "limitations": "Exploratory. Historical source selection and prompt ancestry remain uncertain.",
+    "evidence": "evidence/open-pool.md"
+  },
   "next_task": {
-    "id": "cross-source-training-audit",
+    "id": "offline-gpu-validation",
     "status": "open",
     "instructions": "plan.md#next-experiment",
     "inputs": [
-      "evidence/encoder.md#candidate-coverage",
-      "reference/public-evidence.md#how-uneven-is-the-pool",
-      "winning/data-strategy.md",
+      "evidence/open-pool.md",
+      "evidence/inputs.md",
       "evaluation.md#validation-protocol",
-      "reference/competition.md#data-protection-and-external-resources"
+      "reference/competition.md#notebook-submission-checklist"
     ],
-    "deliverable": "Identify eligible 18-label sources and measure transfer to new prompts and collectors against the independent encoder blend"
+    "deliverable": "Verify the private training outputs and rehearse an offline classifier for a scored Kaggle submission"
   },
   "constraints": {
     "tracked_scope": "docs/",
     "paid_api_budget_usd": 0,
     "implementation": true,
     "training": true,
-    "execution_scope": "private_local_only",
-    "kaggle_upload": false,
-    "submission": false
+    "execution_scope": "private_local_and_free_kaggle",
+    "kaggle_upload": "necessary_private_inputs_only",
+    "free_kaggle_gpu": true,
+    "submission": true,
+    "authorized_attempts_per_day": 5
   },
   "routes": {
     "agent_instructions": "AGENTS.md",
