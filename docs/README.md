@@ -2,7 +2,7 @@
 
 **Final objective ≥ 0.950 private balanced accuracy. Minimum ≥ 0.752.** Matching the minimum leaves 19.8 percentage points to gain on the same sample. Predict the exact author of each passage among 18 models. Kaggle scores the average of the 18 recalls.
 
-**Private local development.** On the reference prompt split the [official-only control](evidence/cpu-01.md) reached 0.3756. Adding two external specialists reached 0.3960 in an exploratory test. We rejected the [13k equal blend](evidence/cpu-01.md#all-author-transfer). The [41-input audit](evidence/inputs.md) explains why exact reproduction of the public pipeline remains unresolved. No verified Kaggle team score yet. Read [agent instructions](AGENTS.md) and [machine-readable state](state.json) first, then the [next experiment](plan.md#next-experiment).
+**Private local development.** On the reference prompt split the [frozen encoder blend](evidence/encoder.md) reached 0.4256 with official training labels. External specialists increased that to 0.4423. An experimental comparison between related answers reached 0.4615 on nearly complete groups. We keep it off by default because it can link unrelated passages. **No verified Kaggle team score yet.** Read [agent instructions](AGENTS.md) and [machine-readable state](state.json) first, then the [next experiment](plan.md#next-experiment).
 
 | Operating fact | Where to check |
 |---|---|
@@ -21,7 +21,7 @@ Open one row for the task at hand. [State](state.json) owns current status. [Eva
 | Decide whether a result qualifies | [Score decisions](evaluation.md#score-decisions) | [Validation protocol](evaluation.md#validation-protocol) |
 | Check official labels, rules or timing | [Competition guide](reference/competition.md) | [Official archive audit](reference/data-audit.md) |
 | Reconstruct the shared pipeline | [41 inputs, rights and workarounds](evidence/inputs.md) | [Exact .752 versions](reference/public-evidence.md#the-exact-0752-versions) |
-| Resume local training | [CPU comparison and transfer pilots](evidence/cpu-01.md) | [Compute and API plan](plan.md#api-keys-and-compute) |
+| Resume local training | [Encoder results and limitations](evidence/encoder.md) | [CPU control and transfer pilots](evidence/cpu-01.md) · [Compute](plan.md#api-keys-and-compute) |
 | Understand the public ranking | [Standings](evidence/leaderboard.md) | [What leaders disclosed](evidence/leader-evidence.md) |
 | Check feasibility of 0.950 | [Required gains and ceilings](evidence/gap-math.md) | [Strategy and priorities](winning/README.md) |
 | Inspect published training predictions | [Final stack of the .758 team](evidence/final-stack.md) | [Seven earlier readers](evidence/reader-audit.md) |

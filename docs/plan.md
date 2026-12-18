@@ -8,13 +8,13 @@
 
 ## Next experiment
 
-**Improve the first prediction across all 18 labels.** The [current tree blend](evidence/cpu-01.md) puts the right author in its first two only 56.16% of the time by balanced weight on seed 2026. Even perfect pair decisions would fall short of the minimum on these passages.
+**Improve both provider and exact model identification.** The [two-head encoder](evidence/encoder.md#candidate-coverage) now covers 74.35% of the reference split within its first three predictions after specialists. The winning provider is correct only 73.95% of the time. A better decision inside that provider or fixed shortlist cannot reach even the minimum on this split.
 
-The [all-author linear reader](evidence/cpu-01.md#all-author-transfer) lost all 15 paired folds when blended equally. Keep the official-only CPU control and the separate exploratory two-specialist model. The private run instructions are in `docs/local/README.md` on the original workstation.
+1. Audit a larger 18-label training source for the next supervised experiment. Start with the [Open Pool inventory and upstream dependencies](reference/public-evidence.md#how-uneven-is-the-pool). Verify archive version, rights per source, settings, source selection, label coverage, repeated ancestry and overlaps with existing panels. The published filter used all official labels. Prefer a separately acquired source before that filter for a strict claim. Keep any development-informed test exploratory.
+2. Build an eligible, source-balanced pilot with complete or near-complete author coverage. Hold out a collector as well as prompts. Measure a small mixed-length batch and project costs before a full extraction. Compare a reader trained on the new source alone, official training folds alone and the combination, using the [matched training design](winning/data-strategy.md). Keep the original fold assignments and the new independent two-head model as comparators.
+3. Require paired improvements across splits on exact balanced accuracy, especially short passages and provider mistakes. Recheck all downstream specialist decisions on the new scores and report results without external supervision separately. If the new data fails to transfer, test a compact token-level author-conditioned model on the same audited rows. Leave [batch context](evidence/encoder.md#context-experiment) off by default until larger and contaminated batches are tested. No paid or remote work is authorized.
 
-1. Try one compact pretrained text encoder on the official folds. Verify the parent license, pinned revision, package availability and CPU footprint before scaling. Start with frozen embeddings plus a fold-trained classifier, and time a small mixed-length batch. Record errors by length and truncation.
-2. Compare the encoder alone and an initial blend with the fixed CPU control on the three frozen split seeds. Fit all official-dependent transforms and heads within the training partition. Report top-one through top-four coverage, provider errors, short passages, changes by class, paired uncertainty and costs. Require gains across splits before adding complexity.
-3. If the broader scores improve, rerun the Claude and Gemini decisions on the new pairs. Report the combined result directly. Keep exploratory inputs separate. A narrow GLM comparison is a secondary hypothesis from the failed broad blend. For a future GPU run first establish access, rights, memory and sustained throughput per stage.
+The private notebook, verification and rebuild instructions are in `docs/local/README.md` on the original workstation.
 
 ## Milestones
 

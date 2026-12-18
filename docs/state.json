@@ -50,17 +50,38 @@
     "limitations": "Development-informed external sources and unresolved prompt ancestry",
     "excluded_variant": "evidence/cpu-01.md#all-author-transfer"
   },
+  "current_local": {
+    "run_id": "encoder-02",
+    "source": "local_grouped",
+    "split_seed": 2026,
+    "official_supervision": {
+      "model": "trees_blend_styledistance_ridge_svm",
+      "balanced_accuracy": 0.42561769823514795
+    },
+    "default_exploratory": {
+      "model": "two_heads_claude_five_gemini_pair",
+      "balanced_accuracy": 0.4422943077305493,
+      "limitations": "External panels have unresolved prompt ancestry and development dependencies"
+    },
+    "context_exploratory": {
+      "balanced_accuracy": 0.46154859557544126,
+      "enabled_by_default": false,
+      "limitations": "Nearly complete held-out panels and false links on some true singleton rows"
+    },
+    "evidence": "evidence/encoder.md"
+  },
   "next_task": {
-    "id": "compact-encoder",
+    "id": "cross-source-training-audit",
     "status": "open",
     "instructions": "plan.md#next-experiment",
     "inputs": [
-      "evidence/cpu-01.md#candidate-coverage",
-      "evidence/cpu-01.md#all-author-transfer",
+      "evidence/encoder.md#candidate-coverage",
+      "reference/public-evidence.md#how-uneven-is-the-pool",
+      "winning/data-strategy.md",
       "evaluation.md#validation-protocol",
       "reference/competition.md#data-protection-and-external-resources"
     ],
-    "deliverable": "Profile a compact encoder and compare its 18-label predictions alone and in the initial blend on frozen prompt folds"
+    "deliverable": "Identify eligible 18-label sources and measure transfer to new prompts and collectors against the independent encoder blend"
   },
   "constraints": {
     "tracked_scope": "docs/",
