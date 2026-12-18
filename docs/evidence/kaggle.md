@@ -7,8 +7,9 @@ Check [team submissions](https://www.kaggle.com/competitions/name-that-llm/submi
 | Attempt | Private notebook and version | Status | Public balanced accuracy | Quota before | Manual selection |
 |---|---|---|---:|---:|---|
 | 1 | NTL Calibrated Qwen ensemble v1 | Succeeded by 13:15 | 0.642 | 5 | None |
-| 2 | NTL Extended model validation v4 | Running at 13:46 | Pending | 4 | None |
-| 3 | NTL Extended model validation v7 | Running at 13:46 | Pending | 3 | None |
+| 2 | NTL Extended model validation v4 | Running at 14:36 | Pending | 4 | None |
+| 3 | NTL Extended model validation v7 | Running at 14:36 | Pending | 3 | None |
+| 4 | NTL Extended model validation v11 | Running at 14:36 | Pending | 2 | None |
 
 The first offline preview on two T4 cards completed the [four readers](gpu-validation.md) and validated a three-row Parquet file against the preview IDs. The inference script took 190.5 seconds. Correlations between the three stage-one readers and published training log scores on 54 diagnostic passages were 0.96892, 0.97281 and 0.99995. The fourth reader uses full training weights for prediction, so we excluded it from that check. The preview verifies compatibility only. A scoring rerun receives a different test file.
 
@@ -97,3 +98,21 @@ The live reader agreed on 2,677 of 2,699 decisions. Every fold had log-score cor
 ## Expanded rehearsal
 
 Version 11 combines the six earlier readers, five embedding folds, e162 and the two L24 checkpoints, followed by the two likelihood models and style adjustment. The extra adapters lack held-out predictions, so the combined gain is unknown. The [class-tagged GPT model](https://www.kaggle.com/datasets/sanpier/ntl-classlm-gpt4/versions/1) by Saner Turhaner uses four competing author tags. Its author reports using external examples for the adapter and official training labels for the logistic classifier. We check its published classifier only for numerical consistency, then fit our own classifier with five prompt folds. A failed comparison leaves the previous candidate intact. ATLAS follows for the other eligible pairs. All steps run offline.
+
+The version 11 preview finished all listed stages in 1,887.9 seconds on two T4s. It wrote a single Parquet file with the three expected IDs. Both likelihood passes reproduced the version 7 training diagnostics. One example reached each of the GPT and ATLAS stages. Neither changed that decision. The preview cannot tell us how many examples will reach each specialist on the full run.
+
+The largest absolute difference in the GPT reference probabilities on eight probes was 0.03114, within the published tolerance of 0.05. Processing the 600 labeled responses through the feature check took 273.7 seconds including setup. The following comparison covers only GPT-5.5 and the three GPT-5.6 versions. Five folds each held out all four responses to 30 prompts. Upstream training and selection remain outside this check.
+
+| Four-author diagnostic | Balanced accuracy | Log loss |
+|---|---:|---:|
+| Six readers | 0.76833 | 0.61770 |
+| Tagged model with a new head | 0.67833 | 0.80364 |
+| Six readers and the tagged model | 0.78167 | 0.62030 |
+
+The combination gained eight correct answers but increased log loss by 0.00260. It passed the predefined accuracy and loss checks. We kept the adjustment within the four labels and restricted it to responses with a leading prediction in that set.
+
+## Larger offline diagnostic
+
+Version 12 is a training-only trial. It mounts all eight parts of [NguyenThanhNhan’s Kimi K3 conversion](https://www.kaggle.com/models/andy2709/kimi-k3-int3-t4), using V1 for parts 0–6 and V2 for part 7. The weights stay on Kaggle under the Moonshot AI Kimi K3 license. We use the [released prefix and model specification](https://www.kaggle.com/datasets/siddhantrajhans/name-that-llm-pipeline-code/versions/1) and the [reference notebook](https://www.kaggle.com/code/paysis/ntl-743-pub27lp20?scriptVersionId=383651168) for timing and comparison conventions. The validation classifiers use freshly computed features and hold out prompts. They exclude the released fitted classifier.
+
+The local packing check kept all 150 Kimi responses and one alternative author per prompt. Reusing the GLM prefix packed 1,531 responses into 219,995 positions, saving 42,812. The [additional two-stage adapters](https://www.kaggle.com/datasets/nishantdahal/ntl-handwriting-blend/versions/1) by Nishant Dahal have a separate timing check. These adapters may have seen all released responses. No hidden score comes from this trial.
