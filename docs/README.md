@@ -2,7 +2,7 @@
 
 **Final objective ≥ 0.950 private balanced accuracy. Minimum ≥ 0.752.** Matching the minimum leaves 19.8 percentage points to gain on the same sample. Predict the exact author of each passage among 18 models. Kaggle scores the average of the 18 recalls.
 
-**Planning only.** No verified team score yet. Read [agent instructions](AGENTS.md) and [machine-readable state](state.json) first. The next open task is the [41-input dependency inventory](plan.md#inventory). No key or paid API is needed for planning.
+**Private local development.** The [CPU comparison](evidence/cpu-01.md) reached 0.3756 on the reference prompt split. The [41-input audit](evidence/inputs.md) explains why exact reproduction of the public pipeline remains unresolved. No verified Kaggle team score yet. Read [agent instructions](AGENTS.md) and [machine-readable state](state.json) first, then the [next experiment](plan.md#next-experiment).
 
 | Operating fact | Where to check |
 |---|---|
@@ -20,7 +20,8 @@ Open one row for the task at hand. [State](state.json) owns current status. [Eva
 | Resume work or hand it off | [Next steps and milestones](plan.md) | [Record a result](evaluation.md#record-a-result) |
 | Decide whether a result qualifies | [Score decisions](evaluation.md#score-decisions) | [Validation protocol](evaluation.md#validation-protocol) |
 | Check official labels, rules or timing | [Competition guide](reference/competition.md) | [Official archive audit](reference/data-audit.md) |
-| Reconstruct the shared pipeline | [Exact .752 versions](reference/public-evidence.md#the-exact-0752-versions) | [Compute and API plan](plan.md#api-keys-and-compute) |
+| Reconstruct the shared pipeline | [41 inputs, rights and workarounds](evidence/inputs.md) | [Exact .752 versions](reference/public-evidence.md#the-exact-0752-versions) |
+| Resume local training | [CPU comparison and transfer pilots](evidence/cpu-01.md) | [Compute and API plan](plan.md#api-keys-and-compute) |
 | Understand the public ranking | [Standings](evidence/leaderboard.md) | [What leaders disclosed](evidence/leader-evidence.md) |
 | Check feasibility of 0.950 | [Required gains and ceilings](evidence/gap-math.md) | [Strategy and priorities](winning/README.md) |
 | Inspect published training predictions | [Final stack of the .758 team](evidence/final-stack.md) | [Seven earlier readers](evidence/reader-audit.md) |

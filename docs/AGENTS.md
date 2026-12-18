@@ -4,9 +4,9 @@ Read [state.json](state.json) first. Resolve its paths from `docs/`. Use the [ta
 
 ## Current scope
 
-- **Planning only.** Research, check aggregates and maintain the docs. Keep implementation, training, paid calls and submissions for a later authorized phase. Dates in [the plan](plan.md) do not change scope.
+- **Private local implementation and training are authorized.** Keep the API budget at zero. No Kaggle uploads, remote runs or submissions are authorized. Dates in [the plan](plan.md) do not change scope.
 - **Aim for 0.950 final private balanced accuracy.** The inclusive minimum is **0.752**. Matching it leaves the objective open. Use the [score rules](evaluation.md#score-decisions) before claiming progress.
-- Use the ChatGPT extension in Vivaldi for webpage checks. Save downloads to the user's `$HOME/Downloads/` on this workstation. Check available archives, accelerator quota and private local resources before assuming they exist in a fresh clone.
+- Use the ChatGPT extension in Vivaldi for webpage checks. Save downloads to `$HOME/Downloads/` on this workstation. Verified project downloads may move to ignored `docs/inputs/`. Check there first. Keep private runs under ignored `docs/outputs/`. Check available archives, accelerator quota and private local resources before assuming they exist in a fresh clone.
 - Keep tracked work inside `docs/`. Keep competition records, reconstructed prompts, row predictions, credentials, weights and private scripts out of Git. For local work use ignored `docs/local/` and verify ignore coverage before writing. Do not send competition text to external services.
 
 ## How to resume

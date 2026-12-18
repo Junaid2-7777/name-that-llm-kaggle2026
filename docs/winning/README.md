@@ -4,7 +4,7 @@
 
 ## What the goal changes
 
-1. **Measure the starting point.** Inventory the [two shared versions](../reference/public-evidence.md#the-exact-0752-versions). Establish a clean comparator and preserve our first reliable public result at or above the minimum. Continue the search after that milestone.
+1. **Measure the starting point.** The [41-input inventory](../evidence/inputs.md) is complete. The [independent CPU control](../evidence/cpu-01.md) provides local comparisons. A reliable public result at or above the minimum remains open. Continue the search after that milestone.
 2. **Improve initial predictions across all 18 labels.** In the [separate .758 team's training predictions](../evidence/final-stack.md), 398 of 548 errors occur within Google, OpenAI and Anthropic. Perfectly resolving *every* within-provider error would still reach only 94.513%. Keep a way to change providers.
 3. **Broaden the shortlist.** With those fixed scores, a top-two decision caps accuracy at 92.441%. The top three allow 96.702% but would require repairing at least 414 of 459 reachable mistakes without introducing new ones. Compare three, four and adaptive candidate counts at the same inference cost. Recompute [these ceilings](../evidence/gap-math.md#what-0950-requires) on clean predictions.
 4. **Recheck every gain.** Only the final combiner in that release was evaluated out of fold. Treat the patterns as hypotheses. Require [prompt and source separation](../evaluation.md#validation-protocol), class-level reporting and an offline timing rehearsal.

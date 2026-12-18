@@ -4,15 +4,17 @@
 
 ## Inventory
 
-**Next planning task.** Identify the exact dependencies and rights for [paysis V1 and Kirill V57](reference/public-evidence.md#the-exact-0752-versions). Both list 41 inputs. Sharing the same inputs does not establish that every stage used them identically. The [official archive](reference/data-audit.md), [local benchmark](evidence/benchmark.md) and [group stress test](evidence/group-stress.md) are already documented.
+**Completed December 18.** Both [pinned versions](reference/public-evidence.md#the-exact-0752-versions) attach the same 41 input versions. See the [source ledger](evidence/inputs.md) for stages, licensing gaps and replacements. The 2.15 TB of listed files belong to a Kaggle-hosted design. Keep that design as an architectural reference while building a smaller independent path.
 
-1. Use each pinned **version** and its Input tab. Record each input's owner, slug, version, stage, parent checkpoint, license, access status and replacement. Distinguish attached, active and disabled inputs using the actual invocation.
-2. Reconcile the two lists. For any reader, record whether official examples or a supervised pool filter informed training. Flag missing training code and sources without clear redistribution terms.
-3. For each unknown, state what would resolve it or what substitute keeps the comparison auditable. Check compatibility with the [external data rules](reference/competition.md#data-protection-and-external-resources). Avoid downloading full models just to identify dependencies.
+## Next experiment
 
-**Done when** every listed input in each version is accounted for, every unresolved dependency has an explicit disposition, and the proposed reference and its limitations are named. Leave the task open if inventory evidence is missing. No training, scoring or spending is needed for this task.
+**Improve the first prediction across all 18 labels.** The [current tree blend](evidence/cpu-01.md) puts the right author in its first two only 56.16% of the time by balanced weight on seed 2026. Even perfect pair decisions would fall short of the minimum on these passages.
 
-## After planning
+1. Start with the [13k provenance set](reference/public-evidence.md#external-data-worth-auditing). Check the exact release, rights, served models, repeated generations, duplicates and relationships to official prompts. Keep uncertain sources in an exploratory arm. Exclude any official-informed filter from the independent arm.
+2. On the same three split seeds compare the fixed CPU control with one broad external text reader, first alone and then in the initial blend. Fit official-dependent components only within training folds. Report top-one through top-four coverage, provider errors, short passages, changes by class, paired uncertainty and costs. Preserve the CPU-only fallback.
+3. Retest the two specialists only after the new reader changes the candidate pairs. Report the combined result directly. Keep the independent control separate from exploratory results. For any future GPU run, first establish access, rights, memory and sustained throughput per stage.
+
+## Milestones
 
 | Milestone | Exit evidence | If it falls short |
 |---|---|---|
@@ -24,7 +26,7 @@
 
 ## Proposed sequence
 
-The dates below are internal targets in UTC. Only the dates in the [competition guide](reference/competition.md) reflect posted deadlines. They assume a later decision to start implementation. If time is shorter, drop optional research branches before cutting rehearsal or the final buffer.
+The dates below are internal targets in UTC. Only the dates in the [competition guide](reference/competition.md) reflect posted deadlines. Private local work has begun. Remote runs and submissions need separate authorization. If time is shorter, drop optional research branches before cutting rehearsal or the final buffer.
 
 | Internal dates | Work and comparison | Evidence required before moving on |
 |---|---|---|
