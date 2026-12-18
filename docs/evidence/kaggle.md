@@ -9,7 +9,7 @@ Check [team submissions](https://www.kaggle.com/competitions/name-that-llm/submi
 | 1 | NTL Calibrated Qwen ensemble v1 | Succeeded by 13:15 | 0.642 | 5 | None |
 | 2 | NTL Extended model validation v4 | Succeeded by 15:45 | 0.679 | 4 | None |
 | 3 | NTL Extended model validation v7 | Succeeded by 16:46 | 0.710 | 3 | None |
-| 4 | NTL Extended model validation v11 | Running at 16:46 | Pending | 2 | None |
+| 4 | NTL Extended model validation v11 | Running at 17:56 | Pending | 2 | None |
 
 The first offline preview on two T4 cards completed the [four readers](gpu-validation.md) and validated a three-row Parquet file against the preview IDs. The inference script took 190.5 seconds. Correlations between the three stage-one readers and published training log scores on 54 diagnostic passages were 0.96892, 0.97281 and 0.99995. The fourth reader uses full training weights for prediction, so we excluded it from that check. The preview verifies compatibility only. A scoring rerun receives a different test file.
 
@@ -250,3 +250,13 @@ All 57 batches matched. Kaggle reported 480.5 seconds for the complete trial. Fi
 Version 18 trains two 4B classifiers on 12,195 screened [Open Pool responses](open-pool.md#source-credits) in 2,439 complete prompt groups. The first uses 184 groups from arxitekton V1 and 297 from lxdlxdlxd. The second uses 1,958 groups from prvsiyan's Claude paragraphs. Within the former sources, correlations between the lengths of different authors' answers average 0.004 and −0.038. Within the latter they average 0.971. On released training prompts they average 0.011.
 
 Compare the models on the other collection method and the official training responses, with no further updates to the adapters. Assess selection among Claude versions separately from the choice between Claude, GLM and Kimi. The high length correlation, uneven reasoning settings and unresolved ancestry could all impair transfer. A control using unrelated GPT scores improved the mixed provider comparison by 0.00069 with an interval spanning zero and worse log loss. A similar change on its own is insufficient evidence for adding the Claude adapters.
+
+Version 18 completed in 1,720.9 seconds. The varied-length adapter scored 0.54761 on the matched-length collection and 0.56736 on the released training responses. The matched-length adapter scored 0.57297 on the varied collection and 0.59136 on the released responses. In three repeated fivefold comparisons the mixed-size, 18-label baseline of 0.780738 moved to 0.780800 with the five-way change. The paired 95% interval for the change was [−0.000561, +0.000654]. Changing the provider decision as well gave +0.000467 [−0.000676, +0.001590]. The five-way change hurt performance for singletons, pairs and groups of four. Omit both Claude adapters.
+
+## Combined rehearsal
+
+Version 19 started on two T4 cards at 17:33 UTC. It retains the six base readers and combines the native classifier, the two GLM likelihoods, style comparison, GPT specialist and incremental readers with the [tested scheduling changes](#additional-reader-checks). It adds the binary GLM refit, tries extra L24 folds and reads the two Handwriting variants and DeBERTa. Extra reader votes are bounded and use only completed stages. The Kimi comparison comes late and may run out of time. Check the private log and output before considering submission. The earlier simulations cannot measure the contribution of every component.
+
+Version 14 ended after 2 hours and 32 minutes. The Kimi worker reported a read timeout after layer 80 of 93. The comparison produced no final Kimi estimate. Version 20 started at 17:58 UTC and repeats the GLM and Kimi comparison in isolation with a 9,900-second Kimi budget and concurrent reads. This experiment has no competition output.
+
+The [additional dataset trials](more-sources.md) cover Gemini, Qwen and the full set of 18 labels. Do not combine those estimates with a public score.
