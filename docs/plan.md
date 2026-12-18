@@ -12,7 +12,7 @@
 
 1. Record the first official team result once Kaggle finishes scoring. Preserve the best successful run and check the daily allowance before another attempt.
 2. Verify the likelihood reader against published features on released passages. Rehearse six readers, the likelihood correction and the relative style adjustment together with a complete fallback after each stage.
-3. Compare independent and grouped gains from scoring both GLM variants on the same passages. Include difficult distinctions involving Fable and the cost of widening the queue.
+3. The three-label replay favored using both GLM variants. Check numerical transfer and memory under the live token limit, then compare the new candidate with the best scored version.
 
 The private notebook, verification and rebuild instructions are in `docs/local/README.md` on the original workstation.
 
