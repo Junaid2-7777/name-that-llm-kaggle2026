@@ -79,6 +79,8 @@ Use provenance to split, filter and sample. Only the answer enters the productio
 | [OpenAI panel](https://www.kaggle.com/datasets/enaimaan/ntl-openai-generated-responses) | Test Luna, Sol, Terra and Astra on shared prompts where rights allow. | Check prompt and response rights separately. GPT-5.5 needs another source. |
 | [Open Pool](https://www.kaggle.com/datasets/crtproduction/name-that-llm-open-pool) | Broad coverage and a direct comparison to the smaller selection. | The v23 card describes filtering new additions with a classifier trained on all official labels. Mark that dependency even after deduplication. Select independently obtained unfiltered inputs for a strict comparison. |
 
+See the independent [Gemini length and filter checks](gemini.md) and [Claude and OpenAI coverage audit](panels.md) before choosing any of these sources. The OpenAI archive is on hold for rights review. The Claude card discloses settings chosen using official examples, which limits its role in independent validation.
+
 These are candidates subject to inspection. Their public descriptions alone cannot prove independence or permit every use. Apply the [competition rules](https://www.kaggle.com/competitions/name-that-llm/rules) and [staff clarifications](https://www.kaggle.com/competitions/name-that-llm/discussion/752084). Keep competition text, derived prompts, row-level diagnostics and identifiers in authorized storage. Never send those records to an outside generation service. Use new independently authored prompts if generation is later approved. No Benchmarks proxy training runs, private sharing outside the team, hand labels for validation or test, or attempts to infer hidden labels through submissions.
 
 ### 2. Split by ancestry before sampling

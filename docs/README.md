@@ -26,6 +26,7 @@ For the gap above 0.752, see [the leaders' public work](winning/leader-evidence.
 | [Competition guide](competition.md) | Exact labels, metric, deadlines, submission procedure, sharing restrictions, external tools, staff clarifications and winner obligations |
 | [Official data audit](data-audit.md) | Archive contents and checksums, identifiers, duplicates, lengths, prompt overlap and formatting signals for every model |
 | [Public evidence](public-evidence.md) | Verified notebook scores, published methods, reusable assets, public data inventories, conflicting results and licensing risks |
+| [Gemini](winning/gemini.md) and [Claude and OpenAI](winning/panels.md) audits | Which training sources preserve version differences, which alter prompt structure and what to exclude |
 | [Benchmark](benchmark.md) | Five-fold validation, uncertainty, misclassifications by model and the effect of splitting by row |
 | [Grouping stress test](group-stress.md) | Why enforcing one author per group can improve or damage scores |
 | [Experiment plan](plan.md) | Order of work, tests for accepting an improvement, compute planning, final selection and open questions |
