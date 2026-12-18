@@ -122,6 +122,7 @@
   "routes": {
     "agent_instructions": "AGENTS.md",
     "task_index": "README.md",
+    "dataset_register": "data-sources.md",
     "score_decisions": "evaluation.md",
     "experiments": "winning/README.md",
     "target_math": "evidence/gap-math.md",

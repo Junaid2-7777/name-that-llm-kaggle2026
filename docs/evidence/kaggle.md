@@ -9,8 +9,8 @@ Check [team submissions](https://www.kaggle.com/competitions/name-that-llm/submi
 | 1 | NTL Calibrated Qwen ensemble v1 | Succeeded by 13:15 | 0.642 | 5 | None |
 | 2 | NTL Extended model validation v4 | Succeeded by 15:45 | 0.679 | 4 | None |
 | 3 | NTL Extended model validation v7 | Succeeded by 16:46 | 0.710 | 3 | None |
-| 4 | NTL Extended model validation v11 | Running at 19:29 | Pending | 2 | None |
-| 5 | NTL Extended model validation v19 | Running at 19:29 | Pending | 1 | None |
+| 4 | NTL Extended model validation v11 | Running at 20:00 | Pending | 2 | None |
+| 5 | NTL Extended model validation v19 | Running at 20:00 | Pending | 1 | None |
 
 The first offline preview on two T4 cards completed the [four readers](gpu-validation.md) and validated a three-row Parquet file against the preview IDs. The inference script took 190.5 seconds. Correlations between the three stage-one readers and published training log scores on 54 diagnostic passages were 0.96892, 0.97281 and 0.99995. The fourth reader uses full training weights for prediction, so we excluded it from that check. The preview verifies compatibility only. A scoring rerun receives a different test file.
 
@@ -285,3 +285,9 @@ Version 21 trained two independent [Qwen3 4B Base](https://www.kaggle.com/models
 The frozen-prefix readout reached AUC 0.6223 on that holdout and 0.6603 on official training answers. The shuffled control reached 0.6254 and 0.6698. After nested calibration the full matched addition reduced the binary AUC from 0.7101 to 0.7085 and raised conditional log loss from 0.6331 to 0.6356.
 
 Across three seeds, mixed 18-way balanced accuracy moved by +0.000202 [−0.000234, +0.000672] versus the previous six-reader, native, dual-likelihood and style combination. The difference versus rotating the partners was +0.000427 [−0.000077, +0.000987]. Both intervals resample whole official prompts. The experiment does not justify a new scoring component. Keep both adapters out. No submission was made from this trial.
+
+## Large batch rehearsal
+
+Version 23 measured a classifier on Kimi layer 69 for 473 training responses across 149 official prompts. Its average change in mixed balanced accuracy was +0.000363 [−0.000868, +0.001592]. Singletons lost 0.000740. Keep this classifier out.
+
+Version 24 started a private rehearsal at 19:48 UTC. It combines [the timing safeguards](#timing-safeguards) and the [large batch grouping change](more-sources.md#grouping-at-larger-volumes). Batches of up to 5,600 rows still use the original algorithm. Both inference paths pass the same synthetic grouping, permutation and failure tests. This rehearsal does not consume a scoring attempt.
