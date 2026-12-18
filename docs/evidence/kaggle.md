@@ -6,9 +6,12 @@ Check [team submissions](https://www.kaggle.com/competitions/name-that-llm/submi
 
 | Attempt | Private notebook and version | Status | Public balanced accuracy | Quota before | Manual selection |
 |---|---|---|---:|---:|---|
-| 1 | NTL Calibrated Qwen ensemble v1 | Running at 12:23 | Pending | 5 | None |
+| 1 | NTL Calibrated Qwen ensemble v1 | Running at 12:34 | Pending | 5 | None |
+| 2 | NTL Extended model validation v4 | Running at 12:34 | Pending | 4 | None |
 
 The first offline preview on two T4 cards completed the [four readers](gpu-validation.md) and validated a three-row Parquet file against the preview IDs. The inference script took 190.5 seconds. Correlations between the three stage-one readers and published training log scores on 54 diagnostic passages were 0.96892, 0.97281 and 0.99995. The fourth reader uses full training weights for prediction, so we excluded it from that check. The preview verifies compatibility only. A scoring rerun receives a different test file.
+
+The second preview completed in 16 min 31 s. It verified all six readers and the style adjustment. The recomputed 300 GLM training responses yielded a held-out pair AUC of 0.78738 and log loss of 0.55734. The published columns yielded 0.79498 and 0.55282 on the same prompt folds. The refit passed the discrimination check. None of the three preview rows reached the GLM threshold. Scoring coverage and use of optional stages during the hidden rerun remain unknown.
 
 ## Additional readers
 

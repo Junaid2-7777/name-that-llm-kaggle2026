@@ -100,7 +100,7 @@
       "evaluation.md#validation-protocol",
       "reference/competition.md#notebook-submission-checklist"
     ],
-    "deliverable": "Check the first submission, verify extended inference and record the best official result within quota"
+    "deliverable": "Check both submissions, evaluate three-label transfer on Kaggle and record the best official result within quota"
   },
   "constraints": {
     "tracked_scope": "docs/",

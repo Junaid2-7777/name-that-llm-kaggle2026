@@ -2,7 +2,7 @@
 
 **Final objective ≥ 0.950 private balanced accuracy. Minimum ≥ 0.752.** Matching the minimum leaves 19.8 percentage points to gain on the same sample. Predict the exact author of each passage among 18 models. Kaggle scores the average of the 18 recalls.
 
-**The first [Kaggle submission](evidence/kaggle.md) is running.** The six-reader model with one GLM likelihood check reached 0.7478 on simulated mixed groups. The [three-label comparison](evidence/kaggle.md#likelihood-transfer) raised this to 0.7760. Those comparisons reuse published training predictions. **No verified team score yet.** Read [agent instructions](AGENTS.md), [state](state.json) and the [next experiment](plan.md#next-experiment).
+**Two [Kaggle submissions](evidence/kaggle.md) are running.** The six-reader model with one GLM likelihood check reached 0.7478 on simulated mixed groups. The [three-label comparison](evidence/kaggle.md#likelihood-transfer) raised this to 0.7760. Those comparisons reuse published training predictions. **No verified team score yet.** Read [agent instructions](AGENTS.md), [state](state.json) and the [next experiment](plan.md#next-experiment).
 
 | Operating fact | Where to check |
 |---|---|

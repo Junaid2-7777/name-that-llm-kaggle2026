@@ -10,8 +10,8 @@
 
 **Check the [first scoring run](evidence/kaggle.md) and rehearse the stronger candidate.** The [Open Pool audit and CPU trial](evidence/open-pool.md) retained 43,561 rows. The [GPU training run](evidence/gpu-validation.md) produced the fallback encoder.
 
-1. Record the first official team result once Kaggle finishes scoring. Preserve the best successful run and check the daily allowance before another attempt.
-2. Verify the likelihood reader against published features on released passages. Rehearse six readers, the likelihood correction and the relative style adjustment together with a complete fallback after each stage.
+1. Record the official team results as Kaggle finishes scoring. Preserve the best successful run and check the daily allowance before another attempt.
+2. The six-reader rehearsal passed. Keep the validated single-GLM version available while checking the three-label comparison.
 3. The three-label replay favored using both GLM variants. Check numerical transfer and memory under the live token limit, then compare the new candidate with the best scored version.
 
 The private notebook, verification and rebuild instructions are in `docs/local/README.md` on the original workstation.
