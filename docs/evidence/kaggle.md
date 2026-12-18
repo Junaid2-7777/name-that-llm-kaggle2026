@@ -135,3 +135,18 @@ The baseline is six readers, a 30% share of the [native embedding scores](#indep
 Before ATLAS all 12 split and layout combinations improved. After ATLAS the mixed gain reversed to −0.00076 in a stress test that reduced the differences within two pairs of readers by 75%. These are exploratory comparisons after testing several alternatives. They use archived reader scores with uncertain upstream exposure and exclude e162, L24, the GPT specialist and Kimi. The mixed-size gain is small enough that the other readers could reverse it.
 
 A separate calibration using the sharpness and agreement of reader scores failed to improve both singleton and mixed layouts consistently. Replacing the existing style fit with an average incorporating punctuation and expression overlap moved mixed accuracy from 0.78074 to 0.78088. We retained the existing style fit.
+
+## GLM against the other authors
+
+The existing three-way classifier changes the order of Fable, GLM and Flash while preserving their combined probability. A second, binary classifier adjusts the probability assigned to the two GLM labels together. Training includes 449 examples from the three original labels and a sample of likely confusions from the other 15. Selection uses held-out reader scores. The full training fit adds 68 such examples at a cost of 7,942 positions. The main limit is 195,000 positions for both likelihood models. GLM alone can use up to another 25,000 to compare Kimi candidates.
+
+These local comparisons include the six readers, native embedding scores, assignment, style, the version comparisons and an ATLAS estimate. They exclude the GPT specialist, e162, L24 and Kimi. Each comparison uses three prompt splits and eight group draws per split. The cutoff for running both token models falls from 0.35 to 0.20 of the three labels’ combined probability. The last column uses the **same widened set of responses** on both sides. Intervals use 5,000 paired resamples of the 150 prompts.
+
+| Responses per prompt | Original | Wider set | Wider set and binary fit | Binary gain on the wider set, 95% interval |
+|---|---:|---:|---:|---:|
+| Two | 0.75022 | 0.75022 | 0.75393 | +0.00372 [0.00155, 0.00623] |
+| Mixed | 0.78602 | 0.78666 | 0.78924 | +0.00258 [0.00048, 0.00486] |
+
+The mixed comparison against the original fixed 96 decisions and spoiled 44 across repeated draws. The combined gain was +0.00322 [0.00104, 0.00558]. Increasing the sharpness of the incoming scores by 20% reduced it to +0.00148. Adding noise with a 0.35 standard deviation in log scores reduced it to +0.00161. Both stress intervals included zero. This comparison reuses the same upstream predictions and includes several development choices.
+
+The code intended for Kaggle matched the study within 2.1 × 10⁻¹⁰ in log probability over all 15 folds. A separate six-reader training replay using archived token scores and one five-fold split fixed 23 and lost 11, raising balanced accuracy from 0.73913 to 0.74357. Verify that comparison with fresh likelihoods before using a scoring attempt.
