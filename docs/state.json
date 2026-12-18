@@ -80,17 +80,26 @@
     "limitations": "Exploratory. Historical source selection and prompt ancestry remain uncertain.",
     "evidence": "evidence/open-pool.md"
   },
+  "gpu_validation": {
+    "training_version": 1,
+    "source": "released_prompt_folds",
+    "split_seed": 2026,
+    "balanced_accuracy": 0.4474819786229182,
+    "role": "fallback",
+    "evidence": "evidence/gpu-validation.md"
+  },
   "next_task": {
     "id": "offline-gpu-validation",
     "status": "open",
     "instructions": "plan.md#next-experiment",
     "inputs": [
+      "evidence/gpu-validation.md",
       "evidence/open-pool.md",
       "evidence/inputs.md",
       "evaluation.md#validation-protocol",
       "reference/competition.md#notebook-submission-checklist"
     ],
-    "deliverable": "Verify the private training outputs and rehearse an offline classifier for a scored Kaggle submission"
+    "deliverable": "Verify private notebook inference, submit a complete candidate within quota and check the resulting team score"
   },
   "constraints": {
     "tracked_scope": "docs/",

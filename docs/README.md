@@ -2,7 +2,7 @@
 
 **Final objective ≥ 0.950 private balanced accuracy. Minimum ≥ 0.752.** Matching the minimum leaves 19.8 percentage points to gain on the same sample. Predict the exact author of each passage among 18 models. Kaggle scores the average of the 18 recalls.
 
-**Private training and Kaggle validation.** The [Open Pool trial](evidence/open-pool.md) improved the [encoder with specialists](evidence/encoder.md) from 0.4423 to 0.4708 on the reference prompt split. The other two splits reached 0.4664 and 0.4768. These are exploratory local results. **No verified Kaggle team score yet.** Read [agent instructions](AGENTS.md) and [machine-readable state](state.json) first, then the [next experiment](plan.md#next-experiment).
+**Private Kaggle validation.** The [first GPU training run](evidence/gpu-validation.md) finished with 0.4475 on five held-out prompt folds. The four-reader replay ranged from 0.8017 to 0.8054 on nearly complete panels and fell to 0.7167 on mixed sizes. It uses published training predictions. **No verified Kaggle team score yet.** Read [agent instructions](AGENTS.md) and [machine-readable state](state.json) first, then the [next experiment](plan.md#next-experiment).
 
 | Operating fact | Where to check |
 |---|---|
@@ -21,6 +21,7 @@ Open one row for the task at hand. [State](state.json) owns current status. [Eva
 | Decide whether a result qualifies | [Score decisions](evaluation.md#score-decisions) | [Validation protocol](evaluation.md#validation-protocol) |
 | Check official labels, rules or timing | [Competition guide](reference/competition.md) | [Official archive audit](reference/data-audit.md) |
 | Reconstruct the shared pipeline | [41 inputs, rights and workarounds](evidence/inputs.md) | [Exact .752 versions](reference/public-evidence.md#the-exact-0752-versions) |
+| Review GPU experiments | [Training and reader validation](evidence/gpu-validation.md) | [Assignment risks](winning/joint-inference.md) |
 | Resume Open Pool training | [Screening and transfer](evidence/open-pool.md) | [Source history](reference/public-evidence.md#how-uneven-is-the-pool) |
 | Resume local training | [Encoder results and limitations](evidence/encoder.md) | [CPU control and transfer pilots](evidence/cpu-01.md) · [Compute](plan.md#api-keys-and-compute) |
 | Understand the public ranking | [Standings](evidence/leaderboard.md) | [What leaders disclosed](evidence/leader-evidence.md) |

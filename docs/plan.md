@@ -10,9 +10,9 @@
 
 **Rehearse an offline scoring notebook.** The [Open Pool audit and CPU trial](evidence/open-pool.md) retained 43,561 rows. External training improved all three prompt splits. The held-out collector score of 0.3118 makes cross-source transfer a concern.
 
-1. Check the private dual-T4 training run for data integrity, elapsed time, model compatibility, five-fold accuracy and a reloadable checkpoint. Compare external-only training with adaptation on official training folds.
-2. Verify the 14B readers against published predictions and check whether additional readers improve exact attribution. Keep published replays separate from measurements on new folds. Test text-derived context on sparse groups before adopting it.
-3. Validate dynamic IDs, label order, runtime and complete output in an offline scoring notebook. Check team quota before submitting. Preserve evidence of the returned score and diagnose the next material source of error.
+1. The [GPU training run](evidence/gpu-validation.md) finished. Use the adapted encoder as a fallback. Test the four calibrated readers against the pinned model versions and verify successful execution with internet disabled.
+2. Check that the intended readers completed, that the submitted labels align with all runtime IDs, and that scoring has a timing margin. Recheck the remaining daily team quota and record the official result.
+3. Evaluate additional readers and GLM likelihood features on the same held-out rows. Track independent and grouped gains separately under sparse layouts and monitor transfer to Kaggle.
 
 The private notebook, verification and rebuild instructions are in `docs/local/README.md` on the original workstation.
 
