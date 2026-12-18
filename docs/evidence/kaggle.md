@@ -6,7 +6,7 @@ Check [team submissions](https://www.kaggle.com/competitions/name-that-llm/submi
 
 | Attempt | Private notebook and version | Status | Public balanced accuracy | Quota before | Manual selection |
 |---|---|---|---:|---:|---|
-| 1 | NTL Calibrated Qwen ensemble v1 | Running at 12:59 | Pending | 5 | None |
+| 1 | NTL Calibrated Qwen ensemble v1 | Succeeded by 13:15 | 0.642 | 5 | None |
 | 2 | NTL Extended model validation v4 | Running at 12:59 | Pending | 4 | None |
 | 3 | NTL Extended model validation v7 | Running at 12:59 | Pending | 3 | None |
 

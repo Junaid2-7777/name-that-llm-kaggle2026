@@ -10,7 +10,7 @@
 
 **Check the [first scoring run](evidence/kaggle.md) and rehearse the stronger candidate.** The [Open Pool audit and CPU trial](evidence/open-pool.md) retained 43,561 rows. The [GPU training run](evidence/gpu-validation.md) produced the fallback encoder.
 
-1. Record the official team results as Kaggle finishes scoring. Preserve the best successful run and check the daily allowance before another attempt.
+1. Best public score after checking run 1 is 0.642. The shortfall to 0.752 is 0.110. Evaluate transfer before committing another scoring attempt. Verify any outstanding results and recheck the quota before submitting.
 2. The six-reader rehearsal passed. Keep the validated single-GLM version available while checking the three-label comparison.
 3. The [paired refit](evidence/kaggle.md#refit-on-kaggle) passed on Kaggle. Compare the official results and check for any execution failures. Keep the remaining attempts for distinct candidates with positive evidence.
 
