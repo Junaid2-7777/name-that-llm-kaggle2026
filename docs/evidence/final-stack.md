@@ -1,6 +1,6 @@
 # The errors left by a team at 0.758
 
-**Start with Google, OpenAI and Anthropic versions.** Of 548 mistakes in a released final prediction matrix, 398 were *within* one of those three families. Just two were GLM versus Flash. In the [seven-reader diagnostic](reader-audit.md) there were 84 GLM versus Flash mistakes. These are different systems. The contrast changes where we should look for improvement once the standard likelihood stages are in place.
+Of 548 errors in another team’s released prediction matrix, **398 involved a swap within Google, OpenAI or Anthropic**. Just two were GLM versus Flash. In the [seven-reader diagnostic](reader-audit.md) there were 84 GLM versus Flash mistakes. These are different systems. See [our own follow-up tests](../winning/README.md#experiment-priorities) for the results of targeting these families.
 
 ## What the file can tell us
 

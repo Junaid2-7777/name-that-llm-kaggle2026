@@ -1,6 +1,6 @@
 # The two 0.752 notebooks share 41 inputs
 
-**Decision on 18 December 2026.** Use paysis V1 as the architectural reference. Compare Kirill V57's early correction separately. Use the [official-only CPU model](cpu-01.md) as our measured local control. Both public pipelines have blockers for exact reproduction. Neither supplies a clean validation baseline for our team.
+**Reference inventory completed December 18, 2026.** Paysis V1 and Kirill V57 share 41 inputs. Both have blockers for exact reproduction. The [official-only CPU model](cpu-01.md) provided the first local control. [Our Kaggle pipeline](kaggle.md#first-three-scoring-runs) uses a separate set of mounted readers.
 
 ## Storage and compute
 
@@ -14,9 +14,9 @@
 | GLM-5.3-Flash IQ3 | 117.61 | Six segments used with the INT4 model. |
 | Other files listed | 133.28 | Smaller backbones, caches, tools, probes and metadata. |
 
-The [public runs](../reference/public-evidence.md#the-exact-0752-versions) show two T4s. The source stages stream weights through GPUs while reading mounted files. Even a small queue can require a full read of a large model. This saves resident memory but leaves a throughput problem. The 44 s and 22 s previews take different shortcuts and provide no measurement of full inference. The two exports record image IDs 31481 and 31523 and inconsistent GPU flags. Verify actual devices, attachment access, cold reads and the [offline time budget](../plan.md#api-keys-and-compute) before scheduling a full pass. No accelerator quota has been verified.
+The [public runs](../reference/public-evidence.md#the-exact-0752-versions) show two T4s. The source stages stream weights through GPUs while reading mounted files. Even a small queue can require a full read of a large model. This saves resident memory but leaves a throughput problem. The 44 s and 22 s previews take different shortcuts and provide no measurement of full inference. The two exports record image IDs 31481 and 31523 and inconsistent GPU flags. Verify actual devices, attachment access, cold reads and the [offline time budget](../plan.md#api-keys-and-compute) before scheduling a full pass. Our [dual-T4 training run](gpu-validation.md#encoder-training) confirmed access for that job. Recheck quota for each new run.
 
-Start locally with the 874,800-byte official ZIP. For a future larger run, attach eligible hosted inputs directly on Kaggle. First measure one compact reader. Add a heavyweight branch only after it clears rights review and demonstrates useful corrections per second on the intended runtime. Removing only the three setup-only sources saves 278,098,227,521 declared bytes and still leaves about 1.87 TB in the table. Removing any checked file requires changing the derivative's setup checks.
+We started locally with the 874,800-byte official ZIP. The 2.15 TB figure describes the references’ declared inputs. Kaggle mounts avoid a full local download. Removing only the three setup-only sources saves 278,098,227,521 declared bytes and still leaves about 1.87 TB in the table. Removing any checked file requires changing the derivative's setup checks.
 
 ## Reconciliation and evidence
 
@@ -31,7 +31,7 @@ Compared [paysis V1 inputs](https://www.kaggle.com/code/paysis/ntl-743-pub27lp20
 
 Each row applies to **both** versions. Links preserve owner, slug and variant. The version comes from the attachment, the license from the source listing or its description. Both top-level notebooks list Apache 2.0. The terms on the individual inputs still apply.
 
-**Access for every row** was a visible source page from the signed-in Kaggle account. Rows 01 and 04 also have verified local archives. Other downloads, byte identity, ease of access for every competitor and rights to redistribute remain unverified. The notebook in row 21 has three private upstream datasets. A visible card or a public output alone cannot resolve those dependencies. Follow the [competition data protections and external resource requirements](../reference/competition.md#data-protection-and-external-resources).
+**Access for every row** was a visible source page from the signed-in Kaggle account. The initial inventory verified local archives for rows 01 and 04. See the [dataset register](../data-sources.md) for later downloads. Full byte identity, accessibility to every competitor and redistribution rights remain unverified. The notebook in row 21 has three private upstream datasets. A visible card or a public output alone cannot resolve those dependencies. Follow the [competition data protections and external resource requirements](../reference/competition.md#data-protection-and-external-resources).
 
 **Active** means the published path has a consumer. **Conditional** means the stage also needs a qualifying queue or available runtime. **Setup only** means files are checked or linked with no direct prediction use found on this invocation. None establishes hidden-run completion. Substitutes change the system and require new validation.
 

@@ -1,8 +1,8 @@
 # Learn the author from matched answers
 
-**First bet.** Train an 18-way classifier to tell two authors apart when they answer the same question. Require the classifier to identify either answer on its own. Compare it to the same model trained on exactly the same passages without the paired objective. If the difference survives a change of collection source and adds value to a strong ensemble, scale that training recipe.
+**Proposed 18-way comparison.** Train an 18-way classifier to tell two authors apart when they answer the same question. Require the classifier to identify either answer on its own. Compare it to the same model trained on exactly the same passages without the paired objective. If the difference survives a change of collection source and adds value to a strong ensemble, scale that training recipe.
 
-This is a proposed experiment. It does not establish what the teams scoring 0.84 do. The opportunity is to exploit information in the *training design* even if every test passage has a different prompt. A successful version would add no pairing step to the scoring notebook.
+The full 18-way matched objective remains untested. [V21](../evidence/kaggle.md#matched-gemini-training) compared two Gemini authors with a shuffled control. Separate five-author trials tested [GPT](../evidence/kaggle.md#training-a-five-way-gpt-classifier) and [Claude](../evidence/kaggle.md#claude-transfer) across collections. None justified adding those adapters. A successful single-passage objective would add no pairing step at inference.
 
 ## What the current evidence justifies
 
@@ -77,7 +77,7 @@ Use provenance to split, filter and sample. Only the answer enters the productio
 | [Claude generations](https://www.kaggle.com/datasets/kaanefekeles/ntl-claude-api-generations) | Compare closely related authors on fresh, matched requests. | Exclude the 3,857 reported prompt replays and related descendants from strict comparisons. |
 | [Gemini pairs](https://www.kaggle.com/datasets/c0nn1e/ntl-gemini-37-38-flash-matched-pairs) | Test transfer from a different date and generation route. | Keep an unfiltered control. An em-dash filter could hide the very discrepancy being measured. |
 | [OpenAI panel](https://www.kaggle.com/datasets/enaimaan/ntl-openai-generated-responses) | Test Luna, Sol, Terra and Astra on shared prompts where rights allow. | Check prompt and response rights separately. GPT-5.5 needs another source. |
-| [Open Pool](https://www.kaggle.com/datasets/crtproduction/name-that-llm-open-pool) | Broad coverage and a direct comparison to the smaller selection. | The v23 card describes filtering new additions with a classifier trained on all official labels. Mark that dependency even after deduplication. Select independently obtained unfiltered inputs for a strict comparison. |
+| [Open Pool](https://www.kaggle.com/datasets/crtproduction/name-that-llm-open-pool) | The [completed screen](../evidence/open-pool.md) retained nine sources for exploratory training. | The v23 card describes filtering new additions with a classifier trained on all official labels. Mark that dependency even after deduplication. Select independently obtained unfiltered inputs for a strict comparison. |
 
 See the independent [Gemini length and filter checks](../evidence/gemini.md) and [Claude and OpenAI coverage audit](../evidence/panels.md) before choosing any of these sources. The OpenAI archive is on hold for rights review. The Claude card discloses settings chosen using official examples, which limits its role in independent validation.
 

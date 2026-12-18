@@ -2,7 +2,7 @@
 
 **The gain from enforcing distinct authors fell from 8.91 percentage points with 18 answers per prompt to 0.43 points with two.** Both scenarios gave the solver the true prompt groups. When we shuffled passages into unrelated groups of 18, assignment cost 6.66 points. Group size and grouping errors can change the conclusion even with identical classifiers.
 
-The [competition data description](https://www.kaggle.com/competitions/name-that-llm/data) gives test passages an ID and text. It omits the prompt ID. The [evaluation page](https://www.kaggle.com/competitions/name-that-llm/overview/evaluation) reports unequal model counts in the test set. Neither page establishes a hidden group-size distribution or guarantees distinct authors within a prompt. The following scenarios use only `train.csv`.
+The [competition data description](https://www.kaggle.com/competitions/name-that-llm/data) gives test passages an ID and text. It omits the prompt ID. The [evaluation page](https://www.kaggle.com/competitions/name-that-llm/overview/evaluation) reports unequal model counts in the test set. Neither page establishes a hidden group-size distribution or guarantees distinct authors within a prompt. The following scenarios use only `train.csv`. The later [V22 and V25 tests](kaggle.md#v25-handoff) use external passages and inferred groups.
 
 ## Results
 

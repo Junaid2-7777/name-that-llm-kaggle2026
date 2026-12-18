@@ -1,27 +1,30 @@
 # Name That LLM · start here
 
-**Final objective ≥ 0.950 private balanced accuracy. Minimum ≥ 0.752.** Matching the minimum leaves 19.8 percentage points to gain on the same sample. Predict the exact author of each passage among 18 models. Kaggle scores the average of the 18 recalls.
+Predict which of 18 models wrote each passage. Kaggle averages the 18 per-model recalls. Our minimum is **0.752** and our goal is **0.950 on the final private leaderboard**.
 
-**Our best [Kaggle public score](evidence/kaggle.md#team-submissions) is 0.710.** Below the minimum. The final private result is unknown. Read [agent instructions](AGENTS.md), [state](state.json) and the [next experiment](plan.md#next-experiment).
+**Paused at [V25](evidence/kaggle.md#v25-handoff).** At the [December 18 check](evidence/kaggle.md#team-submissions), V7 led with **0.710**, 0.042 below the minimum. V19 was the latest submission. V25 tests readers on a separate collection and cannot receive a competition score. Use [state.json](state.json) for the latest verified status.
+
+To resume, follow the [next steps](plan.md#next-experiment). The [agent instructions](AGENTS.md) cover privacy, permissions and how to keep the record current.
 
 | Operating fact | Where to check |
 |---|---|
 | Five submissions per team per day, including scoring failures. Up to two count for judging. | [Quota and selection](evaluation.md#submissions-and-selection) |
-| Entry and mergers by January 6, 2027. Plan for final submission January 13. Both deadlines are 23:59 UTC. | [Timeline and discrepancy](reference/competition.md#dates-to-plan-around) |
+| Entry and team mergers close January 6, 2027. Final submission closes **January 14, 2027**. Both cutoffs are 23:59 UTC. | [Official timeline and IST conversion](reference/competition.md#dates-to-plan-around) |
 | Offline notebook, nine hours, dynamic test IDs, `submission.parquet` | [Submission checklist](reference/competition.md#notebook-submission-checklist) |
-| 0.752 shared notebook, 0.818 public tenth, 0.842 public first | [December 18 snapshot](evidence/leaderboard.md). These are external observations. |
+| External scores, shared notebooks and dated rankings | [Published methods](reference/public-evidence.md) · [Leaderboard export](evidence/leaderboard.md) |
 
 ## Find the right document
 
-Open one row for the task at hand. [State](state.json) owns current status. [Evaluation](evaluation.md) owns score decisions. Historical research keeps its original numbers.
+Read only the row relevant to the decision. Dates, data sources and evaluation methods stay with each result.
 
 | Task | Read first | Follow up when needed |
 |---|---|---|
-| Resume work or hand it off | [Next steps and milestones](plan.md) | [Record a result](evaluation.md#record-a-result) |
+| Resume work or hand it off | [State](state.json) · [Next steps](plan.md#next-experiment) | [Record a result](evaluation.md#record-a-result) |
+| Check a submission, rehearsal or diagnostic | [Team submissions](evidence/kaggle.md#team-submissions) · [V25 handoff](evidence/kaggle.md#v25-handoff) | [External reader results](evidence/kaggle.md#external-reader-results) |
 | Decide whether a result qualifies | [Score decisions](evaluation.md#score-decisions) | [Validation protocol](evaluation.md#validation-protocol) |
 | Check official labels, rules or timing | [Competition guide](reference/competition.md) | [Official archive audit](reference/data-audit.md) |
 | Reconstruct the shared pipeline | [41 inputs, rights and workarounds](evidence/inputs.md) | [Exact .752 versions](reference/public-evidence.md#the-exact-0752-versions) |
-| Review GPU experiments | [Training and reader validation](evidence/gpu-validation.md) | [Assignment risks](winning/joint-inference.md) |
+| Revisit the fallback encoder and first four readers | [Training and reader validation](evidence/gpu-validation.md) | [Assignment risks](winning/joint-inference.md) |
 | Track data and pending requests | [Dataset register](data-sources.md) | [Transfer tests](evidence/more-sources.md) |
 | Resume Open Pool training | [Screening and transfer](evidence/open-pool.md) | [Source history](reference/public-evidence.md#how-uneven-is-the-pool) |
 | Resume local training | [Encoder results and limitations](evidence/encoder.md) | [CPU control and transfer pilots](evidence/cpu-01.md) · [Compute](plan.md#api-keys-and-compute) |

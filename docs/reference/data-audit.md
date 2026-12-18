@@ -1,6 +1,6 @@
 # Name That LLM data audit
 
-Measured on 18 December 2026 from the ZIP on the [Kaggle Data tab](https://www.kaggle.com/competitions/name-that-llm/data). The figures describe the downloadable files. The hidden scoring passages were unavailable.
+Measured on 18 December 2026 from the ZIP on the [Kaggle Data tab](https://www.kaggle.com/competitions/name-that-llm/data). The figures describe the downloadable files. The hidden scoring passages were unavailable. For later downloads and external training sources see the [dataset register](../data-sources.md). For the notebook runs see [team submissions](../evidence/kaggle.md#team-submissions).
 
 **Keep all answers to a prompt in the same validation fold. Preserve punctuation and whitespace.** Among 2,699 training passages, 2,507 (92.9%) have a closer lexical match to a sibling answer than to any other prompt. Meanwhile, a single punctuation feature, the presence of an em dash, varies substantially across model families.
 

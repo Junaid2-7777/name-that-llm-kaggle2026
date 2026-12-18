@@ -8,8 +8,8 @@ Use [state.json](state.json) for the current thresholds and verified team result
 
 | Evidence available | Decision | Agent action |
 |---|---|---|
-| No verified team result, pending run or failed submission | Unverified | Preserve null for unknowns. Record a failed attempt separately. |
-| Local score, simulation, someone else's notebook or published prediction file | Research evidence only | Compare like with like. Never populate a team score from this source. |
+| No verified score for the run, including pending or failed submissions | Unverified for that run | Keep its score null. Record a failure separately and preserve any earlier successful result. |
+| Local result, external evaluation, replay, forecast or another team’s score | Research evidence only | Record the population, model stages and data available at inference. Keep team results unchanged. |
 | Own public submission below 0.752 | Below minimum | Diagnose the gap. Do not describe the version as meeting the minimum. |
 | Own public submission at least 0.752, including 0.950 or higher | Provisional minimum met | Preserve the successful version and continue improving private generalization. The final result remains unknown. |
 | Own final private score below 0.752 | Below minimum | Record the result and shortfall. |
@@ -18,9 +18,15 @@ Use [state.json](state.json) for the current thresholds and verified team result
 
 Use the most precise official value available. Never round a lower value up to claim a pass. A displayed score has the precision Kaggle gives it. Keep the best successful public run separate from the latest run and from the versions chosen for judging. A weaker experiment does not erase an earlier success. A reproducible, compliant notebook remains necessary regardless of score.
 
+### Interpreting versions
+
+A saved Kaggle version can train a model, test readers, rehearse inference or produce a submission. Only a separate scoring attempt can earn a team score. A successful notebook run confirms execution. Check the output, the worker logs and the [team attempt table](evidence/kaggle.md#team-submissions) separately.
+
+For [V22 and V25](evidence/kaggle.md#v25-handoff), record which prompts were screened, when answers were removed and whether models saw complete groups. The same number of passages does not make two samples paired. A change in absolute accuracy across them cannot isolate a model change.
+
 ## Submissions and selection
 
-The [competition rules](https://www.kaggle.com/competitions/name-that-llm/rules) specify **five submissions per team per day**. The rules state no separate lifetime total for a team. Once authorized, a team may submit again on subsequent days within that daily allowance until the [deadline](reference/competition.md#dates-to-plan-around). Check the actual quota before submitting. [Failed scoring submissions consume attempts](https://www.kaggle.com/code-competition-debugging). A merger has its own [combined history check](reference/competition.md#entry-collaboration-and-eligibility).
+The [competition rules](https://www.kaggle.com/competitions/name-that-llm/rules) specify **five submissions per team per day**. The rules state no separate lifetime total for a team. A team may submit again on subsequent days within that daily allowance until the [deadline](reference/competition.md#dates-to-plan-around). Check the actual quota before submitting. [Failed scoring submissions consume attempts](https://www.kaggle.com/code-competition-debugging). A merger has its own [combined history check](reference/competition.md#entry-collaboration-and-eligibility).
 
 Up to **two** successful submissions count for final judging. If fewer are selected, Kaggle fills remaining slots from the best-scoring submissions. Verify the chosen versions on [Submissions](https://www.kaggle.com/competitions/name-that-llm/submissions). Prefer a reproducible candidate that clears the provisional minimum and a strong alternative that wins under different plausible shifts. Flag any shortfall explicitly. Use the quota to compare justified complete systems. Keep development comparisons offline.
 
@@ -58,6 +64,6 @@ Keep detailed experiment artifacts private. For each comparison use these fields
 }
 ```
 
-Use `local_grouped`, `external_report`, `own_public` or `own_final_private` for `source`. Update a non-null team result only from the matching official source. Record score, version or official final standing, time and an evidence link. For example, the resulting object under `best_public` needs `balanced_accuracy`, `version`, `observed_at_utc` and `evidence`. Keep any restricted details in private storage.
+Use `local_grouped` for folds on the official release, `external_validation` for our measurements on other collections, `replay` for simulations and `external_report` for third-party results. Reserve `own_public` and `own_final_private` for our verified Kaggle scores. Update a non-null team result only from the matching official source. Record score, version or official final standing, time and an evidence link. For example, the resulting object under `best_public` needs `balanced_accuracy`, `version`, `observed_at_utc` and `evidence`. Keep any restricted details in private storage.
 
 For local comparisons record the fold and source exclusions, per-label recall, top-k coverage, paired uncertainty, costs, fallback behavior and rights. Only fill deltas for identical evaluation populations. For a submission record whether scoring completed, the remaining daily allowance if shown, and selection status. Never publish hidden data or credentials.

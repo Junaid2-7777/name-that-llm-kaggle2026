@@ -1,6 +1,6 @@
 # GPU training and four-reader validation
 
-**December 18, 2026.** A private offline training job finished on two Kaggle T4 cards. The adapted encoder reached **0.447482** on released examples held out by prompt. We retained it as a fallback. A separate replay suggested that a four-reader ensemble could do better, especially when many answers share one prompt. The replay relies on published predictions and a favorable group layout. No entry on this page establishes a leaderboard score.
+**December 18, 2026.** A private offline training job finished on two Kaggle T4 cards. The adapted encoder reached **0.447482** on released examples held out by prompt. We retained it as a fallback. A separate replay suggested that a four-reader ensemble could do better, especially when many answers share one prompt. The replay relies on published predictions and a favorable group layout. See the [first three scoring runs](kaggle.md#first-three-scoring-runs) for the subsequent deployments. The encoder score applies only to the held-out prompts.
 
 ## Encoder training
 

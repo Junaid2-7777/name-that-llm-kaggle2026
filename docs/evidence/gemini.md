@@ -70,6 +70,8 @@ Hyphen direction agrees despite a large baseline shift. Official 3.7 uses a hyph
 
 ## The experiment this justifies
 
+[V21](kaggle.md#matched-gemini-training) compared real pairs with rotated partners on identical passages. The matched adapter failed to improve on the control reliably. Both were excluded. The broader controls below would require a new trial.
+
 1. **Hold the author and source pool, root splits and evaluation examples fixed.** Compare all complete pairs, clean pairs, and a size-matched sample drawn to reproduce the clean target-length histogram and batch distribution without selecting on punctuation. Report the different training roots retained and the loss of support in each cell. Cap weights or restrict to common support. Apply identical exclusions to every source sharing these prompt roots.
 2. **Separate marginal style from the pairing mechanism.** Compare standard single-passage training against the [matched loss](../winning/data-strategy.md) and a control matching authors and length buckets across unrelated roots. Equal-length paired data can be valuable for learning style. It cannot validate a test rule that pairs texts by similar lengths. Measure both singleton and sparse-group scores.
 3. **Protect against version confusion.** Compare dated, verified served-version records with an inclusive arm that flags uncertain routes. Quarantine suspected aliases and prompt replays in the strict arm. If clean independent evidence for a historical version is insufficient, report that limitation. Keep a Google head covering 3.1, 3.6, 3.7 and 3.8.

@@ -2,7 +2,7 @@
 
 **The three-way blend scored 34.597% balanced accuracy on held-out prompts.** The same recipe scored 16.334% when rows were shuffled across folds. Group by `prompt_id` for model selection. The [official dataset description](https://www.kaggle.com/competitions/name-that-llm/data) says the hidden passages answer new prompts.
 
-These are local cross-validation results on all 2,699 training passages from the 18 December 2026 download. No model here used test passages or external data. No scores came from a Kaggle submission.
+These are local cross-validation results on all 2,699 training passages from the 18 December 2026 download. No model here used test passages or external data. No scores came from a Kaggle submission. See [cpu-01](cpu-01.md) for the next local comparison and [team submissions](kaggle.md#team-submissions) for official results.
 
 ## Measured results
 

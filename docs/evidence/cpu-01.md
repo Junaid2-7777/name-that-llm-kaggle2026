@@ -2,7 +2,7 @@
 
 **18 December 2026 · local development only.** Keep the official-only tree blend as the control. Its balanced accuracy was **0.375613** on the original five-fold split, up from **0.345973**. The Claude and Gemini specialists together reached **0.395986** on those same held-out passages. Treat that second result as exploratory because the external sources have unresolved dependencies on development data.
 
-No hidden examples were available. Neither result qualifies for the [0.752 minimum or 0.950 private objective](../evaluation.md#score-decisions). See the [41-input audit](inputs.md) for why we have not reproduced the shared public approach.
+No hidden examples were available. Neither result qualifies for the [0.752 minimum or 0.950 private objective](../evaluation.md#score-decisions). This control preceded the [frozen encoder](encoder.md) and [screened pool](open-pool.md). The [41-input audit](inputs.md) explains the limits of reproducing the public approach.
 
 ## What changed
 
@@ -101,4 +101,4 @@ CPU runs used an AMD Ryzen 9 5900HX, Python 3.12.15, NumPy 2.5.5, SciPy 1.18.1, 
 | Two-specialist notebook with 4,000 synthetic rows | 65.51 s, peak 789 MB. The three preview predictions agreed after reversing their order. |
 | Two-specialist notebook with saved held-out control scores | All 2,699 score vectors and output labels matched the joint experiment exactly, including 101 Claude and 72 Gemini changes. |
 
-The notebook cells ran locally with relocated input and output paths. No package installation is embedded. The three examples alone would miss both specialist changes, so a separate parity check replaced the base reader with its held-out scores and exercised the packaged specialists. These checks establish local execution and file integrity only. The synthetic batch has no accuracy interpretation. Actual Kaggle hardware, environment, cold starts and a scored run remain unverified.
+The notebook cells ran locally with relocated input and output paths. No package installation is embedded. The three examples alone would miss both specialist changes, so a separate parity check replaced the base reader with its held-out scores and exercised the packaged specialists. These checks establish local execution and file integrity only. The synthetic batch has no accuracy interpretation. This local notebook has no Kaggle timing or public result. The [scored versions](kaggle.md#team-submissions) use a different pipeline.

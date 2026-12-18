@@ -23,12 +23,40 @@
     "final_private": null,
     "selected_versions": []
   },
+  "last_check": {
+    "observed_at_utc": "2026-12-18T21:07Z",
+    "attempts_on_utc_date": 5,
+    "latest_submitted_version": 19,
+    "scoring_in_progress": [11, 19],
+    "attempts": "evidence/kaggle.md#team-submissions",
+    "validation": {
+      "version": 25,
+      "source": "external_validation",
+      "submitted": false,
+      "status": "running",
+      "prompt_groups": 120,
+      "passages": 1080,
+      "balanced_accuracy": null,
+      "evidence": "evidence/kaggle.md#v25-handoff"
+    }
+  },
   "submission_limits": {
     "per_team_per_day": 5,
     "scoring_failures_count": true,
     "separate_overall_cap_stated": false,
     "max_final_selections": 2,
     "details": "evaluation.md#submissions-and-selection"
+  },
+  "next_task": {
+    "id": "reconcile-submissions-and-external-validation",
+    "status": "paused",
+    "instructions": "plan.md#next-experiment",
+    "inputs": [
+      "evidence/kaggle.md#team-submissions",
+      "evidence/kaggle.md#v25-handoff",
+      "evaluation.md#record-a-result"
+    ],
+    "deliverable": "On resumption reconcile the pending scores, verify and evaluate V25 separately, then check quota before considering V24."
   },
   "reference_inventory": {
     "status": "complete",
@@ -57,6 +85,7 @@
   },
   "current_local": {
     "run_id": "encoder-02",
+    "role": "frozen_encoder_control",
     "source": "local_grouped",
     "split_seed": 2026,
     "official_supervision": {
@@ -77,6 +106,7 @@
   },
   "pool_training": {
     "run_id": "pool-02",
+    "role": "screened_cpu_comparison",
     "source": "local_grouped",
     "screened_rows": 43561,
     "labels": 18,
@@ -92,21 +122,6 @@
     "balanced_accuracy": 0.4474819786229182,
     "role": "fallback",
     "evidence": "evidence/gpu-validation.md"
-  },
-  "next_task": {
-    "id": "check-team-score-and-extended-inference",
-    "status": "paused",
-    "instructions": "plan.md#next-experiment",
-    "inputs": [
-      "evidence/kaggle.md",
-      "evidence/gpu-validation.md",
-      "evidence/open-pool.md",
-      "evidence/more-sources.md",
-      "evidence/inputs.md",
-      "evaluation.md#validation-protocol",
-      "reference/competition.md#notebook-submission-checklist"
-    ],
-    "deliverable": "On resumption verify V11 and V19 scores, evaluate V25 on the 120 held-out groups and recheck quota"
   },
   "constraints": {
     "tracked_scope": "docs/",
@@ -124,6 +139,8 @@
     "task_index": "README.md",
     "dataset_register": "data-sources.md",
     "score_decisions": "evaluation.md",
+    "team_results": "evidence/kaggle.md#team-submissions",
+    "external_tests": "evidence/kaggle.md#external-reader-results",
     "experiments": "winning/README.md",
     "target_math": "evidence/gap-math.md",
     "deadlines": "reference/competition.md#dates-to-plan-around"

@@ -1,6 +1,8 @@
 # Model experiments that could improve the shared pipeline
 
-**The main hypothesis is that the right author is often already under consideration, but the best evidence is arriving too late or was learned on the wrong collection.** Test one training change and one scoring change independently. A positive result must survive the standard public stages and the actual notebook clock. This document specifies proposals. The only competition measurements used here are the linked diagnostics and public reports.
+**The main hypothesis is that the right author is often already under consideration, but the best evidence is arriving too late or was learned on the wrong collection.** Test one training change and one scoring change independently. A positive result must survive the standard public stages and the actual notebook clock.
+
+The comparisons below are proposals. Check the [experiment record](README.md#experiment-priorities) first. The [timing trials](../evidence/kaggle.md#running-the-two-gpus-concurrently) measured scheduling. They leave the effect of early versus late placement unresolved.
 
 **Design constraint for the [0.950 final goal](../evidence/gap-math.md#what-0950-requires).** In the released V2 matrix a fixed provider and a two-label shortlist each rule out reaching 0.950. Measure candidate coverage on all rows and after any routing or time cutoff. Compare a wider shortlist, an unrestricted initial classifier and a path that can change provider. A component can contribute to the combined score even if its standalone ceiling is lower.
 

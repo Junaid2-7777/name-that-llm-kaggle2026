@@ -2,7 +2,7 @@
 
 **18 December 2026 · local grouped validation · encoder-02.** The independent blend trained with official labels alone reached **0.425618** on the reference split. Adding the exploratory external specialists reached **0.442294**. Comparing related answers increased that to **0.461549** on nearly complete prompt groups. Keep this last step optional. It can change a decision on an unrelated passage.
 
-**The 0.752 minimum remains open.** Even picking the correct author whenever it appears among the independent model’s first three candidates would reach only 0.7435 here. The [0.950 objective](../evaluation.md#score-decisions) requires at least eight candidates if the shortlist length is fixed on this ranking even with perfect selection. All figures here come from the same released training data. The team has no verified Kaggle score.
+**Limits of encoder-02.** Even picking the correct author whenever it appears among the independent model’s first three candidates would reach only 0.7435 here. The [0.950 objective](../evaluation.md#score-decisions) requires at least eight candidates if the shortlist length is fixed on this ranking even with perfect selection. All figures here come from the same released training data. See [team submissions](kaggle.md#team-submissions) for the separate Kaggle pipeline.
 
 ## What improved
 
@@ -138,8 +138,8 @@ We tested private notebooks with local input paths. They require a verified chec
 | One encoder head, no external specialists, three released examples | 18.84 s, peak 1.16 GB |
 | SVM and expanded specialists, three examples | 60.43 s, peak 1.43 GB |
 | Same SVM notebook, 4,000 synthetic rows with full encoding | 393.49 s, peak 1.48 GB. The three preview predictions stayed the same after reversal. |
-| Current two-head notebook with expanded specialists, three examples | 99.56 s, peak 1.40 GB. Output passed schema and ID checks. |
-| Saved held-out CPU, SVM and ridge scores passed through the current notebook | 5,398 decisions matched across the independent and context cases. The largest score difference was below 5 × 10⁻¹⁶. Context was recomputed inside each held-out fold. |
-| Current two-head notebook, 4,000 synthetic rows, cached repeated training features | 72.69 s, peak 1.56 GB. Used 3,997 cached rows and freshly encoded the preview and 16 cross-checks. Preview and repeated predictions agreed. |
+| Two-head encoder-02 notebook with expanded specialists, three examples | 99.56 s, peak 1.40 GB. Output passed schema and ID checks. |
+| Saved held-out CPU, SVM and ridge scores passed through the encoder-02 notebook | 5,398 decisions matched across the independent and context cases. The largest score difference was below 5 × 10⁻¹⁶. Context was recomputed inside each held-out fold. |
+| Two-head encoder-02 notebook, 4,000 synthetic rows, cached repeated training features | 72.69 s, peak 1.56 GB. Used 3,997 cached rows and freshly encoded the preview and 16 cross-checks. Preview and repeated predictions agreed. |
 
-The current two-head notebook has no built-in feature cache. An uncached 4,000-row run of this exact version, hosted dependencies, real test layout, submission and leaderboard score remain unverified. See [next work](../plan.md#next-experiment) for the larger source audit and [the score rules](../evaluation.md#score-decisions) before interpreting any local result.
+The two-head encoder-02 notebook has no built-in feature cache. Its uncached 4,000-row runtime and hosted dependencies remain unverified. It was a local control. The [subsequent source audit](open-pool.md) led to separate [GPU training](gpu-validation.md#encoder-training).

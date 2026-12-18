@@ -9,11 +9,11 @@ Checked on **18 December 2026**. Kaggle hosts this Featured Code Competition. Go
 | Launch | 14 Oct 2026, 13:15 | 14 Oct 2026, 18:45 |
 | Accept rules and enter | 6 Jan 2027, 23:59 | 7 Jan 2027, 05:29 |
 | Join or merge teams | 6 Jan 2027, 23:59 | 7 Jan 2027, 05:29 |
-| **Final submission** | **13 Jan 2027, 23:59** | **14 Jan 2027, 05:29** |
+| **Final submission** | **14 Jan 2027, 23:59** | **15 Jan 2027, 05:29** |
 
-**Use the earlier final deadline.** The [written timeline](https://www.kaggle.com/competitions/name-that-llm/overview/timeline) specifies January 13 and a 23:59 UTC default. The [overview](https://www.kaggle.com/competitions/name-that-llm/overview) close tooltip displayed Friday January 15 at 05:29 IST, equivalent to January 14 at 23:59 UTC. That is a full day later. The rules direct participants to the written timeline. I found no announcement resolving the discrepancy. The start time comes from the start tooltip.
+[Section 3 of the rules](https://www.kaggle.com/competitions/name-that-llm/rules) points to the [Overview timeline](https://www.kaggle.com/competitions/name-that-llm/overview/timeline). On December 18 at 21:07 UTC the written timeline listed January 14 for final submission and 23:59 UTC as the default cutoff. This agrees with the close tooltip in India Standard Time. The launch time comes from the start tooltip.
 
-For a practical buffer, have two successful candidates saved and selected **by January 11 UTC**. This is a planning recommendation. Kaggle may revise the dates. Recheck the timeline, official discussions and submission status before the cutoff. A committed notebook alone does not establish receipt of a submission.
+January 11 UTC is our internal target for having two successful candidates selected. Recheck the written timeline and [submitted versions](https://www.kaggle.com/competitions/name-that-llm/submissions) before close. Saving a notebook version and submitting it for scoring are separate actions.
 
 ## The prediction problem
 

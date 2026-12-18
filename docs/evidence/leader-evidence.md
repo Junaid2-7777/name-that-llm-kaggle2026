@@ -4,7 +4,7 @@
 
 I cross-referenced the account links in the [December 18 leaderboard](leaderboard.md) with public Kaggle contributions, including the model listings and recent discussion pages where available. Ranks are a snapshot. Posts may predate the displayed rank, a team merger or the current solution. A release proves availability. A question establishes interest. Neither proves use or a score gain. Team names convey no institutional endorsement.
 
-## Public signals by current team
+## Public signals by team at the December 18 snapshot
 
 | Rank and score | Direct evidence | Inference to test and limits |
 |---|---|---|
@@ -30,6 +30,6 @@ I found no comparably specific evidence linking ranks 4, 5 or 8 to their actual 
 
 Even raising recall from zero to one on a single true label adds at most 1/18, or 5.56 percentage points. A 9-point gain confined to GLM, GLM Flash, Kimi and Qwen would require an average **40.5-point improvement** in those four recalls with zero loss elsewhere. If their mean recall already exceeds 59.5%, that particular explanation is impossible. Better source scores could also free other labels from false positives. Count the entire directed error matrix to include that effect.
 
-Measure the balanced mass of all errors touching those four labels in either direction. That is a more relevant upper bound for a correction restricted to those confusions. Compare it to the [gap arithmetic](gap-math.md). If it falls short, reserve substantial effort for the 14 closed-model labels and changes to the underlying passage classifier.
+A correction restricted to those confusions can recover at most the balanced mass of errors touching the four labels in either direction. Compare that ceiling with the [gap arithmetic](gap-math.md) before allocating more time to these labels.
 
 **Update from a released final matrix.** [The separate .758 team’s file](final-stack.md) has 142 such mistakes worth 5.264 points. It leaves substantially more error inside Google, OpenAI and Anthropic. The matrix has optimistic validation and is not a view of the leaders’ predictions.

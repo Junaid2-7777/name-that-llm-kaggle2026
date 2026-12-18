@@ -26,7 +26,7 @@ These ceilings depend on a fixed matrix with optimistic training exposure. Recom
 
 ## Historical comparisons
 
-The [18 December 2026 snapshot](../reference/public-evidence.md) records 0.752 for a [published notebook](https://www.kaggle.com/code/paysis/ntl-743-pub27lp20?scriptVersionId=383651168), 0.818 at public rank ten and 0.842 at rank one on the [leaderboard](https://www.kaggle.com/competitions/name-that-llm/leaderboard). The [export analysis](leaderboard.md) found 114 teams above 0.752, including 22 at 0.800 or higher. The comparison uses the displayed scores. The [private board](../reference/competition.md) decides the outcome. Neither the leaders' predictions nor a class breakdown of their gains is available here. The calculations below describe necessary conditions and hypothetical scenarios. They do not identify a team's method.
+The calculations use the fixed project minimum of 0.752. Later [public notebook scores](../reference/public-evidence.md) do not change this reference. The December 18 export and notebook checks recorded 0.752 for a [published notebook](https://www.kaggle.com/code/paysis/ntl-743-pub27lp20?scriptVersionId=383651168), 0.818 at public rank ten and 0.842 at rank one on the [leaderboard](https://www.kaggle.com/competitions/name-that-llm/leaderboard). The [export analysis](leaderboard.md) found 114 teams above 0.752, including 22 at 0.800 or higher. The comparison uses the displayed scores. The [private board](../reference/competition.md) decides the outcome. Neither the leaders' predictions nor a class breakdown of their gains is available here. The calculations below describe necessary conditions and hypothetical scenarios. They do not identify a team's method.
 
 ## 1. Count the errors that matter
 

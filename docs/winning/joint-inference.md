@@ -2,7 +2,9 @@
 
 **Test a decoder that can ignore individual neighbors.** Two passages can share a prompt even when their authors may repeat. Conversely, two passages about the same topic can answer different prompts. Use separate estimates for shared content and for when two answers probably have different authors. Keep a complete, independent prediction available for every passage.
 
-This is a research design. The equations and numerical examples below describe proposed models. No new model has been trained or submitted for this analysis.
+**Decoder used in V22 and V25.** Our decoder blends independent probabilities with exact distinct-author marginals, adjusting their weight for group size and conflicting predictions. [V22](../evidence/kaggle.md#external-reader-results) measured the effect on complete groups. [V25](../evidence/kaggle.md#v25-handoff) tests partial groups with less context during inference. The [late correction trial](../evidence/kaggle.md#checking-late-corrections) hurt pairs and fours and was excluded.
+
+The learned reliability estimates and alternative decoders below are research proposals.
 
 ## Evidence and the size of the opportunity
 

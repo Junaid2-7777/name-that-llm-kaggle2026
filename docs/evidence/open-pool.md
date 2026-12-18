@@ -1,6 +1,6 @@
 # Open Pool screening and transfer
 
-**December 18, 2026 · pool-02 · exploratory.** Screening retained **43,561 passages across 7,876 linked prompt groups and all 18 labels**. Adding the external classifier improved the [encoder with specialists](encoder.md) on all three local prompt splits. A separate collector test showed much weaker transfer. These scores measure released or external data only.
+**December 18, 2026 · pool-02 · exploratory.** Screening retained **43,561 passages across 7,876 linked prompt groups and all 18 labels**. Adding the external classifier improved the [encoder with specialists](encoder.md) on all three local prompt splits. A separate collector test showed much weaker transfer. These scores measure released or external data only. The same screened responses later entered [fallback encoder training](gpu-validation.md#encoder-training). See the [register](../data-sources.md#open-pool-contributors) for attribution and additional collections.
 
 ## What was screened
 

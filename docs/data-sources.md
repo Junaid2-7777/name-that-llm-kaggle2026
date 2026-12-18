@@ -2,13 +2,13 @@
 
 Updated December 18, 2026 UTC. [Pending access](#access-requests) · [Collection queue](#collection-queue) · [Direct sources](#direct-sources) · [Bulk downloads](#bulk-downloads) · [Open Pool contributors](#open-pool-contributors) · [Model inputs](#model-inputs)
 
-**Encoder training used 43,561 screened Open Pool responses from nine original datasets and 2,699 competition responses.** The answer text totals 33.84 MB. Further experiments use independent collections. The [training record](evidence/gpu-validation.md) and [scored versions](evidence/kaggle.md) distinguish model fitting from deployment.
+**Fine-tuning our [fallback encoder](evidence/gpu-validation.md#encoder-training) used 43,561 screened Open Pool responses from nine original datasets and 2,699 competition responses.** The [answer text](evidence/more-sources.md#measuring-training-volume) totals 33.84 MB. The [six bulk collections](#bulk-downloads) total 3.85 GB on disk, including duplicates and metadata. Only selected subsets entered [separate experiments](evidence/more-sources.md#transfer-tests-on-the-additional-collections). See the [scoring record](evidence/kaggle.md#team-submissions) for deployed versions.
 
 Update this file whenever a source is found, requested, received, checked, fitted or rejected. Move completed requests out of the queue. Record the publisher, revision, applicable terms, usable count, overlap and decision. Keep downloaded files, account details, credentials, predictions and training artifacts private. All counts are source-specific. Do not sum mirrors, repeated prompts or alternative formats.
 
 ## Access requests
 
-Checked [Hugging Face status](https://huggingface.co/settings/gated-repos) at 20:38 UTC. The platform shares profile contact details with each repository author. Approval alone does not establish competition eligibility. Check access for other entrants and the upstream terms before fitting.
+Checked [Hugging Face status](https://huggingface.co/settings/gated-repos) at 21:07 UTC on December 18. Six requests awaited author review. The platform shares profile contact details with each repository author. Approval alone does not establish competition eligibility. Check access for other entrants and the upstream terms before fitting.
 
 | Repository | Status | Next check |
 |---|---|---|
@@ -33,7 +33,7 @@ A fit means a private training experiment. Evaluation uses frozen models. An aud
 | Release | Terms | Coverage and use |
 |---|---|---|
 | [Kaggle competition](https://www.kaggle.com/competitions/name-that-llm/data) | [Competition rules](reference/competition.md) | Official training and validation, 150 prompt groups. Preview rows only for output checks. |
-| [crtproduction/name-that-llm-open-pool](https://www.kaggle.com/datasets/crtproduction/name-that-llm-open-pool/versions/25) | BY-SA | 482,593 responses. [Screen and training](evidence/open-pool.md). Internal v23. All sources below. |
+| [crtproduction/name-that-llm-open-pool](https://www.kaggle.com/datasets/crtproduction/name-that-llm-open-pool/versions/25) | BY-SA | 482,593 responses. [Screen and training](evidence/open-pool.md). Kaggle dataset version 25 carries internal release v23. See [contributors](#open-pool-contributors). |
 | [alisheryusufov/name-that-llm-13k-api-responses-with-provenance](https://www.kaggle.com/datasets/alisheryusufov/name-that-llm-13k-api-responses-with-provenance/versions/1) | BY and WordNet | 13,141 rows. [CPU fits](evidence/cpu-01.md) and matched diagnostics. |
 | [kaanefekeles/ntl-claude-api-generations](https://www.kaggle.com/datasets/kaanefekeles/ntl-claude-api-generations/versions/1) | CC0 | 24,153 Claude generations. [Panel checks](evidence/panels.md) and specialist tests. |
 | [enaimaan/ntl-openai-generated-responses](https://www.kaggle.com/datasets/enaimaan/ntl-openai-generated-responses/versions/3) | Mixed | 9,719 OpenAI responses. [Rights review](evidence/panels.md). No reliance for training. |
@@ -46,7 +46,7 @@ A fit means a private training experiment. Evaluation uses frozen models. An aud
 | [The Lean Team](https://zenodo.org/records/22662006) | BY | 291 replies. Basic English prose screening left 15 Gemini 3.7 and 36 GPT-5.5 answers, but no 3.1 Pro. Six profiles. No fit. |
 | [Kılıç, Günal and Budak V3](https://zenodo.org/records/23938458) | BY | Original [V1 files](https://zenodo.org/records/22269821) restricted. Downloaded V3 elicitation ZIP. 1,400 Sonnet 5 and 1,400 Luna main-run answers. No prose candidates. |
 | [Unified Name That LLM](https://www.kaggle.com/datasets/chadinsint/unified-dataset-name-that-llm/versions/1) | Upstream terms vary | Downloaded V1. Used only the [attribution manifest](evidence/more-sources.md#unified-collection) covering 505,860 entries from ten sources. |
-| [jessieyang22/name-that-llm-generated-passages](https://www.kaggle.com/datasets/jessieyang22/name-that-llm-generated-passages/versions/1) | CC0 | 6,659 originals. 4,065 screened. Two disjoint evaluations of 1,080 passages each, first complete then partial. |
+| [jessieyang22/name-that-llm-generated-passages](https://www.kaggle.com/datasets/jessieyang22/name-that-llm-generated-passages/versions/1) | CC0 | 6,659 originals. 4,065 screened. [V22](evidence/kaggle.md#external-reader-results) used 60 complete prompts. [V25](evidence/kaggle.md#v25-handoff) used 120 different partial prompts. Each sample has 1,080 passages. |
 | [SpeechMap](https://github.com/xlr8harder/speechmap-data) | Apache 2.0 | 1,729 Gemini pairs in 525 question families for a diagnostic fit. |
 | [marcossenecta/thermal-fall-llm-screening](https://huggingface.co/datasets/marcossenecta/thermal-fall-llm-screening) | BY | 1,001 paired windows. Short explanations, uncertain routing. Evaluation only. |
 | [WW2 history, Kimi split](https://huggingface.co/datasets/wayneworkman2012/ww2-synthetic-corpus) | Apache 2.0 and source terms | 56,635 records. 15,596 screened factual answers across 318 articles. No transfer gain. Preserve the warning and upstream attribution. |
@@ -84,13 +84,13 @@ Six verified private collections contain **3,847,275,990 bytes** of source files
 | 5 | [kingoftheberries/tinystories-summaries-gpt-5.6-sol](https://huggingface.co/datasets/kingoftheberries/tinystories-summaries-gpt-5.6-sol/tree/daa955f69bde3759ca02e4d6c08a8114dc86fa95) | CDLA-Sharing 1.0 | Fit | 1,105,120 summaries. 21,122 training stories paired with Luna. No mixed gain. |
 | 5 | [romainpuech/tutorduel](https://huggingface.co/datasets/romainpuech/tutorduel/tree/c2a20c70c52c8df6c5dbe462d5ae3e6e08f9fec4) | BY | Audit | 93,600 Terra answers. 3,648 prose examples on 2,504 question stems. No paired sibling. |
 | 5 | [yale-nlp/physics-verified-model-outputs](https://huggingface.co/datasets/yale-nlp/physics-verified-model-outputs/tree/d926c77627f021910afe8f848453aa90f3b3693b) | MIT | Audit | 3,102 physics records across three targets. No strict prose survivors. |
-
-Batches 1–5 were collected without competition attachments. [TinyStories terms](https://cdla.dev/sharing-1-0/) apply to copies and modified data. The seven target Pander tables exclude human judgments from fitting. All response fits use only final visible text. Do not add the two Tenner subsets to their complete parent release.
 | 6 | [DavidYor06/llm-disagreement](https://huggingface.co/datasets/DavidYor06/llm-disagreement/tree/5a5b65279c0532302dc68fe95f758e85e5a8cb9d) | BY | Audit | 843 Fable justifications retained after removing errors, fallbacks and unsuitable responses. |
 | 6 | [Eventual-Inc/VLADBench-reeval](https://huggingface.co/datasets/Eventual-Inc/VLADBench-reeval/tree/5ae1ae17bf4a24c7c84cf91b5caccf219bb62ba9) | BY | Audit | 167,895 answers. Only two Gemini 3.8 passages and no matched pairs. |
 | 6 | [Hubble42/ResolveBench](https://huggingface.co/datasets/Hubble42/ResolveBench/tree/6e8f58fd29aa794d8b8eb9e3e01ffe44b48f4b0e) | BY | Audit | 2,807 suitable final messages across 99 tasks. 71 Fable and Opus 4.8 pairs. Near-repeats in 68 tasks. |
 | 6 | [buildwithdmytro/llm-misinformation-resistance-index](https://huggingface.co/datasets/buildwithdmytro/llm-misinformation-resistance-index/tree/b7baf6f60c86823cd18741aeb311164ef64999cc) | BY | Fit | 1,017 screened responses across 11 target IDs. No reliable gain. |
 | 6 | [petergpt/bullshit-benchmark](https://github.com/petergpt/bullshit-benchmark/tree/8c25ccbbc9313c345bffda5fe35e65ffde1cd87b) | MIT | Audit | 14 response shards. Three of 24 GPT sibling triads passed formatting and overlap screens. |
+
+Batches 1–6 were collected without competition attachments. [TinyStories terms](https://cdla.dev/sharing-1-0/) apply to copies and modified data. The seven target Pander tables exclude human judgments from fitting. All response fits use only final visible text. Do not add the two Tenner subsets to their complete parent release.
 
 ## Model inputs
 

@@ -4,7 +4,7 @@
 
 ## What the goal changes
 
-1. **Measure the starting point.** The [41-input inventory](../evidence/inputs.md) is complete. The [independent CPU control](../evidence/cpu-01.md) provides local comparisons. A reliable public result at or above the minimum remains open. Continue the search after that milestone.
+1. **Compare against our own pipeline.** The [inventory](../evidence/inputs.md) and [early CPU control](../evidence/cpu-01.md) are complete. Use [team submissions](../evidence/kaggle.md#team-submissions) for official progress and the [V25 handoff](../evidence/kaggle.md#v25-handoff) for the pause point.
 2. **Improve initial predictions across all 18 labels.** In the [separate .758 team's training predictions](../evidence/final-stack.md), 398 of 548 errors occur within Google, OpenAI and Anthropic. Perfectly resolving *every* within-provider error would still reach only 94.513%. Keep a way to change providers.
 3. **Broaden the shortlist.** With those fixed scores, a top-two decision caps accuracy at 92.441%. The top three allow 96.702% but would require repairing at least 414 of 459 reachable mistakes without introducing new ones. Compare three, four and adaptive candidate counts at the same inference cost. Recompute [these ceilings](../evidence/gap-math.md#what-0950-requires) on clean predictions.
 4. **Recheck every gain.** Only the final combiner in that release was evaluated out of fold. Treat the patterns as hypotheses. Require [prompt and source separation](../evaluation.md#validation-protocol), class-level reporting and an offline timing rehearsal.
@@ -20,7 +20,7 @@
 | [Training prediction audit](../evidence/final-stack.md) · a different team at .758 released final training predictions scoring .797 | Stronger systems can have a very different error distribution from weaker readers. The remaining problem includes version recognition, new evidence on short answers and recovery of misrouted cases. |
 | [Selection and uncertainty calculations](../evidence/gap-math.md) | Under several illustrative independent-sampling models, a search among .752-quality systems alone is a poor explanation for .842. Higher underlying accuracy, correlated prompts, adaptation to feedback, unequal samples and ordinary selection can all affect the observed gap. |
 
-**No verified .842 recipe surfaced.** My best working explanation is that a stronger all-passage classifier and a better use of candidate-specific evidence are working together. Training provenance can improve both. The advantage could also include time saved by engineering, an unusual inference method or a favorable public split. We cannot allocate the nine points to these causes from rankings, read private scores or establish that costly private generations are necessary.
+**No verified .842 recipe surfaced.** My best working explanation is that a stronger all-passage classifier and a better use of candidate-specific evidence are working together. Training provenance can improve both. The advantage could also include time saved by engineering, an unusual inference method or a favorable public split. We cannot allocate the nine percentage points between 0.752 and 0.842 to these causes from rankings, read private scores or establish that costly private generations are necessary.
 
 ## Size of the improvement
 
@@ -45,21 +45,23 @@ The buckets are disjoint. Length, confidence and group membership overlap those 
 
 ## Experiment priorities
 
-| Priority | First experiment | Promote only if | Stop or redirect if |
-|---|---|---|---|
-| 0 · Establish the reference | Inventory the exact .752 path. Independently produce prompt-held-out scores from the strongest reproducible components. Compare the stage before and after every intervention. | Each stage has clear provenance, a measured cost and comparable outcomes on unseen prompts. | A component trained on held-out prompts stays exploratory. Use a verified substitute and name the missing stage. |
-| 1 · Improve every prediction | [Matched single-passage training](data-strategy.md). Compare ordinary training, true matched pairs and shuffled pairs on identical samples. Add mean plus position-sensitive hidden states as a separate comparison. | Full-task recall improves after the standard pipeline, across sources and short examples. | Pair order improves but individual labels do not. Check calibration, then switch to different source evidence. |
-| 2 · Improve the use of existing scores | [Early versus late evidence](model-design.md). Hold downstream queues fixed, then regenerate them. Keep identical weights, samples and deadlines. | More genuinely correct decisions per second with no dependence on a lucky optional stage. | Gains come from longer runs or variation in what finished. Simplify and recover time. |
-| 3 · Resolve close versions | Compare learned token likelihoods for three or more candidates against the standard ATLAS pair. Compare broad cheap scoring with selective expensive review. | The combined system repairs net sibling errors across a new collection and leaves already strong cases intact. | Corrections require an oracle shortlist, or only move the .675 reader average. Change the initial model first. |
-| 4 · Buy more coverage with efficiency | Compare quantization, packing and score stability for GLM/Kimi. Distill into a cheaper student if permitted. | Time saved buys a useful additional comparison or materially improves reliability. | More precision only improves a binary diagnostic or consumes the fallback margin. |
-| 5 · Use other passages cautiously | Compare independent decisions, neighbor context and [bounded exclusion](joint-inference.md) on singleton, sparse, repeated and noisy groups. | Advantage remains over the existing grouped pipeline without access to prompt IDs. | Gains vanish after thinning. Keep the benefits of matching during training and infer independently. |
+These are research options after the [pending checks](../plan.md#next-experiment). Each row distinguishes measured work from the question that remains.
+
+| Area | Evidence through V25 | What would justify more work |
+|---|---|---|
+| Reference | [All 41 inputs](../evidence/inputs.md) identified. Exact reproduction remains unverified. Our [scored pipeline](../evidence/kaggle.md#team-submissions) is separate. | An offline substitute with clear provenance, measured cost and comparable prompt-held-out results. |
+| External validation | [V22](../evidence/kaggle.md#external-reader-results) measured reader performance on complete groups. V25 thins a new set of prompts before inference. | Compare changes on identical passages within each study. Check singleton and sparse losses before changing [assignment](joint-inference.md). |
+| Single-passage training | The [GPT](../evidence/kaggle.md#training-a-five-way-gpt-classifier), [Claude](../evidence/kaggle.md#claude-transfer) and [Gemini](../evidence/kaggle.md#matched-gemini-training) adapters failed to establish a dependable incremental gain. | A new source or [18-way objective](data-strategy.md) that improves full-task recall across sources and on short passages. |
+| Reader weights and placement | V22 found no reliable gain from increasing the e162 vote. [Passing late evidence to neighbors](../evidence/kaggle.md#checking-late-corrections) hurt pairs and groups of four. | Test [early versus late placement](model-design.md) with identical samples, weights and deadlines. Hold review queues fixed first, then rebuild them. |
+| Close versions | [V20](../evidence/kaggle.md#combined-rehearsal) supports retaining the published Kimi rule. [V23](../evidence/kaggle.md#large-batch-rehearsal) gave no reliable improvement from layer 69. | Compare wider token scoring with the existing ATLAS pair at equal cost. Require net sibling gains after all stages. |
+| Runtime | V20 completed concurrent Kimi reads. [V24](../evidence/kaggle.md#large-batch-rehearsal) passed its small rehearsal with an empty Kimi queue. | Verify completion, recovery and score stability with realistic queues, cold loads and optional failures. |
 
 ### Where the data work should go
 
-1. **Study Gemini first.** There are 93 reciprocal 3.7/3.8 mistakes. The answer is in the first three on 92 of them. [The external pairs](../evidence/gemini.md) share a length target, while official pair lengths are nearly uncorrelated. Clean filtering introduces another shift. Keep served versions and dates separate. Recent AI Studio 3.7 requests route to 3.8.
-2. **Use Claude as the first low-cost matched training test.** The [bulk panel](../evidence/panels.md) has 4,650 new roots after replay and pilot exclusions with good length variation. It still has pilot-informed settings. Compare Fable against its siblings and GLM. Test the persistence of Opus 4.8/Sonnet differences outside the collection.
-3. **Cover the whole GPT family.** Luna/Sol/Terra swap 75 times. Include 5.5 and check Astra independently. The audited OpenAI panel omits 5.5 and has unresolved response rights. Find verified equivalents or use official-only examples for unsupported contrasts. Separate collector effects from version effects.
-4. **Prioritize new validation before more training volume.** Audit ancestry of the Open Pool before relying on it. Use an untouched independent source when possible. No experiment here assumes spending money or using a Benchmarks proxy.
+1. **Gemini.** In the [published final matrix](../evidence/final-stack.md), 92 of 93 reciprocal 3.7/3.8 mistakes had the right answer in the top three. Seek [different length variation](../evidence/gemini.md) and documented serving dates. Verify the returned model ID.
+2. **Claude.** The [bulk panel](../evidence/panels.md) provides 4,650 roots after replay and pilot exclusions. Check whether Opus 4.8 versus Sonnet and Fable versus GLM distinctions persist on another source before repeating a fit.
+3. **GPT.** Include 5.5 and check Astra independently. The audited OpenAI panel omits 5.5 and has unresolved response rights. V16 used separate Open Pool groups. Use official examples for unsupported contrasts.
+4. **Independence.** The [Open Pool audit](../evidence/open-pool.md) screened all 87 sources. Earlier ancestry and source selection remain uncertain. Check the [register](../data-sources.md) before any download. Reserve unrelated prompts for evaluation before fitting.
 
 ## Selection
 

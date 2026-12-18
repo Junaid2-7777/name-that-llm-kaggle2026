@@ -2,15 +2,36 @@
 
 ## Team submissions
 
-Check [team submissions](https://www.kaggle.com/competitions/name-that-llm/submissions) before starting another attempt. Track official results separately from the simulations below. All times are UTC on December 18, 2026.
+**Checked December 18, 2026 at 21:07 UTC** on [team submissions](https://www.kaggle.com/competitions/name-that-llm/submissions). V7 leads the three completed submissions at **0.710**, 0.042 below the minimum. All five attempts for December 18 were used. No manual final selection was shown. Check the live quota before any further attempt.
+
+All times below are UTC on December 18. A notebook version number identifies a saved run. The attempt column counts only notebooks submitted for competition scoring.
 
 | Attempt | Private notebook and version | Status | Public balanced accuracy | Quota before | Manual selection |
 |---|---|---|---:|---:|---|
 | 1 | NTL Calibrated Qwen ensemble v1 | Succeeded by 13:15 | 0.642 | 5 | None |
 | 2 | NTL Extended model validation v4 | Succeeded by 15:45 | 0.679 | 4 | None |
 | 3 | NTL Extended model validation v7 | Succeeded by 16:46 | 0.710 | 3 | None |
-| 4 | NTL Extended model validation v11 | Running at 21:02 | Pending | 2 | None |
-| 5 | NTL Extended model validation v19 | Running at 21:02 | Pending | 1 | None |
+| 4 | NTL Extended model validation v11 | Running | Pending | 2 | None |
+| 5 | NTL Extended model validation v19 | Running | Pending | 1 | None |
+
+## V25 handoff
+
+Work is paused. At the check above, [private V25](https://www.kaggle.com/code/junaidahamed7777/ntl-extended-model-validation?scriptVersionId=384733728) was running. It started at 20:33, confirmed 1,080 texts on 120 prompts and completed the first reader stage. The saved version writes `jbench_sparse.npz` for local evaluation. It has no competition submission file.
+
+| Version | Role | How to interpret it |
+|---|---|---|
+| [V19](#combined-rehearsal) | Latest scoring attempt | Full inference pipeline. Only the team submissions page can confirm its public score. |
+| [V22](#external-reader-results) | External reader comparison | 0.57037 before assignment and 0.72870 after grouping on 60 complete prompts. These scores exclude the late specialists. |
+| [V24](#large-batch-rehearsal) | Unsubmitted scoring candidate | Passed a three-row preview with recovery and timing changes. Hidden runtime remains unknown. |
+| V25 | External reader comparison | Same V19 reader blend as V22. We kept 1–17 answers per prompt **before inference** on 120 different prompts. The measured result is pending. |
+
+V25 uses 12 prompts at each width of 1, 2, 4, 6, 8, 10, 12, 14, 16 and 17 answers. The two 1,080-passage samples have no prompts in common.
+
+**Why the estimate was about 0.66.** We kept V22’s reader predictions fixed, split each of its 60 actual prompts into two subsets and respected the original inferred group boundaries during assignment. Matching V25’s group sizes gave 0.66389, 0.66204 and 0.66019 across three layouts, averaging **0.66204**. The models still saw the original context. V25 changes both the prompts and the context available to the readers. The replay estimates sensitivity to grouping. It cannot establish a regression or predict a leaderboard result.
+
+On resumption, reconcile V11 and V19 first. Verify V25’s output SHA-256 against the successful job log before measuring balanced accuracy. Compare weights **within** the same 1,080 passages. Record the result under [external reader results](#external-reader-results) and keep the submission table limited to official attempts. See [next steps](../plan.md#next-experiment).
+
+## First three scoring runs
 
 The first offline preview on two T4 cards completed the [four readers](gpu-validation.md) and validated a three-row Parquet file against the preview IDs. The inference script took 190.5 seconds. Correlations between the three stage-one readers and published training log scores on 54 diagnostic passages were 0.96892, 0.97281 and 0.99995. The fourth reader uses full training weights for prediction, so we excluded it from that check. The preview verifies compatibility only. A scoring rerun receives a different test file.
 
@@ -86,7 +107,7 @@ In a separate stress test, rotating 25% of the inferred group memberships reduce
 
 ## Independent likelihood and embedding checks
 
-Version 9 tested ATLAS on five unequal-length passages with the model’s built-in shifted loss and the batched implementation on the same weights. The maximum difference was 0.000786 in mean log probability. Reversing routes and changing the batch size changed the values by at most 0.000963. The median difference between the true author and a fixed distant alternative rose from 0.308 in archived predictions to 1.204 on the full training checkpoint. The latter chose the true author on all 108 such pairs. On the 38 pairs whose two highest archived choices both missed the truth, the live correlation to the archive was 0.941. This is consistent with the full model recognizing its training examples. It does not demonstrate the same quality on unseen responses. The next candidate uses the weaker 0.40 coefficient for close pairs among Claude, Gemini and Qwen. GPT comparisons use a separate model.
+Version 9 tested ATLAS on five unequal-length passages with the model’s built-in shifted loss and the batched implementation on the same weights. The maximum difference was 0.000786 in mean log probability. Reversing routes and changing the batch size changed the values by at most 0.000963. The median difference between the true author and a fixed distant alternative rose from 0.308 in archived predictions to 1.204 on the full training checkpoint. The latter chose the true author on all 108 such pairs. On the 38 pairs whose two highest archived choices both missed the truth, the live correlation to the archive was 0.941. This is consistent with the full model recognizing its training examples. It does not demonstrate the same quality on unseen responses. V11 used the weaker 0.40 coefficient for close pairs among Claude, Gemini and Qwen. GPT comparisons used a separate model.
 
 For the [fivefold embedding reader](https://www.kaggle.com/code/concyclics/0-679?scriptVersionId=365653660) by CHEN Han, the [version 34 mirror](https://www.kaggle.com/datasets/lightningv08/ntl-olmo2-native24-final-inference-assets/versions/34) provided a small reference archive. Its digest matched the original output. We used the author’s own notebook output for the model, metadata and calibration inputs and the [official 8B embedding base](https://www.kaggle.com/models/qwen-lm/qwen-3-embedding/Transformers/8b/1) for the backbone. No code from the mounted notebooks was run.
 
@@ -132,13 +153,13 @@ Version 13 completed all 93 Kimi layers on 43,054 token positions. The read and 
 | Embedding | 0.77667 | 0.87413 | 0.43792 |
 | Average | 0.80667 | 0.90924 | 0.42859 |
 
-The alternative answer was sampled independently of the ensemble. Those examples may be easier than its actual mistakes. This two-class check establishes that the features contain useful information. A separate comparison must measure the benefit after other readers have already voted.
+The alternative answer was sampled independently of the ensemble. Those examples may be easier than its actual mistakes. This two-class check establishes that the features contain useful information. [V20](#combined-rehearsal) later measured the additional benefit on the closer decisions.
 
 Using one GLM prefix per GPU saved 42,812 positions on 1,531 training passages. The two likelihood models completed the comparison in 2,245.5 seconds, including setup. The three-author transfer check gave 0.77937 balanced accuracy. Both models covered all 150 Kimi pairs.
 
-A separate binary comparison used the whole-response and tail mean log probabilities alone. The tail omits the first 16 response tokens. Using Kimi's two means gave 0.63667 balanced accuracy and 0.67911 AUC. Adding GLM's two means and their differences increased balanced accuracy to 0.83000 and AUC to 0.90444. Log loss fell from 0.64406 to 0.38615. This comparison uses fewer Kimi features than the likelihood row in the table. It measures an easy-to-interpret contrast on randomly matched authors. Version 14 tests the harder decisions where six readers consider Kimi plausible.
+A separate binary comparison used the whole-response and tail mean log probabilities alone. The tail omits the first 16 response tokens. Using Kimi's two means gave 0.63667 balanced accuracy and 0.67911 AUC. Adding GLM's two means and their differences increased balanced accuracy to 0.83000 and AUC to 0.90444. Log loss fell from 0.64406 to 0.38615. This comparison uses fewer Kimi features than the likelihood row in the table. It measures an easy-to-interpret contrast on randomly matched authors. Version 14 attempted the harder decisions where six readers considered Kimi plausible. [Version 20](#combined-rehearsal) completed that comparison after a timeout.
 
-The separate handwriting hardware check finished both adapters on 108 training passages. The Qwen3 14B and Qwen2.5 14B adapters agreed on 90 of 108 decisions. Their respective inference times were 26.32 and 25.53 seconds after loading. Total elapsed time was 786.71 seconds including a slow search for model files. Use the specific dataset and model directories in subsequent jobs. No accuracy estimate is available for these two adapters.
+The separate handwriting hardware check finished both adapters on 108 training passages. The Qwen3 14B and Qwen2.5 14B adapters agreed on 90 of 108 decisions. Their respective inference times were 26.32 and 25.53 seconds after loading. Total elapsed time was 786.71 seconds including a slow search for model files. The timing check did not measure accuracy. [V22](#external-reader-results) later evaluated both adapters on the external sample.
 
 ## Comparing nearby versions
 
@@ -178,7 +199,7 @@ The code intended for Kaggle matched the study within 2.1 × 10⁻¹⁰ in log p
 | Wider set, conditional only | 0.73838 | 0.73842 | 0.03511 |
 | Wider set, conditional and binary | 0.74320 | 0.72833 | 0.03187 |
 
-The added classifier fixed 20 responses and lost 7. The GLM run processed 1,542 responses in 1,459.6 seconds. Flash processed 1,377 in 913.0 seconds. Total time including setup and comparisons was 2,383.9 seconds. The auxiliary binary discrimination check was weak, with AUC falling from 0.58774 in the archive to 0.57524 on the live features. That comparison uses only the token summaries on selected anchors. It passed the prespecified transfer check. The paired improvement in the table supports including a bounded correction in the next candidate. Retain the conditional fallback in case the live transfer check fails.
+The added classifier fixed 20 responses and lost 7. The GLM run processed 1,542 responses in 1,459.6 seconds. Flash processed 1,377 in 913.0 seconds. Total time including setup and comparisons was 2,383.9 seconds. The auxiliary binary discrimination check was weak, with AUC falling from 0.58774 in the archive to 0.57524 on the live features. That comparison uses only the token summaries on selected anchors. It passed the prespecified transfer check. The paired improvement supported the bounded correction in V19. Retain the conditional fallback in case the live transfer check fails.
 
 ## Running the two GPUs concurrently
 
@@ -213,7 +234,7 @@ Version 15 repeated the failed test in isolation. A frozen reader measured posit
 | Both | 0.74430 | −0.00198 [−0.00605, 0.00000] | +0.00518 |
 | Moments centered by training prompt | 0.74900 | +0.00271 [−0.00186, +0.00741] | −0.00278 |
 
-The joint token correction lost accuracy on all three splits. Centering during training helped on each split, but its interval includes a loss. We left these features out of the next candidate.
+The joint token correction lost accuracy on all three splits. Centering during training helped on each split, but its interval includes a loss. We left these features out of V19.
 
 ## Training a five-way GPT classifier
 
@@ -234,7 +255,7 @@ We verified the four private output files against the training log and artifact 
 
 The [0.754 public notebook by Kydyrbek Kozykorpesh](https://www.kaggle.com/code/kozykappa/lb-0-754-ntl-qwen3-8-27b-nf4-weight-2-20?scriptVersionId=384386284) increased a 27B coefficient from 2.0 to 2.2. We verified the public score and the author's stated change on December 18. That coefficient is specific to the author's blend. Our readers have different score scales and share some training sources. We use clipped differences in log probability and cap the combined weight of the extra adapters.
 
-Version 17 tests a faster schedule for the embedding reader and four more adapters. Each row uses the same 108 training passages for both schedules. The comparison excludes model loading, warmup and the extra runtime checks. Each completed batch must match byte for byte.
+Version 17 tested a faster schedule for the embedding reader and four more adapters. Each row uses the same 108 training passages for both schedules. The comparison excludes model loading, warmup and the extra runtime checks. Each completed batch must match byte for byte.
 
 | Reader | Sequential seconds | Overlapped seconds | Identical batches |
 |---|---:|---:|---:|
@@ -248,9 +269,9 @@ All 57 batches matched. Kaggle reported 480.5 seconds for the complete trial. Fi
 
 ## Claude transfer
 
-Version 18 trains two 4B classifiers on 12,195 screened [Open Pool responses](open-pool.md#source-credits) in 2,439 complete prompt groups. The first uses 184 groups from arxitekton V1 and 297 from lxdlxdlxd. The second uses 1,958 groups from prvsiyan's Claude paragraphs. Within the former sources, correlations between the lengths of different authors' answers average 0.004 and −0.038. Within the latter they average 0.971. On released training prompts they average 0.011.
+Version 18 trained two 4B classifiers on 12,195 screened [Open Pool responses](open-pool.md#source-credits) in 2,439 complete prompt groups. The first uses 184 groups from arxitekton V1 and 297 from lxdlxdlxd. The second uses 1,958 groups from prvsiyan's Claude paragraphs. Within the former sources, correlations between the lengths of different authors' answers average 0.004 and −0.038. Within the latter they average 0.971. On released training prompts they average 0.011.
 
-Compare the models on the other collection method and the official training responses, with no further updates to the adapters. Assess selection among Claude versions separately from the choice between Claude, GLM and Kimi. The high length correlation, uneven reasoning settings and unresolved ancestry could all impair transfer. A control using unrelated GPT scores improved the mixed provider comparison by 0.00069 with an interval spanning zero and worse log loss. A similar change on its own is insufficient evidence for adding the Claude adapters.
+We evaluated each frozen adapter on the other collection and on the official training responses. We measured selection among Claude versions separately from provider choice. The high length correlation, uneven reasoning settings and unresolved ancestry could all impair transfer. A control using unrelated GPT scores improved the mixed provider comparison by 0.00069 with an interval spanning zero and worse log loss. A similar change on its own is insufficient evidence for adding the Claude adapters.
 
 Version 18 completed in 1,720.9 seconds. The varied-length adapter scored 0.54761 on the matched-length collection and 0.56736 on the released training responses. The matched-length adapter scored 0.57297 on the varied collection and 0.59136 on the released responses. In three repeated fivefold comparisons the mixed-size, 18-label baseline of 0.780738 moved to 0.780800 with the five-way change. The paired 95% interval for the change was [−0.000561, +0.000654]. Changing the provider decision as well gave +0.000467 [−0.000676, +0.001590]. The five-way change hurt performance for singletons, pairs and groups of four. Omit both Claude adapters.
 
@@ -258,7 +279,7 @@ Version 18 completed in 1,720.9 seconds. The varied-length adapter scored 0.5476
 
 Version 19 started on two T4 cards at 17:33 UTC. It retains the six base readers and combines the native classifier, the two GLM likelihoods, style comparison, GPT specialist and incremental readers with the [tested scheduling changes](#additional-reader-checks). It adds the binary GLM refit, tries extra L24 folds and reads the two Handwriting variants and DeBERTa. Extra reader votes are bounded and use only completed stages. The Kimi comparison comes late and may run out of time. The three preview rows passed ID and Parquet checks in 5,185.8 seconds. GPT and ATLAS each reviewed one case and changed none. No case qualified for the Kimi queue. Kaggle accepted this version for the fifth scoring attempt. The earlier simulations cannot measure the contribution of every component.
 
-Version 14 ended after 2 hours and 32 minutes. The Kimi worker reported a read timeout after layer 80 of 93. The comparison produced no final Kimi estimate. Version 20 started at 17:58 UTC and repeats the GLM and Kimi comparison in isolation with a 9,900-second Kimi budget and concurrent reads. This experiment has no competition output.
+Version 14 ended after 2 hours and 32 minutes. The Kimi worker reported a read timeout after layer 80 of 93. The comparison produced no final Kimi estimate. Version 20 started at 17:58 UTC and repeated the GLM and Kimi comparison in isolation with a 9,900-second Kimi budget and concurrent reads. This experiment produced no submission.
 
 Version 20 finished all 93 Kimi layers. Its concurrent loader read 1,185 GB of weights in about 1,603 seconds and the comparison finished in 1,614 seconds. The notebook took 3,556 seconds overall. This is inference traffic. It does not measure the amount of text used in training.
 
@@ -270,13 +291,13 @@ The [additional dataset trials](more-sources.md) cover Gemini, Qwen and the full
 
 The [scored version 66 by areebbb](https://www.kaggle.com/code/areebbb/0-754-every-model-leaves-a-fingerprint?scriptVersionId=384539072) displayed 0.754. Its description discusses fitting a three-feature comparison for Claude and Gemini on matched prompts. We tested our own regularized logistic version on the same 150 prompt groups as the earlier local replay. Each fit used only complete response pairs on the training side of its split. We kept the 1.75 margin, the 0.40 contribution and the decision limits fixed.
 
-The current Gaussian adjustment gave 0.789237 on the mixed simulation. The logistic version gave 0.788731, a change of −0.000506 [−0.001590, +0.000542]. It reduced accuracy in each seed and increased log loss on singletons, pairs, fours and mixed layouts. It corrected three Claude decisions but lost twelve across repeated masks. For Gemini the counts were 21 and 20. Rescaling the likelihood differences by 25% in either direction did not give a reliable improvement. Keep the current adjustment. These are local comparisons of archived evidence and omit the independent fixed votes, GPT classifier and Kimi.
+The V19 Gaussian adjustment gave 0.789237 on the mixed simulation. The logistic version gave 0.788731, a change of −0.000506 [−0.001590, +0.000542]. It reduced accuracy in each seed and increased log loss on singletons, pairs, fours and mixed layouts. It corrected three Claude decisions but lost twelve across repeated masks. For Gemini the counts were 21 and 20. Rescaling the likelihood differences by 25% in either direction did not give a reliable improvement. Keep the current adjustment. These are local comparisons of archived evidence and omit the independent fixed votes, GPT classifier and Kimi.
 
 ## Timing safeguards
 
 Version 19 verified the initial readers, all five native folds, both full L24 adapters and ten additional fold passes, both Handwriting classifiers and DeBERTa on the three preview rows. The additional readers finished after 2,322.8 seconds of notebook inference. Throughput on larger files can differ substantially.
 
-A separate private candidate keeps completed first-stage predictions when a second 14B or 27B reader fails validation or times out. Corrections that require all six predictions still require all six. Simulated reader failures and normal runs verified rejection of malformed checkpoints and identical results when all readers succeeded. The candidate also stops optional L24 folds earlier on slower machines. A fatal stop of the main process can still invalidate the entire run. No hidden execution or score is available for these changes.
+The [V24 rehearsal](#large-batch-rehearsal) tested a candidate that keeps completed first-stage predictions when a second 14B or 27B reader fails validation or times out. Corrections that require all six predictions still require all six. Simulated reader failures and normal runs verified rejection of malformed checkpoints and identical results when all readers succeeded. The candidate also stops optional L24 folds earlier on slower machines. A fatal stop of the main process can still invalidate the entire run. No hidden execution or score is available for these changes.
 
 ## Matched Gemini training
 
@@ -294,7 +315,7 @@ Version 24 passed the three-row rehearsal in 2,043 seconds of notebook inference
 
 ## External reader results
 
-Version 22 ran the frozen readers on [60 screened Jessie prompts](more-sources.md) and 1,080 passages. All 20 score matrices passed digest, ordering and numerical checks. The rows below exclude the later likelihood, style and specialist stages. These are external diagnostics, not Kaggle scores.
+Version 22 ran the frozen readers on [60 screened Jessie prompts](more-sources.md#fresh-openrouter-collection) and 1,080 passages. All 20 score matrices passed digest, ordering and numerical checks. The rows below exclude the later likelihood, style and specialist stages. The columns measure external balanced accuracy. The sparse replay used three layouts with small groups. The [V25 projection](#v25-handoff) uses different group sizes.
 
 | Reader configuration | Before assignment | Inferred groups | Sparse replay |
 |---|---:|---:|---:|
@@ -304,16 +325,10 @@ Version 22 ran the frozen readers on [60 screened Jessie prompts](more-sources.m
 | With 10% more relative e162 weight, same cap | 0.57222 | 0.72963 | 0.58858 |
 | With native raised from 30% to 40% alone | 0.57407 | 0.71852 | 0.59105 |
 
-The V19 reader blend lowered ungrouped log loss from 1.21575 to 1.16545 relative to six plus native. Its grouped accuracy gain was +0.01574 [0.00093, 0.03056] when resampling prompts. The text grouping produced 59 sets of 18, one of 13 and one of five. The sparse replay breaks up inferred groups after computing contextual scores. It cannot measure the full effect of removing answers before inference.
+The V19 reader blend lowered ungrouped log loss from 1.21575 to 1.16545 relative to six plus native. Its grouped accuracy gain was +0.01574 [0.00093, 0.03056] when resampling prompts. From 60 actual prompts the algorithm inferred 61 groups. It recovered 59 complete sets of 18 and split the last set into groups of 13 and five. The sparse replay breaks up inferred groups after computing contextual scores. It cannot measure the full effect of removing answers before inference.
 
 The extra e162 weight added one correct grouped answer. All three 95% accuracy intervals for that change contain zero. Transferring offsets fitted on official examples also showed no reliable gain. In reverse, offsets learned from this source reduced accuracy on official scores by 0.02445 on singletons. Keep the current calibration while testing unseen groups.
 
-Version 25 started a second offline evaluation at 20:33 UTC. It restricts 120 different prompts to 1–17 responses each before the readers run. None of the 1,080 passages or prompts overlap the first evaluation.
-
-## V25 handoff
-
-At 21:02 UTC [V25](https://www.kaggle.com/code/junaidahamed7777/ntl-extended-model-validation?scriptVersionId=384733728) was still running on Kaggle. This is a private test of the frozen readers. It produces a score archive for external evaluation only. The latest scoring submission is V19. Check the [team page](https://www.kaggle.com/competitions/name-that-llm/submissions) for both outstanding attempts on resumption.
-
-For a rough estimate we divided the 60 V22 groups into 120 smaller groups with the same size frequencies as V25. Three randomized layouts gave 0.66389, 0.66204 and 0.66019, averaging **0.66204**. This reuses scores computed with complete groups and splits only at assignment. V25 uses different prompts and removes responses before the models run. The range across layouts omits both sources of uncertainty. This estimate does not establish a V25 or leaderboard result.
+## Checking late corrections
 
 We also tested passing late style, version and ATLAS evidence to other members of the same inferred group. The mixed training replay gained 0.000363 [−0.000672, +0.001390] across three seeds, fixing 39 and losing 35 decisions across repeated samples. Pairs and fours lost 0.000375 and 0.000217 respectively. Leave this change out.
