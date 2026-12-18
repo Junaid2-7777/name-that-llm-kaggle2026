@@ -216,6 +216,37 @@ The joint token correction lost accuracy on all three splits. Centering during t
 
 ## Training a five-way GPT classifier
 
-The screened [Open Pool](open-pool.md) contains 415 complete five-author GPT prompt groups from arxitekton and 919 from willrice. The two sets have no shared prompt groups under our linking rules. Version 16 trains one 4B adapter per source, checks it on the other source and freezes both before measuring their contribution on released training prompts. A frozen lower-layer classifier provides a comparison.
+The screened [Open Pool](open-pool.md) contains 415 complete five-author GPT prompt groups from arxitekton and 919 from willrice. The two sets have no shared prompt groups under our linking rules. Version 16 trained one 4B adapter per source, checked it on the other source and froze both before measuring their contribution on released training prompts. A frozen lower-layer classifier provides a comparison.
 
 Version 14 ran an initial hardware check on synthetic sequences 256 tokens long. Each GPU trained 1,595,392 parameters, processing 24 five-answer groups in 23.52 to 25.33 seconds. Peak allocation reached 9,798 MiB per card. This establishes that a training step fits. It says nothing about whether the adapters will improve the competition score.
+
+The full private trial finished in 1,447.8 seconds. The two 4B adapters completed 415 and 460 optimizer updates respectively, with none skipped. Each source contributed one answer per author to each prompt. The table measures **five-way** accuracy on the other source. The first classifier uses earlier layers of a frozen backbone. The second uses the adapted upper layers.
+
+| Training source | Evaluation source | Frozen accuracy | Adapted accuracy | Frozen loss | Adapted loss |
+|---|---|---:|---:|---:|---:|
+| arxitekton | willrice | 0.4115 | 0.4002 | 1.3768 | 1.4136 |
+| willrice | arxitekton | 0.4164 | 0.4034 | 1.3634 | 1.3929 |
+
+We verified the four private output files against the training log and artifact digests. On the 2,699 released passages we fitted nonnegative weights on the GPT logits after accounting for the starting scores. Three fivefold runs held out prompts and kept the calibration data separate from the validation rows. Both sources received zero weight in both comparisons. Mixed-size balanced accuracy stayed at 0.78074 for the six readers with native embeddings, both GLM models and style. Exclude the new GPT adapters. This result does not evaluate the separate four-label GPT model used in version 11.
+
+## Additional reader checks
+
+The [0.754 public notebook by Kydyrbek Kozykorpesh](https://www.kaggle.com/code/kozykappa/lb-0-754-ntl-qwen3-8-27b-nf4-weight-2-20?scriptVersionId=384386284) increased a 27B coefficient from 2.0 to 2.2. We verified the public score and the author's stated change on December 18. That coefficient is specific to the author's blend. Our readers have different score scales and share some training sources. We use clipped differences in log probability and cap the combined weight of the extra adapters.
+
+Version 17 tests a faster schedule for the embedding reader and four more adapters. Each row uses the same 108 training passages for both schedules. The comparison excludes model loading, warmup and the extra runtime checks. Each completed batch must match byte for byte.
+
+| Reader | Sequential seconds | Overlapped seconds | Identical batches |
+|---|---:|---:|---:|
+| Qwen3 Embedding 8B | 17.36 | 10.68 | 11/11 |
+| L24 Qwen3 14B | 18.34 | 9.55 | 10/10 |
+| L24 Qwen3 8B | 11.27 | 7.02 | 10/10 |
+| Handwriting Qwen2.5 14B | 20.82 | 13.61 | 13/13 |
+| Handwriting Qwen3 14B | 22.28 | 15.26 | 13/13 |
+
+All 57 batches matched. Kaggle reported 480.5 seconds for the complete trial. Five additional fold checkpoints for each L24 model passed file-format checks. Each reader retains its previous complete vote if the extra folds run out of time. The [DeBERTa-v3-large reader](https://www.kaggle.com/datasets/nishantdahal/ntl-handwriting-blend/versions/1) ran in 21.72 seconds including loading and scored the 108 passages in 5.87 seconds. On nine repeated examples the decisions agreed and the largest probability difference under changed padding was below 0.000001. These readers may have seen all the training examples. This test supports their use for inference but cannot estimate their contribution.
+
+## Claude transfer
+
+Version 18 trains two 4B classifiers on 12,195 screened [Open Pool responses](open-pool.md#source-credits) in 2,439 complete prompt groups. The first uses 184 groups from arxitekton V1 and 297 from lxdlxdlxd. The second uses 1,958 groups from prvsiyan's Claude paragraphs. Within the former sources, correlations between the lengths of different authors' answers average 0.004 and −0.038. Within the latter they average 0.971. On released training prompts they average 0.011.
+
+Compare the models on the other collection method and the official training responses, with no further updates to the adapters. Assess selection among Claude versions separately from the choice between Claude, GLM and Kimi. The high length correlation, uneven reasoning settings and unresolved ancestry could all impair transfer. A control using unrelated GPT scores improved the mixed provider comparison by 0.00069 with an interval spanning zero and worse log loss. A similar change on its own is insufficient evidence for adding the Claude adapters.
