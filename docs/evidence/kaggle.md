@@ -7,9 +7,9 @@ Check [team submissions](https://www.kaggle.com/competitions/name-that-llm/submi
 | Attempt | Private notebook and version | Status | Public balanced accuracy | Quota before | Manual selection |
 |---|---|---|---:|---:|---|
 | 1 | NTL Calibrated Qwen ensemble v1 | Succeeded by 13:15 | 0.642 | 5 | None |
-| 2 | NTL Extended model validation v4 | Running at 14:36 | Pending | 4 | None |
-| 3 | NTL Extended model validation v7 | Running at 14:36 | Pending | 3 | None |
-| 4 | NTL Extended model validation v11 | Running at 14:36 | Pending | 2 | None |
+| 2 | NTL Extended model validation v4 | Running at 15:22 | Pending | 4 | None |
+| 3 | NTL Extended model validation v7 | Running at 15:22 | Pending | 3 | None |
+| 4 | NTL Extended model validation v11 | Running at 15:22 | Pending | 2 | None |
 
 The first offline preview on two T4 cards completed the [four readers](gpu-validation.md) and validated a three-row Parquet file against the preview IDs. The inference script took 190.5 seconds. Correlations between the three stage-one readers and published training log scores on 54 diagnostic passages were 0.96892, 0.97281 and 0.99995. The fourth reader uses full training weights for prediction, so we excluded it from that check. The preview verifies compatibility only. A scoring rerun receives a different test file.
 
@@ -119,6 +119,16 @@ The local packing check kept all 150 Kimi responses and one alternative author p
 
 Version 12 verified the eight manifests, loaded the tokenizer and produced 43,054 positions from 300 training responses. The Kimi computation then failed during concurrent initialization of the triangular solver. Both other GPU workers tried to reset memory counters before their first GPU allocation. Kaggle marked the notebook complete because it catches individual worker exceptions. We excluded its model results and did not submit it. Version 13 preallocates a tensor before each reset. For the small triangular systems it uses a finite matrix product, which is exact in real arithmetic because a strictly triangular matrix of width 16 has zero sixteenth power.
 
+Version 13 completed all 93 Kimi layers on 43,054 token positions. The read and forward pass took 2,468.7 seconds. The two T4s reported peak allocations through the last layer of 6,322 and 6,407 MiB. We paired each of 150 Kimi responses with a different author's answer to the same prompt. Each fold excludes both answers for each held-out prompt. The embedding head uses 7,168 features at layer 69. The likelihood head uses 24 full-response and tail statistics. The last row averages their decision scores.
+
+| Kimi versus another author | Balanced accuracy | AUC | Log loss |
+|---|---:|---:|---:|
+| Likelihood | 0.70000 | 0.76547 | 0.58059 |
+| Embedding | 0.77667 | 0.87413 | 0.43792 |
+| Average | 0.80667 | 0.90924 | 0.42859 |
+
+The alternative answer was sampled independently of the ensemble. Those examples may be easier than its actual mistakes. This two-class check establishes that the features contain useful information. A separate comparison must measure the benefit after other readers have already voted.
+
 ## Comparing nearby versions
 
 For Claude, Gemini and GPT, we tested 26 comparisons within the same provider. Each comparison takes the differences between two candidates’ six reader scores, word count and scores for the other labels. It fits a linear discriminant with a shared covariance matrix on the training side of each split. We reduce the adjustment as the family's two leading scores separate. The adjustment preserves the provider’s total probability.
@@ -150,3 +160,21 @@ These local comparisons include the six readers, native embedding scores, assign
 The mixed comparison against the original fixed 96 decisions and spoiled 44 across repeated draws. The combined gain was +0.00322 [0.00104, 0.00558]. Increasing the sharpness of the incoming scores by 20% reduced it to +0.00148. Adding noise with a 0.35 standard deviation in log scores reduced it to +0.00161. Both stress intervals included zero. This comparison reuses the same upstream predictions and includes several development choices.
 
 The code intended for Kaggle matched the study within 2.1 × 10⁻¹⁰ in log probability over all 15 folds. A separate six-reader training replay using archived token scores and one five-fold split fixed 23 and lost 11, raising balanced accuracy from 0.73913 to 0.74357. Verify that comparison with fresh likelihoods before using a scoring attempt.
+
+## Running the two GPUs concurrently
+
+In version 14 each 27B adapter scored the same 108 released passages twice. While the second GPU finishes one batch, the first GPU starts the next. All 34 batches produced byte-identical scores. The new schedule allocated at most 8,266 MiB on either card. Times exclude initialization, loading the weights and warmup. The full scoring notebook must recheck numerical agreement and speed before switching schedules.
+
+| 27B adapter | Sequential seconds | Overlapped seconds | Identical batches |
+|---|---:|---:|---:|
+| Stage one | 77.41 | 54.43 | 11/11 |
+| Adapted | 86.50 | 54.13 | 11/11 |
+| e162 | 87.03 | 57.83 | 12/12 |
+
+Version 14's separate position test stopped at import because the packaged script omitted the layer loading helper. The local source directory had supplied it during development. A separate rebuild includes the dependency and passed import checks with the local directory excluded from the Python search path. Neither the speed check nor the import test measures accuracy.
+
+## Training a five-way GPT classifier
+
+The screened [Open Pool](open-pool.md) contains 415 complete five-author GPT prompt groups from arxitekton and 919 from willrice. The two sets have no shared prompt groups under our linking rules. A proposed test trains one 4B adapter per source, checks it on the other source and freezes both before measuring their contribution on released training prompts. A frozen lower-layer classifier provides a comparison.
+
+Version 14 ran an initial hardware check on synthetic sequences 256 tokens long. Each GPU trained 1,595,392 parameters, processing 24 five-answer groups in 23.52 to 25.33 seconds. Peak allocation reached 9,798 MiB per card. This establishes that a training step fits. It says nothing about whether the adapters will improve the competition score.
