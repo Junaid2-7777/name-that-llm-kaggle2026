@@ -45,7 +45,11 @@ The dates below are internal targets in UTC. Only the dates in the [competition 
 
 Do not assume those rankings persist in stronger models. Rebuild the error table after each material change. Compare gains per added minute against the best simpler candidate.
 
-## Choosing a compute path
+## API keys and compute
+
+**Start with zero paid API calls.** Use the official archive, eligible public training data and public weights, with local analysis and available Kaggle accelerators. A signed-in Kaggle browser session supports the notebook workflow. No separate Kaggle API token is needed for that route. Verify accelerator access and remaining quota before scheduling training. [Kaggle scoring](https://www.kaggle.com/competitions/name-that-llm/overview/code-requirements) runs offline, so package every required model and dependency ahead of time.
+
+**Adaption is optional during development.** Its [public inference catalog](https://docs.adaptionlabs.ai/inference-stacks/models) on December 18 listed one exact competition model ID, `glm-5.3-flash`. The catalog did not list the Gemini, GPT or Claude versions we most need to distinguish. Account access and the serving snapshot are unverified. [AutoScientist](https://docs.adaptionlabs.ai/autoscientist/supported-models/) supports some trainable backbones and [checkpoint downloads](https://docs.adaptionlabs.ai/autoscientist/download-the-model/). Consider a small pilot only if the free path reveals a concrete data or compute bottleneck. Require permitted independent inputs, a cost cap, reproducibility and offline compatibility first. Keep competition records and reconstructed prompts off external services. Keep keys out of chat, Git and the scoring notebook.
 
 - **CPU or limited GPU time.** Begin with sparse features and a compact encoder. Test a representative workload before committing to more training. The [CPU report](https://www.kaggle.com/competitions/name-that-llm/discussion/761763) is a feasibility reference. It does not establish the maximum attainable score.
 - **Moderate GPU access.** Start with one base model, one adapter recipe and one clean evaluation protocol. Test transfer from external passages separately from fine-tuning on the official folds. Quantization, sequence length and batching need accuracy and timing measurements.
