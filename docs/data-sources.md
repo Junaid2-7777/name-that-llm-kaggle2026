@@ -8,7 +8,7 @@ Update this file whenever a source is found, requested, received, checked, fitte
 
 ## Access requests
 
-Checked [Hugging Face status](https://huggingface.co/settings/gated-repos) at 19:54 UTC and the new Writer request at 20:04 UTC. The platform shares profile contact details with each repository author. Approval alone does not establish competition eligibility. Check access for other entrants and the upstream terms before fitting.
+Checked [Hugging Face status](https://huggingface.co/settings/gated-repos) at 20:38 UTC. The platform shares profile contact details with each repository author. Approval alone does not establish competition eligibility. Check access for other entrants and the upstream terms before fitting.
 
 | Repository | Status | Next check |
 |---|---|---|
@@ -24,8 +24,7 @@ Checked [Hugging Face status](https://huggingface.co/settings/gated-repos) at 19
 
 | Candidate | Status and purpose |
 |---|---|
-| [Unified Name That LLM](https://www.kaggle.com/datasets/chadinsint/unified-dataset-name-that-llm/versions/1) | Source manifest requested. Local file unverified. Use attribution and hashes to find original collections. |
-| [Lean English and French](https://doi.org/10.5281/zenodo.22662006) and [soil judgment study](https://zenodo.org/records/22269821) | Check availability, terms, prompt independence and continuous prose. |
+| [Soil rationale substudy](https://zenodo.org/records/23938458) | The browser blocked the optional rationale ZIP. The separate main judgments file was accessible. |
 
 ## Direct sources
 
@@ -44,7 +43,10 @@ A fit means a private training experiment. Evaluation uses frozen models. An aud
 | [drjcfmd/ntl-generated-v2](https://www.kaggle.com/datasets/drjcfmd/ntl-generated-v2/versions/4) | BY-SA | 15,656 screened development responses. 610 complete panels. |
 | [coltondowning/ntl-panel-completion](https://www.kaggle.com/datasets/coltondowning/ntl-panel-completion/versions/9) | CC0 | 509 new Gemini and 165 Qwen records after checks. Source effects dominated. |
 | [coltondowning/ntl-passages-non-claude-classes](https://www.kaggle.com/datasets/coltondowning/ntl-passages-non-claude-classes/versions/1) | CC0 | 1,076 answers on 90 prompts. 447 in the pool and 608 new after overlap checks. Diagnostic only. Missing served IDs and selective inclusion. |
-| [jessieyang22/name-that-llm-generated-passages](https://www.kaggle.com/datasets/jessieyang22/name-that-llm-generated-passages/versions/1) | CC0 | 6,659 originals. 4,065 screened. 1,080 passages for independent reader evaluation. |
+| [The Lean Team](https://zenodo.org/records/22662006) | BY | 291 replies. Basic English prose screening left 15 Gemini 3.7 and 36 GPT-5.5 answers, but no 3.1 Pro. Six profiles. No fit. |
+| [Kılıç, Günal and Budak V3](https://zenodo.org/records/23938458) | BY | Original [V1 files](https://zenodo.org/records/22269821) restricted. Downloaded V3 elicitation ZIP. 1,400 Sonnet 5 and 1,400 Luna main-run answers. No prose candidates. |
+| [Unified Name That LLM](https://www.kaggle.com/datasets/chadinsint/unified-dataset-name-that-llm/versions/1) | Upstream terms vary | Downloaded V1. Used only the [attribution manifest](evidence/more-sources.md#unified-collection) covering 505,860 entries from ten sources. |
+| [jessieyang22/name-that-llm-generated-passages](https://www.kaggle.com/datasets/jessieyang22/name-that-llm-generated-passages/versions/1) | CC0 | 6,659 originals. 4,065 screened. Two disjoint evaluations of 1,080 passages each, first complete then partial. |
 | [SpeechMap](https://github.com/xlr8harder/speechmap-data) | Apache 2.0 | 1,729 Gemini pairs in 525 question families for a diagnostic fit. |
 | [marcossenecta/thermal-fall-llm-screening](https://huggingface.co/datasets/marcossenecta/thermal-fall-llm-screening) | BY | 1,001 paired windows. Short explanations, uncertain routing. Evaluation only. |
 | [WW2 history, Kimi split](https://huggingface.co/datasets/wayneworkman2012/ww2-synthetic-corpus) | Apache 2.0 and source terms | 56,635 records. 15,596 screened factual answers across 318 articles. No transfer gain. Preserve the warning and upstream attribution. |

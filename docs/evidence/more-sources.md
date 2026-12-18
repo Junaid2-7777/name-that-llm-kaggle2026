@@ -42,7 +42,7 @@ The new-only, screened word and character classifier scored 0.21484 balanced acc
 
 The same Gemini fit on the reserved c0nn1e collection reached AUC 0.5393. Neither that result nor the official split warrants adding the classifier. The [collector’s account](https://www.kaggle.com/competitions/name-that-llm/discussion/763835) also describes how the Gemini length and punctuation cues shift. The [4B trial](kaggle.md#matched-gemini-training) also failed to establish a gain.
 
-For an external check of the existing readers, screen the 200 complete panels against both the prompts and passages of v25. The rule flags normalized five-word sequences with Jaccard overlap of at least 20% or containment of at least 40% of the smaller set. Seventeen panels failed. Sample 60 of the remaining 183 by a fixed hash, shuffle the 1,080 responses and compare all readers on the same rows. No prompt IDs, source fields or labels enter inference. This is an evaluation of frozen classifiers on different data. Some contextual readers still see the other texts, and the external dataset informed the preceding lexical study.
+For an external check of the existing readers, we screened the 200 complete panels against both the prompts and passages of v25. The rule flags normalized five-word sequences with Jaccard overlap of at least 20% or containment of at least 40% of the smaller set. Seventeen panels failed. We selected 60 of the remaining 183 by a fixed hash, shuffled the 1,080 responses and compared all readers on the same rows. We selected a further 120 prompts for a [second evaluation](kaggle.md#external-reader-results) that drops responses before inference. No prompt IDs, source fields or labels enter inference. This is an evaluation of frozen classifiers on different data. Some contextual readers still see the other texts, and the external dataset informed the preceding lexical study.
 
 The text-based grouping code found 9,115 shared-prompt links with no false links out of 9,180 true links. Report accuracy before and after assignment separately. The complete-panel result is optimistic for sparse test layouts. Resample whole prompts for uncertainty. Compare the six-reader baseline, its native extension and the full set of fixed votes. Sensitivity checks use a 40% native share, half the fixed contributions or exclusion of the Handwriting and DeBERTa additions. The GLM, GPT, Kimi and ATLAS comparisons are outside this trial.
 
@@ -115,6 +115,23 @@ See the [dataset register](../data-sources.md#bulk-downloads) for source revisio
 | Misinformation Resistance Index | 1,017 responses across 11 exact publisher-reported IDs. No independent API logs. | Sol against Terra gave 58% correct ordering and +0.00049 [−0.00015, +0.00117] in mixed accuracy. Other pairs added at most 0.00007. |
 
 [Colton Downing's non-Claude release](https://www.kaggle.com/datasets/coltondowning/ntl-passages-non-claude-classes/versions/1) contains 1,076 distinct responses across 90 original prompt groups. The archive SHA-256 is `62c5412c1f47299cc5a7452795d76063e623d114bd49208ccbf30d138dd15cd8`. Open Pool contains 447. All 629 remaining records come from seven model groups omitted by the pool's fidelity check. After overlap screening, 608 new responses remain on 87 prompts. For diagnostic use keep complete original groups to reduce selection bias. The release lacks per-call served IDs.
+
+## Unified collection
+
+[Chadinsint V1](https://www.kaggle.com/datasets/chadinsint/unified-dataset-name-that-llm/versions/1) contains a public source manifest of 505,860 rows. SHA-256 for the ZIP is `46982e4621368ec10eacb262a8f974a87b45c961a5fb18e14464ca1f8c341957`. SHA-256 for the manifest is `dfd06969d8737ec191c96d8da101d92cd069036127092b73b215fbeb59318044`. Only the manifest was read. Exact and whitespace-normalized answer hashes matched 296,858 of the 412,682 credits to Open Pool against our V25 snapshot. Unmatched hashes can reflect text transformations or version differences. Treat the release as an index and exclude the repackaged text from fitting.
+
+| Upstream credit | Entries |
+|---|---:|
+| [ahmedberatozer/ntl-pool-v4](https://www.kaggle.com/datasets/ahmedberatozer/ntl-pool-v4) | 71,921 |
+| [c0nn1e/ntl-gemini-37-38-flash-matched-pairs](https://www.kaggle.com/datasets/c0nn1e/ntl-gemini-37-38-flash-matched-pairs) | 8,748 |
+| [crtproduction/name-that-llm-open-pool](https://www.kaggle.com/datasets/crtproduction/name-that-llm-open-pool) | 412,682 |
+| [dhananjayk2609/ntl-panel-gap-passages-kaggle-benchmarks](https://www.kaggle.com/datasets/dhananjayk2609/ntl-panel-gap-passages-kaggle-benchmarks) | 161 |
+| [dhruvtibarewal/nlm-matched-clean](https://www.kaggle.com/datasets/dhruvtibarewal/nlm-matched-clean) | 10,055 |
+| [fleongg/ntl-quality-selected-public-svc-pool](https://www.kaggle.com/datasets/fleongg/ntl-quality-selected-public-svc-pool) | 341 |
+| [lucasboesen/ntl-free-proxy-generations](https://www.kaggle.com/datasets/lucasboesen/ntl-free-proxy-generations) | 957 |
+| [mathleteutd/ntl-12-model-proxy-passages](https://www.kaggle.com/datasets/mathleteutd/ntl-12-model-proxy-passages) | 17 |
+| [melvindenishl/ntl-open-pool-v13-snapshot](https://www.kaggle.com/datasets/melvindenishl/ntl-open-pool-v13-snapshot) | 1 |
+| [nishantdahal/ntl-handwriting-blend](https://www.kaggle.com/datasets/nishantdahal/ntl-handwriting-blend) | 977 |
 
 ## Other sources checked
 

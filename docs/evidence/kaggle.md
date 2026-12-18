@@ -290,4 +290,22 @@ Across three seeds, mixed 18-way balanced accuracy moved by +0.000202 [−0.0002
 
 Version 23 measured a classifier on Kimi layer 69 for 473 training responses across 149 official prompts. Its average change in mixed balanced accuracy was +0.000363 [−0.000868, +0.001592]. Singletons lost 0.000740. Keep this classifier out.
 
-Version 24 started a private rehearsal at 19:48 UTC. It combines [the timing safeguards](#timing-safeguards) and the [large batch grouping change](more-sources.md#grouping-at-larger-volumes). Batches of up to 5,600 rows still use the original algorithm. Both inference paths pass the same synthetic grouping, permutation and failure tests. This rehearsal does not consume a scoring attempt.
+Version 24 passed the three-row rehearsal in 2,043 seconds of notebook inference. It combines [the timing safeguards](#timing-safeguards) and the [large batch grouping change](more-sources.md#grouping-at-larger-volumes). Batches of up to 5,600 rows still use the original algorithm. Both inference paths pass the same synthetic grouping, permutation and failure tests. The six earlier readers, native classifier, e162, L24, Handwriting, DeBERTa, GLM, style, GPT, and ATLAS stages completed. The Kimi queue was empty. A faster preview can reflect a different read speed. The larger hidden run remains unmeasured. This rehearsal used no submission.
+
+## External reader results
+
+Version 22 ran the frozen readers on [60 screened Jessie prompts](more-sources.md) and 1,080 passages. All 20 score matrices passed digest, ordering and numerical checks. The rows below exclude the later likelihood, style and specialist stages. These are external diagnostics, not Kaggle scores.
+
+| Reader configuration | Before assignment | Inferred groups | Sparse replay |
+|---|---:|---:|---:|
+| First six | 0.56667 | 0.69815 | 0.58086 |
+| With 30% native | 0.57407 | 0.71296 | 0.58951 |
+| V19 reader blend | 0.57037 | 0.72870 | 0.58827 |
+| With 10% more relative e162 weight, same cap | 0.57222 | 0.72963 | 0.58858 |
+| With native raised from 30% to 40% alone | 0.57407 | 0.71852 | 0.59105 |
+
+The V19 reader blend lowered ungrouped log loss from 1.21575 to 1.16545 relative to six plus native. Its grouped accuracy gain was +0.01574 [0.00093, 0.03056] when resampling prompts. The text grouping produced 59 sets of 18, one of 13 and one of five. The sparse replay breaks up inferred groups after computing contextual scores. It cannot measure the full effect of removing answers before inference.
+
+The extra e162 weight added one correct grouped answer. All three 95% accuracy intervals for that change contain zero. Transferring offsets fitted on official examples also showed no reliable gain. In reverse, offsets learned from this source reduced accuracy on official scores by 0.02445 on singletons. Keep the current calibration while testing unseen groups.
+
+Version 25 started a second offline evaluation at 20:33 UTC. It restricts 120 different prompts to 1–17 responses each before the readers run. None of the 1,080 passages or prompts overlap the first evaluation.
