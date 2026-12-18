@@ -9,7 +9,8 @@ Check [team submissions](https://www.kaggle.com/competitions/name-that-llm/submi
 | 1 | NTL Calibrated Qwen ensemble v1 | Succeeded by 13:15 | 0.642 | 5 | None |
 | 2 | NTL Extended model validation v4 | Succeeded by 15:45 | 0.679 | 4 | None |
 | 3 | NTL Extended model validation v7 | Succeeded by 16:46 | 0.710 | 3 | None |
-| 4 | NTL Extended model validation v11 | Running at 17:56 | Pending | 2 | None |
+| 4 | NTL Extended model validation v11 | Running at 19:01 | Pending | 2 | None |
+| 5 | NTL Extended model validation v19 | Running at 19:01 | Pending | 1 | None |
 
 The first offline preview on two T4 cards completed the [four readers](gpu-validation.md) and validated a three-row Parquet file against the preview IDs. The inference script took 190.5 seconds. Correlations between the three stage-one readers and published training log scores on 54 diagnostic passages were 0.96892, 0.97281 and 0.99995. The fourth reader uses full training weights for prediction, so we excluded it from that check. The preview verifies compatibility only. A scoring rerun receives a different test file.
 
@@ -255,9 +256,13 @@ Version 18 completed in 1,720.9 seconds. The varied-length adapter scored 0.5476
 
 ## Combined rehearsal
 
-Version 19 started on two T4 cards at 17:33 UTC. It retains the six base readers and combines the native classifier, the two GLM likelihoods, style comparison, GPT specialist and incremental readers with the [tested scheduling changes](#additional-reader-checks). It adds the binary GLM refit, tries extra L24 folds and reads the two Handwriting variants and DeBERTa. Extra reader votes are bounded and use only completed stages. The Kimi comparison comes late and may run out of time. Check the private log and output before considering submission. The earlier simulations cannot measure the contribution of every component.
+Version 19 started on two T4 cards at 17:33 UTC. It retains the six base readers and combines the native classifier, the two GLM likelihoods, style comparison, GPT specialist and incremental readers with the [tested scheduling changes](#additional-reader-checks). It adds the binary GLM refit, tries extra L24 folds and reads the two Handwriting variants and DeBERTa. Extra reader votes are bounded and use only completed stages. The Kimi comparison comes late and may run out of time. The three preview rows passed ID and Parquet checks in 5,185.8 seconds. GPT and ATLAS each reviewed one case and changed none. No case qualified for the Kimi queue. Kaggle accepted this version for the fifth scoring attempt. The earlier simulations cannot measure the contribution of every component.
 
 Version 14 ended after 2 hours and 32 minutes. The Kimi worker reported a read timeout after layer 80 of 93. The comparison produced no final Kimi estimate. Version 20 started at 17:58 UTC and repeats the GLM and Kimi comparison in isolation with a 9,900-second Kimi budget and concurrent reads. This experiment has no competition output.
+
+Version 20 finished all 93 Kimi layers. Its concurrent loader read 1,185 GB of weights in about 1,603 seconds and the comparison finished in 1,614 seconds. The notebook took 3,556 seconds overall. This is inference traffic. It does not measure the amount of text used in training.
+
+Using the GLM three-way adjustment, the replay had evidence for 137 of 146 targeted rows. The published Kimi rule changed 29 decisions, correcting 20 and losing three. Balanced accuracy over released examples increased by 0.00630 [0.00297, 0.00964]. The new paired and tail fits increased it by 0.00778 and 0.00741 but changed 37 and 41 decisions. Both exceeded the limit of a quarter of eligible cases. Retain the published rule. Substituting the six-reader reference also gave +0.00630 for that rule. These simulations do not measure the effect of adding Kimi to the hidden rerun.
 
 The [additional dataset trials](more-sources.md) cover Gemini, Qwen and the full set of 18 labels. Do not combine those estimates with a public score.
 

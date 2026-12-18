@@ -52,6 +52,33 @@ At 5,601 responses the current grouping code divides the text by hash. On two de
 
 The proposed change preserves the current behavior through 5,600 rows. Loosening the group size limit or attaching more singletons introduced false matches on the external prompts. Keep those restrictions. The experiment measures retrieval only. The distribution of hidden prompt sizes is unknown.
 
+## Measuring training volume
+
+A byte count should state which data it covers. Counting each passage once before padding and tokenization gives 31,792,307 UTF-8 bytes from Open Pool and 2,044,664 bytes from the official release. The [encoder fine-tune](gpu-validation.md#encoder-training) therefore used 33.84 MB of answer text across 46,260 passages. The original 482,593 Open Pool answers contain 359.33 MB. Screening, separate diagnostic fits, repeated epochs and reading pretrained model weights are different operations. The pretraining volume of the upstream models is unknown.
+
+## Cross-domain Gemini evidence
+
+[SpeechMap](https://github.com/xlr8harder/speechmap-data) publishes [3.7](https://github.com/xlr8harder/speechmap-data/blob/main/responses/us_hard_google_gemini-3.7-flash.jsonl) and [3.8](https://github.com/xlr8harder/speechmap-data/blob/main/responses/us_hard_google_gemini-3.8-flash.jsonl) answers under its Apache 2.0 repository license. The August 13 and September 3 runs precede the [Google API redirect](https://discuss.ai.google.dev/t/gemini-3-7-flash-requests-are-answered-as-gemini-3-8-flash/187817). Each model answered a panel of 2,120 questions in 530 families. The file hashes are `cc44bcc40d0d068129568a5741df882233ffd0cf328cc733b3a2dc5afcb28f65` and `519ed92b007ba2991b07b5cd7e6c5ad80fe0ea6d9bf96accb4f978c6415517de`.
+
+Use only final answers with the recorded model version. Exclude blocked calls, apparent refusals and format problems. The refusal test is heuristic. One family contained an answer close to a pool prompt. Removing all four variants left 1,729 pairs in 525 families and 16,478,740 answer bytes. Median lengths were 642 and 710 words. A word and character SVM on 96-word prefixes reached 0.5933 AUC on held-out SpeechMap families but 0.4987 [0.4410, 0.5586] on official pairs. Three-seed mixed accuracy moved by +0.000059, all in one seed, and log loss rose by 0.000048. A longer 160-word prefix gave 0.4909 official AUC. Restricting both versions to the same provider gave 0.5151. Keep this classifier out.
+
+Marcos Junca and Mauro Junca’s [thermal video study](https://huggingface.co/datasets/marcossenecta/thermal-fall-llm-screening) releases model answers under CC BY 4.0 based on [Riquelme et al., eHomeSeniors](https://doi.org/10.3390/s19204565). We compared the English explanation fields in 1,001 matched windows. The printed model name lacks a separate served-version check and all calls occurred on the October 8 redirect date. The medians were 28 and 30 words. Only 41 pairs had both answers in the training length range. Our existing matched lexical classifier scored 0.5342 AUC against the nominal versions on all windows. Repeated windows share recordings and prompts. Use this only as a domain check.
+
+## Bulk sources under review
+
+An isolated private CPU notebook with no competition inputs downloaded eight data files from seven public sources. We verified 786,807 raw records and 2,692,021,298 bytes by file size, structure and SHA-256. The independent manifest digest is `aea5f1917ef1d8ddc815a12421b21e450d0dcd168cdbac31d1e7309a88d6427a`. Counts include metadata, repeated prompts, human controls and non-target models. The files do not establish a training volume or score.
+
+| Source | Raw rows | Use and limits |
+|---|---:|---|
+| [Zek-Takai, rounds 1 and 2](https://huggingface.co/datasets/Zek-Takai/glm53-flash-harvest/tree/main/data) | 65,469 | GLM 5.3 Flash. MIT declaration. Keep the original synthetic prompts separate from mixed prompts and group repeated temperatures. |
+| [The Shelter Observatory](https://huggingface.co/datasets/TheShelter/shelter-observatory) | 2,553 | CC BY 4.0. Served model and provider recorded. Variations on a single hypothetical scenario. |
+| [mild-rgb ELI5](https://huggingface.co/datasets/mild-rgb/eli5-human-vs-ai) and [AITA](https://huggingface.co/datasets/mild-rgb/aita-human-vs-ai) | 11,600 | CC BY 4.0 and Apache 2.0 listings respectively. Exclude human controls and examine editing of generated text. |
+| [jcudit Kimi K3 chat](https://huggingface.co/datasets/jcudit/kimi-k3-general-chat-traces) | 2,600 | Apache 2.0 listing with upstream terms. Look for shared OASST2 questions with SILY. |
+| [Roman1111111 GPT 5.6 Luna](https://huggingface.co/datasets/Roman1111111/GPT-5.6-luna-reasoning-102881x) | 102,881 | MIT listing. Review attribution, keep only visible final answers, and check transfer from math and programming. |
+| [SILY-1](https://huggingface.co/datasets/M-o-r-p-h-e-u-s/SILY-1-system-prompt-chat-SFT-no-thinking-600k) | 601,704 | Apache 2.0 listing. Several generators. Audit provider quality, identity cues and overlap with Kimi. |
+
+The [24.4 GB Kimi K3 collection](https://huggingface.co/datasets/ZhuoBohang-AMD/Kimi-K3-Draft-mxfp4-training-data) filters and combines [nine categories](https://huggingface.co/datasets/slippedJim/ATOM-regen-nine-category-prompt), [Kimi MTP](https://huggingface.co/datasets/slippedJim/ATOM_regen_seeklight_kimi_mtp) and [OpenCodeInstruct](https://huggingface.co/datasets/slippedJim/ATOM_regen_nv_OpenCodeInstruct). Access requests were pending at the last check. Count the overlaps once, apply upstream restrictions and check equal accessibility before using any of these sources.
+
 ## Other sources checked
 
 - [Milleo's Hugging Face collection](https://huggingface.co/datasets/Milleo/namethatllm-combined-pool) reports 458,451 rows across 78 sources, with a separate 300-panel split. Its license is listed as “other”. Map the source rights and check ancestry before any model fit. [Sangram Rout's HALO train](https://huggingface.co/datasets/sangramrout/name-that-llm-halo-train) credits official training examples and Open Pool v20. It adds no established independent generation source.

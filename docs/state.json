@@ -106,7 +106,7 @@
       "evaluation.md#validation-protocol",
       "reference/competition.md#notebook-submission-checklist"
     ],
-    "deliverable": "Check remaining attempts after run 3, support a better transferable model and verify the minimum within quota"
+    "deliverable": "Check remaining attempts after run 5, support a better transferable model and verify the minimum within quota"
   },
   "constraints": {
     "tracked_scope": "docs/",

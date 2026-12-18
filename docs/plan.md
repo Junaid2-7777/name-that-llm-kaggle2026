@@ -8,12 +8,12 @@
 
 ## Next experiment
 
-**Check the [team submissions](evidence/kaggle.md) and rehearse the next candidate.** The [Open Pool audit and CPU trial](evidence/open-pool.md) retained 43,561 rows. The [GPU training run](evidence/gpu-validation.md) produced the fallback encoder.
+**Check the [team submissions](evidence/kaggle.md) and continue the independent transfer tests.** The [Open Pool audit and CPU trial](evidence/open-pool.md) retained 43,561 rows. The [GPU training run](evidence/gpu-validation.md) produced the fallback encoder.
 
 1. Best public score after checking run 3 is 0.710. The shortfall to 0.752 is 0.042. Evaluate transfer before committing another scoring attempt. Verify any outstanding results and recheck the quota before submitting.
-2. The [expanded rehearsal](evidence/kaggle.md#expanded-rehearsal) completed all stages. Check the remaining result for version 11. The [larger offline diagnostic](evidence/kaggle.md#larger-offline-diagnostic) finished its Kimi pass. The [position test](evidence/kaggle.md#position-and-token-scores) did not establish a gain. The [GPT classifiers](evidence/kaggle.md#training-a-five-way-gpt-classifier) received zero weight. The [Claude classifiers](evidence/kaggle.md#claude-transfer) also fell short. Verify the [combined rehearsal and Kimi retry](evidence/kaggle.md#combined-rehearsal). One scoring attempt remains for December 18.
-3. The [paired refit](evidence/kaggle.md#refit-on-kaggle) passed on Kaggle. Compare the official results and check for any execution failures. Use the remaining attempt only for a distinct candidate with positive evidence.
-4. Continue the [additional dataset search](evidence/more-sources.md) and test the Gemini versions with matched and shuffled pairs. Preserve independent collector checks.
+2. The [expanded rehearsal](evidence/kaggle.md#expanded-rehearsal) completed all stages. Check the remaining results for versions 11 and 19. The [larger offline diagnostic](evidence/kaggle.md#larger-offline-diagnostic) finished its Kimi pass. The [position test](evidence/kaggle.md#position-and-token-scores) did not establish a gain. The [GPT classifiers](evidence/kaggle.md#training-a-five-way-gpt-classifier) received zero weight. The [Claude classifiers](evidence/kaggle.md#claude-transfer) also fell short. The [combined rehearsal and Kimi retry](evidence/kaggle.md#combined-rehearsal) succeeded. All five scoring attempts for December 18 are used.
+3. The [paired refit](evidence/kaggle.md#refit-on-kaggle) passed on Kaggle. Compare the official results and check for any execution failures. Wait for the next quota window before another attempt.
+4. Continue the [additional dataset search](evidence/more-sources.md) and check version 21 for results on matched and shuffled Gemini pairs. Preserve independent collector checks.
 
 The private notebook, verification and rebuild instructions are in `docs/local/README.md` on the original workstation.
 
