@@ -2,9 +2,11 @@
 
 **The main hypothesis is that the right author is often already under consideration, but the best evidence is arriving too late or was learned on the wrong collection.** Test one training change and one scoring change independently. A positive result must survive the standard public stages and the actual notebook clock. This document specifies proposals. The only competition measurements used here are the linked diagnostics and public reports.
 
+**Design constraint for the [0.950 final goal](../evidence/gap-math.md#what-0950-requires).** In the released V2 matrix a fixed provider and a two-label shortlist each rule out reaching 0.950. Measure candidate coverage on all rows and after any routing or time cutoff. Compare a wider shortlist, an unrestricted initial classifier and a path that can change provider. A component can contribute to the combined score even if its standalone ceiling is lower.
+
 ## 1. Choose which question each model should answer
 
-| Failure in the [published final scores](final-stack.md) | Best first comparison | Strong result that would change the plan |
+| Failure in the [published final scores](../evidence/final-stack.md) | Best first comparison | Strong result that would change the plan |
 |---|---|---|
 | Gemini 3.7 versus 3.8 has 93 swaps and only .713 pair AUC | A four-model Google reader trained on audited sources, plus token contrasts across 3.6/3.7/3.8 | A gain on two independent settings with short 3.7 recall improving without losing 3.8. A bias correction alone winning would deprioritize a generative model. |
 | Luna, Sol and Terra have 75 internal swaps despite high pair AUC | A simultaneous comparison of 5.5 and all 5.6 variants, with an optional Astra condition | Improvement over the existing four GPT tags on close rows, with the same training examples. Test all five to catch spillover, keep Astra unchanged if the extra condition harms it. |
@@ -63,7 +65,7 @@ A second experiment adds a ranking loss to token prediction. For each training p
 
 Compare a response-only prefix with a generic paragraph instruction and with a compact topic description inferred automatically from *other* high-confidence related answers. Never include the target passage in its own reconstructed instruction. Remove author names, use the same context for every candidate and never supply a known training ID. Compare true-prompt context on external held-out panels only as an oracle. Replace missing neighbors with the generic prefix and train with dropped context. Include mismatched topics and a permuted-neighbor placebo. A gain with shuffled topics suggests the gain comes from formatting or calibration.
 
-If different plausible instructions matter, score a small fixed mixture chosen without labels. For a proper sequence mixture, combine **whole sequence** likelihoods using weighted log-sum-exp with the same prior over prefixes for every candidate. Average bounded margins as a separate robust heuristic. Reusing an answer to guess its exact length or phrasing can inflate likelihoods spuriously. Evaluate this on the [independent-length protocol](gemini.md). Do not send competition text or reconstructed instructions to third-party services.
+If different plausible instructions matter, score a small fixed mixture chosen without labels. For a proper sequence mixture, combine **whole sequence** likelihoods using weighted log-sum-exp with the same prior over prefixes for every candidate. Average bounded margins as a separate robust heuristic. Reusing an answer to guess its exact length or phrasing can inflate likelihoods spuriously. Evaluate this on the [independent-length protocol](../evidence/gemini.md). Do not send competition text or reconstructed instructions to third-party services.
 
 ## 4. Get different evidence from a pass we already pay for
 

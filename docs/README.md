@@ -1,42 +1,32 @@
-# Name That LLM · competition planning
+# Name That LLM · start here
 
-**Research snapshot · 18 December 2026** | [Competition](https://www.kaggle.com/competitions/name-that-llm/overview) · [Timeline](https://www.kaggle.com/competitions/name-that-llm/overview/timeline) · [Rules](https://www.kaggle.com/competitions/name-that-llm/rules) · [Next experiments](plan.md)
+**Final objective ≥ 0.950 private balanced accuracy. Minimum ≥ 0.752.** Matching the minimum leaves 19.8 percentage points to gain on the same sample. Predict the exact author of each passage among 18 models. Kaggle scores the average of the 18 recalls.
 
-Identify which of 18 language models wrote each short passage. The principal challenge is telling closely related models apart on new prompts. In a local diagnostic, the predicted provider was right on **69.40%** of passages, while exact-model balanced accuracy was **34.60%**. Only the exact label scores.
+**Planning only.** No verified team score yet. Read [agent instructions](AGENTS.md) and [machine-readable state](state.json) first. The next open task is the [41-input dependency inventory](plan.md#inventory). No key or paid API is needed for planning.
 
-**Plan for January 13, 2027 at 23:59 UTC** (January 14 at 05:29 IST). The written final deadline is a day earlier than the overview's close tooltip. Entry and team changes close January 6 at 23:59 UTC (January 7 at 05:29 IST). Allow time for queues, reruns and two successful final selections.
-
-| Decision | Finding |
+| Operating fact | Where to check |
 |---|---|
-| How is it ranked? | Average recall across all 18 models. About 40% of test data contributes to the public board. The remaining 60% decides final standings. |
-| What earns a prize? | Top ten eligible private-board teams receive $5,000 each. At review, public rank 10 showed 0.818 and the best visible public notebook showed 0.752. |
-| What is available? | 2,699 labeled passages across 150 prompts. Three example test rows. About 4,000 hidden passages on new prompts with unequal model counts. |
-| What runs on Kaggle? | A committed offline notebook with a nine-hour CPU or GPU limit writes `submission.parquet` containing exactly one `id` and `model` pair per test row. |
-| What are the limits? | Five team members, five submissions per team per day including failed scoring attempts, up to two final selections. |
-| What should be tested first? | Establish a strong reference and honest prompt-held-out comparison. Test whether the remaining errors concentrate within model families and on short passages. |
+| Five submissions per team per day, including scoring failures. Up to two count for judging. | [Quota and selection](evaluation.md#submissions-and-selection) |
+| Entry and mergers by January 6, 2027. Plan for final submission January 13. Both deadlines are 23:59 UTC. | [Timeline and discrepancy](reference/competition.md#dates-to-plan-around) |
+| Offline notebook, nine hours, dynamic test IDs, `submission.parquet` | [Submission checklist](reference/competition.md#notebook-submission-checklist) |
+| 0.752 shared notebook, 0.818 public tenth, 0.842 public first | [December 18 snapshot](evidence/leaderboard.md). These are external observations. |
 
-## Reading guide
+## Find the right document
 
-**[Start with the strategy for closing the gap](winning/README.md).** It ranks the experiments, explains what teams above .80 have publicly disclosed and sets criteria for continuing or dropping each proposal.
+Open one row for the task at hand. [State](state.json) owns current status. [Evaluation](evaluation.md) owns score decisions. Historical research keeps its original numbers.
 
-**[What still fails at 0.758](winning/final-stack.md)** compares a team’s published final training scores with [seven earlier readers](winning/reader-audit.md). The team posted its predictions separately from the public notebook listing. Its training score is optimistic. The two audits show where to look for improvements and how to tell when a proposed fix has too little room to matter.
+| Task | Read first | Follow up when needed |
+|---|---|---|
+| Resume work or hand it off | [Next steps and milestones](plan.md) | [Record a result](evaluation.md#record-a-result) |
+| Decide whether a result qualifies | [Score decisions](evaluation.md#score-decisions) | [Validation protocol](evaluation.md#validation-protocol) |
+| Check official labels, rules or timing | [Competition guide](reference/competition.md) | [Official archive audit](reference/data-audit.md) |
+| Reconstruct the shared pipeline | [Exact .752 versions](reference/public-evidence.md#the-exact-0752-versions) | [Compute and API plan](plan.md#api-keys-and-compute) |
+| Understand the public ranking | [Standings](evidence/leaderboard.md) | [What leaders disclosed](evidence/leader-evidence.md) |
+| Check feasibility of 0.950 | [Required gains and ceilings](evidence/gap-math.md) | [Strategy and priorities](winning/README.md) |
+| Inspect published training predictions | [Final stack of the .758 team](evidence/final-stack.md) | [Seven earlier readers](evidence/reader-audit.md) |
+| Revisit our initial diagnostics | [Local grouped baseline](evidence/benchmark.md) | [Group stress test](evidence/group-stress.md) |
+| Choose external training data | [Gemini pair audit](evidence/gemini.md) | [Claude and OpenAI panels](evidence/panels.md) |
+| Design a stronger classifier | [Matched training](winning/data-strategy.md) | [Model comparisons](winning/model-design.md) |
+| Use relationships between answers | [Joint inference](winning/joint-inference.md) | [Sparse-group sensitivity](evidence/group-stress.md) |
 
-For the gap above 0.752, see [the leaders' public work](winning/leader-evidence.md), [the leaderboard distribution](winning/leaderboard.md) and [the size of the required gain](winning/gap-math.md). Two detailed proposals cover [learning from matched training answers](winning/data-strategy.md) and [using uncertain prompt groups at inference](winning/joint-inference.md).
-
-| Document | What it answers |
-|---|---|
-| [Competition guide](competition.md) | Exact labels, metric, deadlines, submission procedure, sharing restrictions, external tools, staff clarifications and winner obligations |
-| [Official data audit](data-audit.md) | Archive contents and checksums, identifiers, duplicates, lengths, prompt overlap and formatting signals for every model |
-| [Public evidence](public-evidence.md) | Verified notebook scores, published methods, reusable assets, public data inventories, conflicting results and licensing risks |
-| [Gemini](winning/gemini.md) and [Claude and OpenAI](winning/panels.md) audits | Which training sources preserve version differences, which alter prompt structure and what to exclude |
-| [Benchmark](benchmark.md) | Five-fold validation, uncertainty, misclassifications by model and the effect of splitting by row |
-| [Grouping stress test](group-stress.md) | Why enforcing one author per group can improve or damage scores |
-| [Experiment plan](plan.md) | Order of work, tests for accepting an improvement, compute planning, final selection and open questions |
-
-## Evidence and scope
-
-I reviewed all nine competition tabs through the browser, including the full competition-specific and foundational rules, and the linked notebook submission and debugging guidance. I screened 205 distinct [discussion topics](https://www.kaggle.com/competitions/name-that-llm/discussion) across 11 pages and the active feed, then opened more than 40 relevant threads across the two reviews. I checked the pinned starter, the public-score listing, a leading notebook's method, model listings, two pipeline releases and five external data cards. This is a prioritized review of community contributions. It does not cover every individual comment, notebook version or linked file.
-
-The initial quantitative reports use the official release. Additional audits analyze two prediction releases aligned to it and three external generation archives. Other teams' results are labeled separately. The hidden test, private leaderboard and top teams' unpublished methods remain unknown. This repository is in **planning**. No live submission was made by this review. The public documents contain aggregate findings and links. Competition records, research scripts and model artifacts are excluded.
-
-Competition attribution follows the [official citation](https://www.kaggle.com/competitions/name-that-llm/overview/citation) for Yao Yan, Martyna Plomecka and Ashley Oldacre, *Name That LLM*, Kaggle, 2026. The [competition data](https://www.kaggle.com/competitions/name-that-llm/data) has its own CC BY-SA 4.0 terms and access restrictions.
+[Official overview](https://www.kaggle.com/competitions/name-that-llm/overview) · [Rules](https://www.kaggle.com/competitions/name-that-llm/rules) · [Research scope and attribution](reference/public-evidence.md#evidence-and-scope)

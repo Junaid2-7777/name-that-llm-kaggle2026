@@ -1,18 +1,43 @@
-# How large a breakthrough would 0.842 require?
+# What it takes to reach 0.950
 
-**A move from 0.752 to 0.842 needs a net recovery of 36.3% of the baseline's weighted errors.** A method that corrects one error in three and never damages a correct prediction would still finish at 0.8347. A method that loses 2% of the baseline's correct weight must repair 42.4% of its errors. Start by measuring which errors a proposed component could possibly fix.
+## What 0.950 requires
 
-The [18 December 2026 snapshot](../public-evidence.md) records 0.752 for a [published notebook](https://www.kaggle.com/code/paysis/ntl-743-pub27lp20), 0.818 at public rank ten and 0.842 at rank one on the [leaderboard](https://www.kaggle.com/competitions/name-that-llm/leaderboard). The [export analysis](leaderboard.md) found 114 teams above 0.752, including 22 at 0.800 or higher. The comparison uses the displayed scores. The [private board](../competition.md) decides the outcome. Neither the leaders' predictions nor a class breakdown of their gains is available here. The calculations below describe necessary conditions and hypothetical scenarios. They do not identify a team's method.
+**The [final private goal](../evaluation.md#score-decisions) is 0.950. The minimum is 0.752.** On the same evaluation population, that change requires 19.8 percentage points, or removal of **79.84%** of the original weighted errors with no new losses. Even a system starting at the historical 0.842 public lead would have to remove **68.35%** of its error weight. These calculations establish the scale of the task. They do not transfer a public score onto the private split.
+
+A 0.950 average recall leaves a total shortfall from perfect recall of just `18 × 0.05 = 0.90` across **all** classes. Missing a whole model caps the score at `17/18 = 0.9444`. If three difficult versions each reach only 70% recall, every other class must be perfect. Evaluate the weakest labels on every candidate.
+
+### Can a reranker get there?
+
+Use the [released V2 training predictions](final-stack.md) as an illustration. On these same rows the starting score is 79.6925% and the required net gain is 15.3075 points. With candidate coverage `C` and starting score `b`, perfect decisions can recover at most `C − b`. The necessary share of reachable errors corrected is `(0.950 − b + bs) / (C − b)`, where `s` is the share of initially correct weight spoiled.
+
+| Allowed choices | Maximum balanced accuracy | Required share with zero losses | Required share losing 2% of correct weight |
+|---|---:|---:|---:|
+| Best two labels | 92.441% | Impossible | Impossible |
+| Predicted provider, any version | 94.513% | Impossible | Impossible |
+| Best three labels | 96.702% | 90.0% | 99.4% |
+| Best four labels | 98.629% | 80.8% | 89.3% |
+| Best five labels | 99.333% | 77.9% | 86.1% |
+
+Of the 548 V2 errors, 459 are reachable from the first three choices. The remaining 89 include five Fable answers. On this nearly balanced training file the limit is 134 total errors if any are Fable, or 135 if none are Fable. Each Fable error costs slightly more because there are 149 examples versus 150 for every other label. A fixed top-three review therefore must fix **at least 414 of 459** with no new mistakes. Every new loss requires an additional repair.
+
+**Routing matters too.** Sort by the smallest gap between the two best scores, as in the [review budget table](final-stack.md#how-selective-can-the-next-stage-afford-to-be). Even unrestricted perfect changes on just the first 900 rows reach at most 94.477%. Reviewing 1,350 rows with top-three choices raises the ceiling to 95.182%, leaving almost no room for mistakes. On the [seven earlier readers](reader-audit.md), even an all-row top-three review tops out at 92.102%. Prioritize a better initial ranking, wider candidates and a way to reopen the provider decision.
+
+These ceilings depend on a fixed matrix with optimistic training exposure. Recompute them on independent predictions after each change. No hidden-test feasibility claim follows.
+
+## Historical comparisons
+
+The [18 December 2026 snapshot](../reference/public-evidence.md) records 0.752 for a [published notebook](https://www.kaggle.com/code/paysis/ntl-743-pub27lp20?scriptVersionId=383651168), 0.818 at public rank ten and 0.842 at rank one on the [leaderboard](https://www.kaggle.com/competitions/name-that-llm/leaderboard). The [export analysis](leaderboard.md) found 114 teams above 0.752, including 22 at 0.800 or higher. The comparison uses the displayed scores. The [private board](../reference/competition.md) decides the outcome. Neither the leaders' predictions nor a class breakdown of their gains is available here. The calculations below describe necessary conditions and hypothetical scenarios. They do not identify a team's method.
 
 ## 1. Count the errors that matter
 
 Use the [official balanced accuracy](https://www.kaggle.com/competitions/name-that-llm/overview/evaluation). For a labeled evaluation set, every row of true class `k` receives weight `1 / (18 × n_k)`, where `n_k` is that class's count. The weights sum to one. All fractions below use those weights unless specified otherwise. For example, fixing one of 30 examples adds 0.185 percentage points. Breaking one of 150 loses 0.037 points. A change can improve the score even when it decreases raw accuracy.
 
-| Destination | Net gain in points | Net share of existing errors removed | Share to fix if 2% of correct weight is lost | Sum of the 18 recall changes |
+| Comparison from 0.752 | Net gain in points | Net share of existing errors removed | Share to fix if 2% of correct weight is lost | Sum of the 18 recall changes |
 |---|---:|---:|---:|---:|
 | 0.818 | 6.6 | 26.6% | 32.7% | 1.188 |
 | 0.840 | 8.8 | 35.5% | 41.5% | 1.584 |
 | 0.842 | 9.0 | 36.3% | 42.4% | 1.620 |
+| **0.950** | **19.8** | **79.8%** | **85.9%** | **3.564** |
 
 If `b` is baseline accuracy, `r` is the fraction of baseline errors corrected and `s` is the fraction of correct predictions spoiled, the new score is `b + (1 − b)r − bs`. At `b = 0.752`, losing 1% of correct weight costs three times as much as recovering 1% of errors earns. For intuition only, a nine-point gain at 1,600 equally weighted rows would mean 144 net additional correct answers. The actual row count and class supports are hidden.
 
@@ -20,17 +45,18 @@ If `b` is baseline accuracy, `r` is the fraction of baseline errors corrected an
 
 If gains are confined to `m` labels and the rest stay unchanged, mean recall on those labels must rise by `18 × gain / m`. Any damage elsewhere raises the requirement.
 
-| Labels that can benefit | Mean increase to reach 0.818 | Mean increase to reach 0.842 |
-|---|---:|---:|
-| 1 | Impossible | Impossible |
-| 2 | 59.4 points | 81.0 points |
-| 3 | 39.6 points | 54.0 points |
-| 5 | 23.8 points | 32.4 points |
-| 9 | 13.2 points | 18.0 points |
-| 14 | 8.5 points | 11.6 points |
-| 18 | 6.6 points | 9.0 points |
+| Labels that can benefit | Mean increase to reach 0.818 | Mean increase to reach 0.842 | Mean increase to reach 0.950 |
+|---|---:|---:|---:|
+| 1 | Impossible | Impossible | Impossible |
+| 2 | 59.4 points | 81.0 points | Impossible |
+| 3 | 39.6 points | 54.0 points | Impossible |
+| 4 | 29.7 points | 40.5 points | 89.1 points |
+| 5 | 23.8 points | 32.4 points | 71.3 points |
+| 9 | 13.2 points | 18.0 points | 39.6 points |
+| 14 | 8.5 points | 11.6 points | 25.5 points |
+| 18 | 6.6 points | 9.0 points | 19.8 points |
 
-For a two-label repair to explain the whole lead, the pair's baseline mean recall must be at most 19%. The real ceiling for a rule that only switches A to B or B to A is tighter. Count the weighted A→B and B→A errors. That is the maximum recoverable score even with perfect knowledge of when to switch. In the [local diagnostic](../benchmark.md), 91 Gemini 3.7/3.8 reciprocal errors amount to 91/2,700 or **3.37 points**. That figure describes the local 0.346 classifier. Recompute it on a stronger reference before prioritizing that pair.
+For a two-label repair to explain the historical change from 0.752 to 0.842, the pair's baseline mean recall must be at most 19%. The real ceiling for a rule that only switches A to B or B to A is tighter. Count the weighted A→B and B→A errors. That is the maximum recoverable score even with perfect knowledge of when to switch. In the [local diagnostic](benchmark.md), 91 Gemini 3.7/3.8 reciprocal errors amount to 91/2,700 or **3.37 points**. That figure describes the local 0.346 classifier. Recompute it on a stronger reference before prioritizing that pair.
 
 ## 2. Test ceilings before expensive training
 
@@ -50,12 +76,13 @@ An oracle here means a best-case bound calculated on held-out **labeled** exampl
 
 Let `W` be the weight of rows where a revision fixes a mistake. Let `L` be the weight where it breaks a correct answer. Changing one wrong label to another contributes zero. The accuracy gain is `W − L`. Define the decisive mass `d = W + L` and the win rate on those rows `w = W / d` when `d > 0`. The gain is `d × (2w − 1)`.
 
-| Decisive mass | Win rate needed for 0.818 | Win rate needed for 0.842 |
-|---|---:|---:|
-| 8% | 91.3% | Impossible |
-| 12% | 77.5% | 87.5% |
-| 16% | 70.6% | 78.1% |
-| 24% | 63.8% | 68.8% |
+| Decisive mass | Win rate needed for 0.818 | Win rate needed for 0.842 | Win rate needed for 0.950 |
+|---|---:|---:|---:|
+| 8% | 91.3% | Impossible | Impossible |
+| 12% | 77.5% | 87.5% | Impossible |
+| 16% | 70.6% | 78.1% | Impossible |
+| 20% | 66.5% | 72.5% | 99.5% |
+| 24% | 63.8% | 68.8% | 91.3% |
 
 For example, if 10% of answers by weight change and 20% of that changed weight stays wrong, the decisive mass is only 8%. A small adjustment can still be useful. It cannot explain a nine-point gap by itself under those conditions. Measure changes after each stage against the current pipeline. Summing separate gains against the same baseline double-counts shared fixes.
 
@@ -73,7 +100,7 @@ With a 0.752 baseline, even perfect selection imposes the following ceilings on 
 | 0.700 | 0.544 | 0.422 | 0.083 |
 | 0.752 | 0.646 | 0.517 | 0.157 |
 
-For a helper at 0.700 with `ρ = 0.60`, the best selector reaches about 0.807. An independent architecture name provides no guarantee of independent errors. Measure `U` directly using aligned, out-of-fold predictions. First verify the data provenance of the [published prediction files](../public-evidence.md), including per-fold supervision, label order, prompt replays and any source filtering informed by held-out labels. If they fail that check, restrict their use to exploration.
+For a helper at 0.700 with `ρ = 0.60`, the best selector reaches about 0.807. An independent architecture name provides no guarantee of independent errors. Measure `U` directly using aligned, out-of-fold predictions. First verify the data provenance of the [published prediction files](../reference/public-evidence.md), including per-fold supervision, label order, prompt replays and any source filtering informed by held-out labels. If they fail that check, restrict their use to exploration.
 
 ## 3. Could leaderboard selection explain nine points?
 
@@ -98,7 +125,7 @@ The last two columns use the [sum of 169,801 entries in the leaderboard export](
 ### What changes outside that scenario
 
 - **Underlying skill matters.** Keep the 45/135 split but raise the common success probability to 0.800. The exact chance of 0.8415 or higher is then about 0.0000972 for one fixed entry. For 1,000 hypothetically independent such entries, the chance of at least one crossing rises to 9.3% using `1 − (1 − q)^1000`. At 0.810 it rises to 88.3%. Neither the effective number of independent models nor their expected scores is observed.
-- **Rows may be dependent.** With equal weights and independent groups of six answers, a within-group correctness correlation of 0.20 would multiply the variance by `1 + 5 × 0.20 = 2`. That is just an illustration. Neither the [hidden grouping](../group-stress.md) nor that correlation is known. Joint inference can also couple many predictions. The binomial tails would then need a different model.
+- **Rows may be dependent.** With equal weights and independent groups of six answers, a within-group correctness correlation of 0.20 would multiply the variance by `1 + 5 × 0.20 = 2`. That is just an illustration. Neither the [hidden grouping](group-stress.md) nor that correlation is known. Joint inference can also couple many predictions. The binomial tails would then need a different model.
 - **Model recalls differ.** With independent rows but separate class recalls `p_k`, the variance becomes `Σ[p_k(1 − p_k)/n_k] / 18²`. Small classes with uncertain predictions can dominate. A class-mix change by itself leaves expected balanced accuracy unchanged if the conditional performance of a fixed per-row classifier stays the same. Different prompt difficulty, versions, formatting or batch-dependent inference can change that conditional performance.
 - **The search is adaptive.** Participants see public results before designing later entries. Counts include related forks and repeat attempts. The observed 0.752 reference is neither fixed in advance nor established as the underlying mean. The table asks whether *one* particular chance model is adequate. It supplies no evidence of rule violations or proof of a particular unpublished technique.
 
@@ -110,7 +137,7 @@ For one predeclared comparison using a two-sided 5% normal approximation and 80%
 
 ### A concrete stop rule for an expensive scorer
 
-The [nine-hour cap](../competition.md) gives 32,400 seconds. As an illustration, reserve 3,600 seconds for variance and finalization. Suppose the complete base path takes 18,000 seconds, the add-on costs 1,800 seconds to load and its marginal time averages 15 seconds per passage after batching. That permits at most 600 additional passages, 15% of 4,000. If those passages also represent 15% of balanced weight, they would need a **60-point net improvement inside the selected set** to supply all nine points. If the selector reaches only five points of recoverable error weight, a perfect scorer cannot yield more than five.
+The [nine-hour cap](../reference/competition.md) gives 32,400 seconds. As an illustration, reserve 3,600 seconds for variance and finalization. Suppose the complete base path takes 18,000 seconds, the add-on costs 1,800 seconds to load and its marginal time averages 15 seconds per passage after batching. That permits at most 600 additional passages, 15% of 4,000. If those passages also represent 15% of balanced weight, they would need a **60-point net improvement inside the selected set** to supply the historical nine-point gap. Even perfect correction of all 15% could not supply the 19.8 points from 0.752 to 0.950. If the selector reaches only five points of recoverable error weight, a perfect scorer cannot yield more than five.
 
 During future experiments, log both the fraction of rows routed and the balanced weight they represent. Plot error coverage against cumulative seconds on held-out folds. Measure fixes, losses and unique gains after the existing stages, then test under reduced budgets. Favor a cheaper component if it wins on the same errors, and keep a complete prediction path before optional scoring.
 

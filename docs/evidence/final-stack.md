@@ -4,7 +4,7 @@
 
 ## What the file can tell us
 
-[Sim seunghyeon’s release, version 2](https://www.kaggle.com/datasets/tbn12321/ntl-stack-oof/versions/2), dated December 14, reports **0.758 public**. The [leaderboard export](leaderboard.md) independently places the author’s team 90th at 0.758. That confirms the team score. The link between the private scored run and this particular matrix comes from the author. This is a release of **training predictions**, separate from the best complete notebook seen at 0.752. It contains no test results by row.
+[Sim seunghyeon’s release, version 2](https://www.kaggle.com/datasets/tbn12321/ntl-stack-oof/versions/2), dated December 14, reports **0.758 public**. The [leaderboard export](leaderboard.md) independently places the author’s team 90th at 0.758. That confirms the team score. The author connects this training matrix to the submission that scored .758 publicly. No private score is established here. This is a release of **training predictions**, separate from the best complete notebook seen at 0.752. It contains no test results by row.
 
 The [earlier description](https://www.kaggle.com/competitions/name-that-llm/discussion/766982) mentions 27B and 8B readers, four candidate likelihood models, small GPT imitators and a family combiner. The version 2 README corrects the public result for the previous file from .737 to .735. It does not document every change to the newer system. **Only the combiner is out of fold.** Earlier training and external prompt replays may inflate the result. Do not use these scores to certify a gain, estimate hidden errors by multiplication or select final weights.
 
@@ -20,7 +20,7 @@ I checked the two-file ZIP (SHA-256 `842203157d168719c329b7ef42da31bfa7e3205ba67
 | True label in top 4 | 96.330% | 98.629% |
 | True label in top 5 | 97.961% | 99.333% |
 
-The author gives .7966 before the reduced-precision cast, .797 rounded after it. The file scores about **3.9 points above** the public score. No constant discount makes this an honest validation set. Use it to select research questions. Re-answer them with [independent prompt and source splits](data-strategy.md).
+The author gives .7966 before the reduced-precision cast, .797 rounded after it. The file scores about **3.9 points above** the public score. No constant discount makes this an honest validation set. Use it to select research questions. Re-answer them with [independent prompt and source splits](../winning/data-strategy.md).
 
 ## The mistake budget
 
@@ -81,5 +81,7 @@ An alternative gate accepts any row with the first two predictions in the same G
 The shortest quarter carries **42% of errors** and **55% of the loss below rank two**. It overlaps the closed-family work. Exactly 143 of its 230 errors are wrong siblings within Google, OpenAI or Anthropic. Treat length as a second breakdown of the same mistakes. Use wider retrieval for short answers, preserve boundary punctuation and match short generations during training. Check requested length where recorded externally. On official folds, stratify by observed length only.
 
 Among 548 V2 misses, the weaker mean-log ensemble is correct on 108, worth at most 4.002 points. The stronger file is correct on 437 that the mean missed. Both miss 440, including 313 identical wrong answers. Even selecting perfectly between these two final choices caps this diagnostic at **83.694%**. Allowing all seven separate top choices would offer more alternatives, but all seven also miss on 265 V2 errors. The gate would have to recognize useful dissenting votes without labels. This comparison cannot justify averaging two scores at test time.
+
+**Implication for 0.950.** Top-two selection and a fixed provider both have ceilings below the [final goal](gap-math.md#what-0950-requires) on this sample. Test a broader primary model, cross-provider corrections and a budget-matched comparison of three, four and adaptive candidate counts. The 0.758 score is the publisher’s public result. This matrix cannot establish our minimum or our final score.
 
 **Decision.** First measure the same tables on a traceable strong reference. Then run a matched multiway Google/OpenAI/Claude experiment across a broad set of rows. Compare with a budget-matched top-three review and a cheaper all-row model. Preserve GLM, Kimi and Qwen strength throughout. A method improving only the 67.5% reference ranks behind one that persists after the standard stages.

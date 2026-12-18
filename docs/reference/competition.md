@@ -60,7 +60,7 @@ The evaluation text mentions one interactive row. The [Data tab](https://www.kag
 5. Choose **Save Version → Save & Run All**. After the committed version succeeds, open the notebook viewer's **Output** and choose **Submit**. Kaggle reruns the notebook privately on the hidden data. A direct upload of local predictions cannot enter this competition.
 6. Check [Submissions](https://www.kaggle.com/competitions/name-that-llm/submissions) for a scored result. Record version, score, runtimes and all inputs. Select up to **two** successful finals. Kaggle fills unselected slots from the best-scoring submissions. Pick deliberately and check the selections before close.
 
-**Five submissions per team per day.** [Kaggle's debugging guide](https://www.kaggle.com/code-competition-debugging) says failed scoring submissions also consume quota. It explains why hidden-run diagnostics are limited.
+**Five submissions per team per day.** [Kaggle's debugging guide](https://www.kaggle.com/code-competition-debugging) says failed scoring submissions also consume quota. It explains why hidden-run diagnostics are limited. The [competition-specific rules](https://www.kaggle.com/competitions/name-that-llm/rules) state no separate cap on total submissions over the competition. The allowance applies each day until close. Up to two entries are selected for final judging. A team merger also depends on cumulative history. See [score decisions](../evaluation.md#score-decisions) for the project's minimum and final goal.
 
 | Failure or risk | Check first |
 |---|---|

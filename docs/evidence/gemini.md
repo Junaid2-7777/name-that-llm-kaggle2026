@@ -13,7 +13,7 @@ This matters beyond one pair. In the [0.758 team's released training outputs](fi
 
 ## Independent audit of the released pairs
 
-[c0nn1e, NTL Gemini 3.7 / 3.8 Flash Matched Pairs, V3](https://www.kaggle.com/datasets/c0nn1e/ntl-gemini-37-38-flash-matched-pairs/versions/3), CC BY-SA 4.0, generations dated November 28. ZIP SHA-256 `679a6844408d5dbc3a04e755ef25351671f9e196e7e6c552486daa429e264f49`. Compared the CSV against the [official archive](../data-audit.md) in memory. All numbers below summarize data, with no classifier trained.
+[c0nn1e, NTL Gemini 3.7 / 3.8 Flash Matched Pairs, V3](https://www.kaggle.com/datasets/c0nn1e/ntl-gemini-37-38-flash-matched-pairs/versions/3), CC BY-SA 4.0, generations dated November 28. ZIP SHA-256 `679a6844408d5dbc3a04e755ef25351671f9e196e7e6c552486daa429e264f49`. Compared the CSV against the [official archive](../reference/data-audit.md) in memory. All numbers below summarize data, with no classifier trained.
 
 - 8,748 unique IDs, 4,377 rows labeled 3.7 and 4,371 labeled 3.8. All recorded served versions agree with the requested label. These are publisher-supplied fields. I cannot independently verify the calls.
 - 4,371 complete pairs have identical user messages within each prompt. Exclude six unpaired rows for paired comparisons. 3,418 pairs have the publisher’s `clean_pair` flag, requiring two format-valid answers with no em dash.
@@ -30,7 +30,7 @@ This matters beyond one pair. In the [0.758 team's released training outputs](fi
 | Within five words inclusive | 5.3% | 96.9% | 99.0% |
 | 3.8 shorter | 60.0% | 12.8% | 8.3% |
 
-For comparison, average the absolute length gap over **all** cross-author combinations, giving each possible pairing equal weight. This gives 63.86 words for official data and 57.86 for clean external data. Official within-prompt gaps are close to that independent-pairing reference. This agrees with the [18-label variance check](data-strategy.md). It suggests varying the requested length separately by answer when designing experiments. We do not observe the actual official target, prompt wording or rejection procedure.
+For comparison, average the absolute length gap over **all** cross-author combinations, giving each possible pairing equal weight. This gives 63.86 words for official data and 57.86 for clean external data. Official within-prompt gaps are close to that independent-pairing reference. This agrees with the [18-label variance check](../winning/data-strategy.md). It suggests varying the requested length separately by answer when designing experiments. We do not observe the actual official target, prompt wording or rejection procedure.
 
 ### The filter changes more than punctuation
 
@@ -71,7 +71,7 @@ Hyphen direction agrees despite a large baseline shift. Official 3.7 uses a hyph
 ## The experiment this justifies
 
 1. **Hold the author and source pool, root splits and evaluation examples fixed.** Compare all complete pairs, clean pairs, and a size-matched sample drawn to reproduce the clean target-length histogram and batch distribution without selecting on punctuation. Report the different training roots retained and the loss of support in each cell. Cap weights or restrict to common support. Apply identical exclusions to every source sharing these prompt roots.
-2. **Separate marginal style from the pairing mechanism.** Compare standard single-passage training against the [matched loss](data-strategy.md) and a control matching authors and length buckets across unrelated roots. Equal-length paired data can be valuable for learning style. It cannot validate a test rule that pairs texts by similar lengths. Measure both singleton and sparse-group scores.
+2. **Separate marginal style from the pairing mechanism.** Compare standard single-passage training against the [matched loss](../winning/data-strategy.md) and a control matching authors and length buckets across unrelated roots. Equal-length paired data can be valuable for learning style. It cannot validate a test rule that pairs texts by similar lengths. Measure both singleton and sparse-group scores.
 3. **Protect against version confusion.** Compare dated, verified served-version records with an inclusive arm that flags uncertain routes. Quarantine suspected aliases and prompt replays in the strict arm. If clean independent evidence for a historical version is insufficient, report that limitation. Keep a Google head covering 3.1, 3.6, 3.7 and 3.8.
 4. **Audit the short end.** Among official rows up to 64 words the final matrix gets 9/36 correct on 3.7 and 37/49 on 3.8. At 158+ words the corresponding counts are 27/41 and 15/26. Compare within-length discrimination and predicted prior by version on outer folds. Never set the decision bias on these published labels.
 5. **Only if extra generation later becomes worthwhile**, use independent prompts under two paired designs. Give both models the same target in one arm. In the other, independently permute a balanced list of targets for each model so the marginal target distribution is identical. Match date, route, request settings, root, total calls and acceptance rules. Keep failures. Test on an untouched collection and official grouped folds. A version-sensitive effect that survives only the same-route panel has low priority. No API requests or purchases were made.

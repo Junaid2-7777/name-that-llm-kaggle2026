@@ -1,42 +1,49 @@
-# How we could close the gap
+# Strategy for 0.950 final balanced accuracy
 
-**Recommendation for December 18.** Build the strongest reproducible version of the shared approach early. Give the first new training budget to distinguishing versions **inside Google, OpenAI and Anthropic**, with special attention to short passages. Test whether a better first prediction directs the costly second pass to more useful cases. Keep the GLM and Kimi machinery where it earns its runtime. Do not bet the project on reconstructing perfect prompt groups.
+**0.752 is the minimum. Aim for at least 0.950 on the final private leaderboard.** The [verified team results](../state.json) are separate from all external scores. This is a research plan. The current evidence does not establish that 0.950 is attainable.
 
-**Why this is the priority.** In a separate .758 team’s published training predictions, **398 of 548 mistakes** are within those three families. Just **two** are GLM versus Flash. Competing on the last few GLM swaps while leaving hundreds of sibling mistakes untouched would be a poor allocation if that pattern survives honest validation. The .758 team held out only its final combiner, so the first implementation task is to check whether that pattern persists.
+## What the goal changes
 
-## What can explain 0.842?
+1. **Measure the starting point.** Inventory the [two shared versions](../reference/public-evidence.md#the-exact-0752-versions). Establish a clean comparator and preserve our first reliable public result at or above the minimum. Continue the search after that milestone.
+2. **Improve initial predictions across all 18 labels.** In the [separate .758 team's training predictions](../evidence/final-stack.md), 398 of 548 errors occur within Google, OpenAI and Anthropic. Perfectly resolving *every* within-provider error would still reach only 94.513%. Keep a way to change providers.
+3. **Broaden the shortlist.** With those fixed scores, a top-two decision caps accuracy at 92.441%. The top three allow 96.702% but would require repairing at least 414 of 459 reachable mistakes without introducing new ones. Compare three, four and adaptive candidate counts at the same inference cost. Recompute [these ceilings](../evidence/gap-math.md#what-0950-requires) on clean predictions.
+4. **Recheck every gain.** Only the final combiner in that release was evaluated out of fold. Treat the patterns as hypotheses. Require [prompt and source separation](../evaluation.md#validation-protocol), class-level reporting and an offline timing rehearsal.
+
+## Why the historical leaders matter
 
 | Evidence | Interpretation |
 |---|---|
-| [Leaderboard export](leaderboard.md) · 10,190 teams, 114 above .752, 22 at .800 or higher, tenth .818, first .842 | A substantial group has gone beyond the visible notebooks. No public cutoff guarantees a private prize. The top ten eligible finishers receive equal prize amounts. |
-| [Both .752 notebooks](../public-evidence.md#the-exact-0752-versions) use the same 41 inputs. One author confirms changing the placement of a public 27B reader and the ATLAS weight without training new weights. | The two scores are related evidence. The best entries shared publicly need not include a team's strongest submission. |
-| [Public work by the leaders](leader-evidence.md) includes GLM-5.3 FP8 and Q4, a very large Qwen proxy and T4-compatible Kimi. A third-place member investigated inferred prompts and another discussed early model layers. | Some leading participants invested in candidate-model inference and data understanding. Uploads establish neither use in the scored run nor the contribution of any feature. |
-| [Static reader audit](reader-audit.md) · on seven published score matrices a GLM likelihood contrast fixes 80 errors and introduces five | Model-specific likelihood evidence can resolve errors that classifiers share. The public .752 path already contains related technology. Its benefit cannot be credited twice. |
-| [Final-score audit](final-stack.md) · a different team at .758 released final training predictions scoring .797 | Stronger systems can have a very different error distribution from weaker readers. The remaining problem includes version recognition, new evidence on short answers and recovery of misrouted cases. |
-| [Selection and uncertainty calculations](gap-math.md) | Under several illustrative independent-sampling models, a search among .752-quality systems alone is a poor explanation for .842. Higher underlying accuracy, correlated prompts, adaptation to feedback, unequal samples and ordinary selection can all affect the observed gap. |
+| [Leaderboard export](../evidence/leaderboard.md) · 10,190 teams, 114 above .752, 22 at .800 or higher, tenth .818, first .842 | A substantial group has gone beyond the visible notebooks. No public cutoff guarantees a private prize. The top ten eligible finishers receive equal prize amounts. |
+| [Both .752 notebooks](../reference/public-evidence.md#the-exact-0752-versions) use the same 41 inputs. One author confirms changing the placement of a public 27B reader and the ATLAS weight without training new weights. | The two scores are related evidence. The best entries shared publicly need not include a team's strongest submission. |
+| [Public work by the leaders](../evidence/leader-evidence.md) includes GLM-5.3 FP8 and Q4, a very large Qwen proxy and T4-compatible Kimi. A third-place member investigated inferred prompts and another discussed early model layers. | Some leading participants invested in candidate-model inference and data understanding. Uploads establish neither use in the scored run nor the contribution of any feature. |
+| [Static reader audit](../evidence/reader-audit.md) · on seven published score matrices a GLM likelihood contrast fixes 80 errors and introduces five | Model-specific likelihood evidence can resolve errors that classifiers share. The public .752 path already contains related technology. Its benefit cannot be credited twice. |
+| [Training prediction audit](../evidence/final-stack.md) · a different team at .758 released final training predictions scoring .797 | Stronger systems can have a very different error distribution from weaker readers. The remaining problem includes version recognition, new evidence on short answers and recovery of misrouted cases. |
+| [Selection and uncertainty calculations](../evidence/gap-math.md) | Under several illustrative independent-sampling models, a search among .752-quality systems alone is a poor explanation for .842. Higher underlying accuracy, correlated prompts, adaptation to feedback, unequal samples and ordinary selection can all affect the observed gap. |
 
 **No verified .842 recipe surfaced.** My best working explanation is that a stronger all-passage classifier and a better use of candidate-specific evidence are working together. Training provenance can improve both. The advantage could also include time saved by engineering, an unusual inference method or a favorable public split. We cannot allocate the nine points to these causes from rankings, read private scores or establish that costly private generations are necessary.
 
-## How big is the required improvement?
+## Size of the improvement
 
-From .752, the visible prize line needs **6.6 points**, or **26.6%** of weighted mistakes repaired with zero losses. First place needs **9.0 points**, or **36.3%**. If changes lose two points of correct predictions, the latter requires recovering **44.4%** of the original errors. These are gains on a fixed distribution, not a target accuracy for a different validation set.
+On a fixed sample, moving from 0.752 to 0.950 means removing **79.84% of weighted errors** with zero losses. Merely matching the December 18 public tenth and first scores would have required 26.6% and 36.3% respectively. Neither rank defines the final goal.
 
-The released .758 team's matrix gives a concrete way to think about that scale. Its 20.307 lost points partition into **14.747** inside Google, OpenAI and Anthropic and **5.561** everywhere else, using unrounded values for calculations. For illustration only, ask what it would take to deliver *another* 6.0 or 8.4 points, the corresponding public gaps from .758, in a population with these error weights.
+In the released V2 training matrix, the starting score is 79.693%. The 20.307 points of error split into 14.747 points within Google, OpenAI and Anthropic and 5.561 elsewhere, allowing for rounding. The following scenarios use unrounded values. They illustrate how much improvement the goal requires on this file.
 
-| Hypothetical result | Sibling error weight fixed | Other error weight fixed | Correct weight lost | Net change |
+| Sibling errors fixed by weight | Other errors fixed by weight | Correct weight lost | Net gain | Result on that file |
 |---|---:|---:|---:|---:|
-| Around the size of the gap to tenth | 40% | 20% | 1.0 point | +6.01 points |
-| Around the size of the gap to first | 55% | 25% | 1.0 point | +8.50 points |
+| 40% | 20% | 1.0 point | +6.01 points | 85.70% |
+| 55% | 25% | 1.0 point | +8.50 points | 88.19% |
+| 80% | 65% | 1.0 point | +14.41 points | 94.10% |
+| 85% | 70% | 1.0 point | +15.43 points | 95.12% |
 
-These are demanding **requirements**, not predicted gains. The two error buckets are disjoint. Short answers, disagreement, prompt collisions and low confidence overlap those buckets and cannot be added as separate sources of points. The .797 training result cannot be converted into a public prediction.
+The buckets are disjoint. Length, confidence and group membership overlap those same errors. Never add gains for overlapping slices. The training exercise provides no estimate of the hidden score.
 
 ### Three shortcuts with too little room
 
-- **Review only near ties.** On the stronger file, even perfect top-two selection on the most uncertain tenth can recover only 3.89 points. The true label is among the top three on 96.70% of all rows. Make the initial model better and consider a third candidate when a review is affordable.
+- **Review only near ties.** On the stronger file, even perfect top-two selection on the most uncertain tenth can recover only 3.89 points. The true label is among the top three on 96.70% of all rows. Improve the initial model and compare wider lists.
 - **Fix every open-model confusion.** Perfectly correcting every mistake involving GLM, Flash, Kimi or Qwen at either end is worth 5.264 points on that file. Pursue open-model features that also help discriminate *other* authors, or use the savings for wider version checks.
 - **Force one author per question.** In the [collision calculation](joint-inference.md), with correctly known pairs, uniform thinning and frozen scores, perfect collision-triggered top-three repairs offer about 1.04 raw points. The case for fuller groups is stronger, but the test layout and repeated-author rate remain unknown. Soft context can help outside collisions.
 
-## The experiments I would fund, in order
+## Experiment priorities
 
 | Priority | First experiment | Promote only if | Stop or redirect if |
 |---|---|---|---|
@@ -49,15 +56,11 @@ These are demanding **requirements**, not predicted gains. The two error buckets
 
 ### Where the data work should go
 
-1. **Study Gemini first.** There are 93 reciprocal 3.7/3.8 mistakes. The answer is in the first three on 92 of them. [The external pairs](gemini.md) share a length target, while official pair lengths are nearly uncorrelated. Clean filtering introduces another shift. Keep served versions and dates separate. Recent AI Studio 3.7 requests route to 3.8.
-2. **Use Claude as the first low-cost matched training test.** The [bulk panel](panels.md) has 4,650 new roots after replay and pilot exclusions with good length variation. It still has pilot-informed settings. Compare Fable against its siblings and GLM. Test the persistence of Opus 4.8/Sonnet differences outside the collection.
+1. **Study Gemini first.** There are 93 reciprocal 3.7/3.8 mistakes. The answer is in the first three on 92 of them. [The external pairs](../evidence/gemini.md) share a length target, while official pair lengths are nearly uncorrelated. Clean filtering introduces another shift. Keep served versions and dates separate. Recent AI Studio 3.7 requests route to 3.8.
+2. **Use Claude as the first low-cost matched training test.** The [bulk panel](../evidence/panels.md) has 4,650 new roots after replay and pilot exclusions with good length variation. It still has pilot-informed settings. Compare Fable against its siblings and GLM. Test the persistence of Opus 4.8/Sonnet differences outside the collection.
 3. **Cover the whole GPT family.** Luna/Sol/Terra swap 75 times. Include 5.5 and check Astra independently. The audited OpenAI panel omits 5.5 and has unresolved response rights. Find verified equivalents or use official-only examples for unsupported contrasts. Separate collector effects from version effects.
 4. **Prioritize new validation before more training volume.** Audit ancestry of the Open Pool before relying on it. Use an untouched independent source when possible. No experiment here assumes spending money or using a Benchmarks proxy.
 
-## When to commit a candidate to Kaggle
+## Selection
 
-Follow the [dated plan](../plan.md) and [official requirements](../competition.md). Once implementation and submissions are authorized, aim for one complete, scored baseline well before the January 6 entry and merger cutoff. Budget eight of the nine runtime hours including startup and output. Cap optional work based on slow rehearsals. A valid file does not rescue a run that fails to exit successfully.
-
-For each candidate keep **one decision record** with the reference, changed variable, source lineage, split, per-label recalls, top-three coverage, weighted fixes and losses, paired prompt uncertainty, runtime by stage, fallback behavior and offline artifact rights. Compare changes jointly and remove them one at a time. A public result is one additional observation. Do not optimize against tiny score changes.
-
-Choose a robust primary entry and a similarly strong alternative that recovers different mistakes under plausible shifts. Aim to select both by January 11. Use **January 13, 2027 at 23:59 UTC** as the final deadline unless staff update the written timeline. All recommendations remain in planning. No scoring run, new model training, paid generation or team change was carried out for this study.
+Use [the work plan](../plan.md), [submission limits](../evaluation.md#submissions-and-selection) and [official requirements](../reference/competition.md). A public result at the minimum protects a fallback. Favor candidates with stronger evidence on unseen prompts and different errors under plausible shifts. Report success only against the [official final score](../evaluation.md#score-decisions).

@@ -1,37 +1,44 @@
-# Experiment plan
+# Work plan
 
-**Recommendation.** Establish the strongest reproducible reference immediately, in parallel with a clean validation path. Measure what the standard likelihood and pair stages already solve before funding new training. The [winning strategy](winning/README.md) gives the revised priority order. Keep a complete prediction for every row throughout.
+**Final goal ≥ 0.950 private balanced accuracy. Minimum ≥ 0.752.** Follow the [score decisions](evaluation.md#score-decisions) and [current phase](state.json). The minimum is the starting point for further improvement. Success requires a verified final result. The 0.818 and 0.842 public scores are [historical comparisons](evidence/leaderboard.md).
 
-This is a proposed plan as of 18 December 2026. The [official data audit](data-audit.md), [local benchmark](benchmark.md) and [grouping sensitivity analysis](group-stress.md) are complete. The training campaigns, Kaggle runs and final selections below are future work. No paid data, hardware purchase, team merger or submission is assumed.
+## Inventory
 
-## What success would mean
+**Next planning task.** Identify the exact dependencies and rights for [paysis V1 and Kirill V57](reference/public-evidence.md#the-exact-0752-versions). Both list 41 inputs. Sharing the same inputs does not establish that every stage used them identically. The [official archive](reference/data-audit.md), [local benchmark](evidence/benchmark.md) and [group stress test](evidence/group-stress.md) are already documented.
 
-A prize requires one of ten qualifying private-board positions. At review, the [public top ten](https://www.kaggle.com/competitions/name-that-llm/leaderboard) started at 0.818. The strongest public notebook seen scored 0.752. To close an illustrative 0.066 gap on a fixed distribution, the 18 recalls must improve by a total of 1.188. Improving only two classes would require an average gain of 59.4 percentage points on each, with no losses elsewhere. A single specialist is unlikely to carry the entire solution.
+1. Use each pinned **version** and its Input tab. Record each input's owner, slug, version, stage, parent checkpoint, license, access status and replacement. Distinguish attached, active and disabled inputs using the actual invocation.
+2. Reconcile the two lists. For any reader, record whether official examples or a supervised pool filter informed training. Flag missing training code and sources without clear redistribution terms.
+3. For each unknown, state what would resolve it or what substitute keeps the comparison auditable. Check compatibility with the [external data rules](reference/competition.md#data-protection-and-external-resources). Avoid downloading full models just to identify dependencies.
 
-Prioritize the combination of broad improvements and targeted repairs. Track exact-model balanced accuracy first, provider accuracy for diagnosis, and per-class recalls to understand tradeoffs. The official starter, public submissions and our validation runs use different data or evaluation samples. Keep their score columns separate.
+**Done when** every listed input in each version is accounted for, every unresolved dependency has an explicit disposition, and the proposed reference and its limitations are named. Leave the task open if inventory evidence is missing. No training, scoring or spending is needed for this task.
+
+## After planning
+
+| Milestone | Exit evidence | If it falls short |
+|---|---|---|
+| Reference | Reproducible, rights-checked offline path plus [honest prompt-held-out scores](evaluation.md#validation-protocol) | Identify substitute components and distinguish exploratory comparisons. |
+| Minimum | Our own successful public run at or above 0.752, checked provisionally | Diagnose missing stages, timeouts, source drift and scoring errors. A lower result stays below minimum. |
+| Improvement | Repeated positive changes on comparable held-out examples and a credible plan for [the remaining errors](evidence/gap-math.md#what-0950-requires) | Broaden candidate retrieval or change training evidence when a method cannot cover enough errors. |
+| Final selection | Confirm chosen versions on Kaggle, using [the selection procedure](evaluation.md#submissions-and-selection) | Preserve a scored fallback. Record unresolved score or reliability gaps. |
+| Outcome | Official final private balanced accuracy ≥ 0.950 | Report the actual final score, minimum status and remaining gap separately from placement. |
 
 ## Proposed sequence
 
-The dates below are internal targets in UTC. Only the dates in the [competition guide](competition.md) reflect posted deadlines. They assume a later decision to start implementation. If time is shorter, drop optional research branches before cutting rehearsal or the final buffer.
+The dates below are internal targets in UTC. Only the dates in the [competition guide](reference/competition.md) reflect posted deadlines. They assume a later decision to start implementation. If time is shorter, drop optional research branches before cutting rehearsal or the final buffer.
 
-| Target | Work and comparison | Evidence required before moving on |
+| Internal dates | Work and comparison | Evidence required before moving on |
 |---|---|---|
-| Dec 18–20 | Freeze label order, prompt splits and reporting. Inventory compute, disk, source rights and all [reference stages](public-evidence.md#the-exact-0752-versions). | Identify the strongest auditable comparator, separate exploratory artifacts from clean ones, and list every missing dependency or replacement. |
-| Dec 21–24 | Profile a complete offline reference and its lightweight fallback. In parallel build an independent prompt-held-out comparison, rechecking source ancestry. | Recreate [the mistake and coverage tables](winning/final-stack.md) before and after each available stage. If the reference cannot be recreated honestly, name the validated substitute and never add its gains to .752. |
-| Dec 25–29 | Test [reader placement](winning/model-design.md), matched training and one all-row representation. Run early sparse-group stress tests. Aim for an authorized, successfully scored baseline by Dec 29 after full rehearsal. | Inspect fixed versus regenerated queues, cost and weighted corrections. Keep source and placement changes separate. Confirm actual offline scoring completes before relying on any reference. |
-| Dec 30–Jan 3 | Compare the best broad reader with token-level version comparisons and a budget-matched top-three alternative. Test two stronger branches jointly. | One clean improvement supported across prompts and collectors, or a documented decision to fall back. Use time saved from discarded branches for a new training source or cheaper inference. |
+| Dec 18–20 | Freeze label order, prompt splits and reporting. Inventory compute, disk, source rights and all [reference stages](reference/public-evidence.md#the-exact-0752-versions). | Identify the strongest auditable comparator, separate exploratory artifacts from clean ones, and list every missing dependency or replacement. |
+| Dec 21–24 | Profile a complete offline reference and its lightweight fallback. In parallel build an independent prompt-held-out comparison, rechecking source ancestry. | Recreate [the mistake and coverage tables](evidence/final-stack.md) before and after each available stage. If the reference cannot be recreated honestly, name the validated substitute and never add its gains to .752. |
+| Dec 25–29 | Test [reader placement](winning/model-design.md), matched training and one all-row representation. Run early sparse-group stress tests. After full rehearsal and with authorization, aim to verify the provisional 0.752 minimum by Dec 29. | Inspect fixed versus regenerated queues, cost and weighted corrections. Keep source and placement changes separate. Confirm actual offline scoring completes before relying on any reference. |
+| Dec 30–Jan 3 | Compare the best broad reader with token-level version comparisons and three, four and adaptive candidates at equal cost. Test two stronger branches jointly. | Track the gap to 0.950 on each evaluation set. Keep robust changes or document a fallback. Use time saved from discarded branches for a new training source or cheaper inference. |
 | Jan 4–6 | Freeze the strongest two designs. Rehearse at full size and under slow reads. Resolve any team changes well before Jan 6 at 23:59. | Complete outputs, no online dependency, reproducible training, documented rights and a timing margin. Stop adding marginal branches. |
 | Jan 7–10 | Vary class proportions, prompt sizes and grouping errors. Test runtime limits, input versions and failure recovery. Compare two materially different final candidates. | Retain candidates that remain competitive without privileged prompt information or a particular label mix. Check saved versions and completed scores. |
-| Jan 11–13 | Aim to select two successful entries by Jan 11. Preserve reproducibility records and monitor notices. | Confirm two explicit selections and successful scoring. Treat Jan 13 at 23:59 UTC as the deadline unless organizers update it. |
+| Jan 11–13 | Aim to select two successful entries by Jan 11. Preserve reproducibility records and monitor notices. | Confirm selections and successful scoring. The final objective remains pending until private results. Treat Jan 13 at 23:59 UTC as the deadline unless organizers update it. |
 
 ## How to validate each change
 
-1. **Split before learning.** Use five prompt-based folds with 30 prompts held out each. Freeze a reference split, then check robustness under alternate seeds for promising changes. Fit vocabularies, scaling, learned filters, calibrators and model parameters within their training partition.
-2. **Protect validation prompts across sources.** Identify direct matches, reconstructed prompts, near-duplicate responses and related generations with a shared parent instruction. Keep related examples together or quarantine them. Record filters chosen using all official labels. A public artifact can already contain knowledge of every official row.
-3. **Require honest predictions for stacking.** Each base model must score rows that were absent from its fitting and any supervised source selection. Record the label mapping, fold and training provenance for each score array. Train the combiner without the outer validation fold. When a reader was trained on official rows, its inner predictions must also respect that outer split. Use full-data checkpoints only for final inference.
-4. **Use paired comparisons.** Evaluate two variants on the same passages. Save the change in balanced accuracy, recalls, corrected and newly wrong counts, and a paired bootstrap range by resampling whole prompts. Treat a narrow improvement as provisional if alternative splits change its sign or if one source, prompt or class accounts for the result. Freeze the comparison before looking at leaderboard feedback.
-5. **Simulate uncertainty.** Resample model mixes while retaining coverage of all 18 labels, and thin prompt groups to one, two, four, six, nine or all available answers. Include both prompt-level and passage-level public/private partition scenarios. Record the score distribution and how often two candidate rankings reverse. The true split design is undisclosed. Predict independently within each outer fold. Pool the held-out predictions across folds before making a simulated scoring split. Log missing-class draws and report unsupported scenarios as described in [joint inference](winning/joint-inference.md).
-6. **Track cost alongside gain.** Record training and inference hardware, wall time, peak RAM and GPU use, input storage, offline load time, versions, licenses and source links. Keep any row-level predictions or diagnostics in authorized private storage.
+Apply the [shared validation protocol](evaluation.md#validation-protocol) and [run record](evaluation.md#record-a-result). The [winning strategy](winning/README.md) sets research priorities. The following tests come from the original, much weaker local baseline.
 
 ## Where to look for useful differences
 
@@ -62,7 +69,7 @@ Nine hours is 32,400 seconds. For 4,000 rows that is 8.1 seconds per passage ave
 ## Final checks and rollback
 
 - Run from a fresh, internet-disabled session. Confirm all artifacts load at pinned versions and the notebook handles tiny and large batches through the same prediction path. Validate ID and prediction alignment after batching and any reordering.
-- Rehearse file checks with leading-zero IDs, repeated valid model names, nulls, duplicate and missing IDs, extra IDs, invalid labels, an accidental index and a truncated output. The [competition guide](competition.md) describes the required Parquet schema. Keep the last successful candidate available.
+- Rehearse file checks with leading-zero IDs, repeated valid model names, nulls, duplicate and missing IDs, extra IDs, invalid labels, an accidental index and a truncated output. The [competition guide](reference/competition.md) describes the required Parquet schema. Keep the last successful candidate available.
 - Prefer a robust primary entry supported by multiple grouped splits. Choose a second candidate with similar evidence and meaningfully different failure modes, such as weaker dependence on joint assignment or expensive late stages. Check both explicit selections in [Submissions](https://www.kaggle.com/competitions/name-that-llm/submissions). In paired simulations record how often the second clears a predeclared local improvement target when the first misses, together with lower-tail losses for each candidate by scenario. Prefer a strong alternate with observed complementary wins. Disagreement alone has no value. Use a separate confirmation set where possible.
 - Archive the exact legal inputs, version identifiers, training and inference instructions and environment needed for prize verification. Do not publish restricted inputs. Escalate unresolved license or data-source questions through the [competition forum](https://www.kaggle.com/competitions/name-that-llm/discussion) before relying on them.
 

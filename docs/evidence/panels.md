@@ -2,7 +2,7 @@
 
 **Prioritize the Claude bulk prompts for a small transfer test.** They provide 33,898 within-prompt comparisons among five authors after a simple exclusion of replays and pilot rows. The OpenAI release is useful for diagnosing collection effects. Its two subsets differ in system messages, requested lengths and prompt origins, and the publisher explicitly leaves rights to the responses unresolved.
 
-These are aggregate checks of downloaded public archives against the [official data](../data-audit.md). They do not certify independence, provenance or legal eligibility. No response or prompt is reproduced. No training was performed.
+These are aggregate checks of downloaded public archives against the [official data](../reference/data-audit.md). They do not certify independence, provenance or legal eligibility. No response or prompt is reproduced. No training was performed.
 
 ## Claude
 
@@ -72,6 +72,6 @@ All 962 Luna/Sol gap pairs share a target. Only ten additional Luna/Sol pairs do
 ## What to do with this evidence
 
 1. **Measure both alignment and utility.** For every prospective source, record target coupling, model coverage by root, punctuation and per-label drift. A corpus can match the joint distribution of lengths while erasing the relevant author difference. Evaluate on independent sources under identical token budgets.
-2. **Start with Opus 4.8 versus Sonnet and Fable versus its rivals.** The bulk corpus supports these contrasts. Compare an 18-way model with and without a matched Claude training objective. Include GLM and Flash in the evaluation because Fable often crosses that boundary. The proposed test is detailed in [matched training](data-strategy.md).
+2. **Start with Opus 4.8 versus Sonnet and Fable versus its rivals.** The bulk corpus supports these contrasts. Compare an 18-way model with and without a matched Claude training objective. Include GLM and Flash in the evaluation because Fable often crosses that boundary. The proposed test is detailed in [matched training](../winning/data-strategy.md).
 3. **For OpenAI, require a source with GPT-5.5 and comparable settings before treating it as a five-way panel.** Restrict incomplete panels to the comparisons they actually support. Keep an all-label escape option for Kimi, Qwen and 5.5. Separate changes due to provenance, loss and late calibration.
 4. **Check source overlap before counting additional examples.** The new Claude prompts contain 4,690 distinct stripped, case-folded instructions and none match the Gemini archive on that exact test. Semantic near-duplicates, replay descendants across collections and full Open Pool ancestry remain unresolved. No row count here is a count of independently verified new topics.

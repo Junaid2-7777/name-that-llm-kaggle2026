@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "competition": "name-that-llm",
+  "as_of": "2026-12-18",
+  "phase": "planning",
+  "score_policy": {
+    "metric": "balanced_accuracy",
+    "labels": 18,
+    "higher_is_better": true,
+    "minimum": 0.752,
+    "final_target": 0.950,
+    "final_authority": "kaggle_private_leaderboard",
+    "provisional_check": "own_successful_public_submission",
+    "comparison": ">="
+  },
+  "verified_team_results": {
+    "best_public": null,
+    "final_private": null,
+    "selected_versions": []
+  },
+  "submission_limits": {
+    "per_team_per_day": 5,
+    "scoring_failures_count": true,
+    "separate_overall_cap_stated": false,
+    "max_final_selections": 2,
+    "details": "evaluation.md#submissions-and-selection"
+  },
+  "next_task": {
+    "id": "inventory",
+    "status": "open",
+    "instructions": "plan.md#inventory",
+    "inputs": [
+      "reference/public-evidence.md#the-exact-0752-versions",
+      "reference/competition.md#data-protection-and-external-resources"
+    ],
+    "deliverable": "41-input dependency and rights inventory with gaps and substitutes"
+  },
+  "planning_constraints": {
+    "tracked_scope": "docs/",
+    "paid_api_budget_usd": 0,
+    "implementation": false,
+    "training": false,
+    "submission": false
+  },
+  "routes": {
+    "agent_instructions": "AGENTS.md",
+    "task_index": "README.md",
+    "score_decisions": "evaluation.md",
+    "experiments": "winning/README.md",
+    "target_math": "evidence/gap-math.md",
+    "deadlines": "reference/competition.md#dates-to-plan-around"
+  }
+}
