@@ -10,9 +10,9 @@
 | [Local text and style blend](benchmark.md) | 0.3460 | — | Measured on this ZIP, five held-out prompt folds pooled. Different splits and model from the starter. |
 | [CPU encoder and lexical blend](https://www.kaggle.com/competitions/name-that-llm/discussion/761763) | 0.5186 | 0.515 | Participant report with three grouped folds and nested blending. |
 | [Rajhans pipeline](https://www.kaggle.com/competitions/name-that-llm/discussion/767293), entry d9i | 0.7617 | 0.732 | Participant reports a layered ensemble with GLM, Kimi and family-specific scoring. |
-| [27B reader and four likelihood models](https://www.kaggle.com/competitions/name-that-llm/discussion/766982) | Higher than public, no precise figure here | 0.737 | Participant report. Several additional corrections failed in that setup. |
-| [paysis, ntl 743 pub27lp20](https://www.kaggle.com/code/paysis/ntl-743-pub27lp20) | — | 0.752 | Kaggle notebook V1 score verified. Its 44-second visible run exercises the small example path. |
-| [Kirill Tymchishin, GLM, Kimi and ATLAS](https://www.kaggle.com/code/kirilltym/glm-kimi-atlas-which-vote-changed-the-score) | — | 0.752 | Score seen on the Code tab. Related notebook families can share many inputs. |
+| [27B reader and four likelihood models](https://www.kaggle.com/competitions/name-that-llm/discussion/766982) | 0.791, then 0.797 | 0.735, then 0.758 | The original post said .737. The [version 2 README](https://www.kaggle.com/datasets/tbn12321/ntl-stack-oof/versions/2) corrects V1 to .735 and gives .758 for V2. Only the combiner was held out. See [our analysis](winning/final-stack.md). |
+| [paysis, ntl 743 pub27lp20](https://www.kaggle.com/code/paysis/ntl-743-pub27lp20?scriptVersionId=383651168) | — | 0.752 | Kaggle notebook V1 score verified. Its 44-second visible run exercises the small example path. |
+| [Kirill Tymchishin, GLM, Kimi and ATLAS](https://www.kaggle.com/code/kirilltym/glm-kimi-atlas-which-vote-changed-the-score?scriptVersionId=384359875) | — | 0.752 | Verified V57. It starts from paysis V1 and reuses the same 41 inputs. |
 
 The public leaderboard also showed 0.833 at rank 3, 0.830 at rank 5, 0.814 at rank 11, 0.801 at rank 20 and 0.778 at rank 49. UC Berkeley led the visible board. The [overview counters](https://www.kaggle.com/competitions/name-that-llm/overview) displayed 23,089 entrants, 11,373 participants, 10,189 teams and 169,739 submissions during the review. The board listed 10,190 positions at a separate refresh. Counts and scores move. The prize threshold is unknown until private judging.
 
@@ -31,7 +31,7 @@ The referenced [pipeline code, configurations and out-of-fold predictions](https
 
 ## External data worth auditing
 
-[Staff guidance](https://www.kaggle.com/competitions/name-that-llm/discussion/752084) permits public Kaggle community datasets and public weights. These are candidate sources. Only the official competition archive was downloaded and analyzed locally. The counts below come from the publishers' pages and displayed tables.
+[Staff guidance](https://www.kaggle.com/competitions/name-that-llm/discussion/752084) permits public Kaggle community datasets and public weights. These are candidate sources. The external training pools in this table were reviewed on their cards. Separate [reader](winning/reader-audit.md) and [final-stack](winning/final-stack.md) releases were downloaded for aggregate diagnostics. The counts below come from the publishers' pages and displayed tables.
 
 | Source | Coverage at review | Priority check before training |
 |---|---|---|

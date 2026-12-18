@@ -12,6 +12,21 @@ This is a research design. The equations and numerical examples below describe p
 
 **First calculate the maximum recoverable error.** Freeze the proposed gate without looking at outer validation labels. Let $E$ be the rows the gate permits changing. For each model $k$, count baseline errors in $E$ among its $n_k$ true examples. Divide each count by $n_k$ and average across 18 classes. This is the largest possible improvement for any method restricted to $E$, even with perfect corrections and no newly introduced errors. Repeat for each scenario and for the stronger grouped baseline. If the bound is 0.03, this intervention alone cannot deliver a 0.09 gain on that distribution. Count errors that the candidate set excludes separately. They reduce the attainable improvement further.
 
+### How much evidence survives when prompt groups shrink?
+
+In the [published final matrix](final-stack.md), a **collision** means two answers to the same official prompt have the same first choice. It flags 472 of 548 mistakes and 414 of 2,151 correct rows. Of the 149 complete prompts, 148 contain collisions. In those 149 groups, 470 of 545 errors collide. Of these 470, 292 have truth second, 100 third, and 78 deeper. Restricting to collisions whose top two labels share a provider leaves 221 second-choice fixes against 300 correct answers exposed. Flipping all such rows would **lose 79 hits** even with perfect prompt matching.
+
+For a complete group, let `r` count all occurrences of the focal answer's first choice, including itself. If `m` of 18 answers are sampled uniformly without replacement, conditional on retaining this answer the probability of another such prediction is `1 − C(18−r,m−1) / C(17,m−1)`. Average over errors and correct rows separately. For the last columns sum probabilities over errors whose truth is available and divide by all 2,682 rows. This gives raw accuracy ceilings in points for a perfect selector, using a ratio of expected counts. It does not give expected balanced accuracy on a randomly thinned sample.
+
+| Answers retained | Errors flagged | Correct exposed | Perfect switch to second | Perfect choice of second or third | Perfect same-provider switch to second |
+|---|---:|---:|---:|---:|---:|
+| 2 | 6.174% | 1.261% | 0.759 | 1.040 | 0.579 |
+| 4 | 18.052% | 3.730% | 2.228 | 3.042 | 1.698 |
+| 8 | 40.043% | 8.468% | 4.978 | 6.759 | 3.786 |
+| 18 | 86.239% | 19.279% | 10.887 | 14.616 | 8.240 |
+
+This holds the original scores fixed. Some may already encode group information. The corresponding error coverage on the [seven-reader mean](reader-audit.md) is 6.939%, 19.738%, 41.673% and 81.236%. Both calculations use true groups and uniform thinning, without repeated authors. These are oracle diagnostics for collision-triggered corrections only. A soft decoder may also change rows without an exact collision. Future tests need to rerun the entire inference path on each new batch.
+
 ## 1. Choose the decision rule before choosing the solver
 
 For a fixed evaluation set with known positive counts $n_k$, a correct prediction in class $k$ contributes $1/(18n_k)$. Given posterior marginals $M_{ik}=P(Y_i=k\mid X)$ conditional on those counts, choose the label maximizing $M_{ik}/n_k$ for each row. A most likely assignment maximizes the probability of getting the **entire group** right. Individual recalls can favor a different decision. Repeated predicted labels are allowed.
@@ -26,7 +41,9 @@ Here $N_k(D)$ counts true examples of $k$ in $D$ and the simulation keeps all cl
 
 **Independent control.** Let $q_i(k)$ be a calibrated classifier posterior under a known reference prevalence $\rho_k$. Under pure class-prior shift, the class-conditional density is proportional to $q_i(k)/\rho_k$ for a fixed passage. The population balanced-accuracy decision maximizes this ratio. A model calibrated with equal class weights on equally sampled labels already targets a uniform prior. Applying another inverse-frequency correction would distort its decisions. Always document the effective prior after resampling, loss weighting and calibration.
 
-**Joint control.** Start with equal author weights and row evidence proportional to $q_i(k)/\rho_k$. As a sensitivity test, fit a regularized mixture of held-out class score distributions to an unlabeled simulated batch. Given a candidate prevalence $\pi$, use $b_{ik}=\pi_k q_i(k)/\rho_k$ for **every** row. For a population balanced-accuracy approximation, divide the resulting marginal once by the model's overall class prevalence across the batch. Conditioning on distinct labels can itself change that prevalence. Estimate it by rerunning the prior model with uninformative text evidence $b_{ik}=\pi_k$ and averaging the resulting marginals over rows. In the independent case the prior cancels, which is a useful check. A single whole-batch prevalence cannot determine the private mix. Keep this variant experimental. Drop it if modest changes to source or class composition reverse gains.
+**Joint control.** Start with equal author weights and row evidence proportional to $q_i(k)/\rho_k$. For a sensitivity test, estimate a marginal class mix $\tau$ from held-out class score distributions and an unlabeled simulated batch. Distinguish this from strictly positive draw probabilities $\pi$ **before** any distinct-author constraint. With uninformative evidence $b_{ik}=\pi_k$, average the resulting marginals over rows to get $\bar M(\pi)$. In a full group of 18 forced distinct authors this is always uniform. Only if identifiable, fit regularized $\pi$ so $\bar M(\pi)$ approximates $\tau$. Revert to the equal-weight control if the match is infeasible or unstable. Ensure all active $c_s$ below are positive.
+
+For the experiment use $b_{ik}=\pi_k q_i(k)/\rho_k$ for every row, then divide the resulting posterior marginal by $\bar M_k(\pi)$ once for a population balanced-accuracy approximation. Under independence the prior cancels. The overall mix need not match the scored subset. Drop this variant if modest shifts in source or class composition reverse its gains.
 
 ## 2. Recover likely prompts from content
 
@@ -110,7 +127,7 @@ For a complete 18-answer group, processing rows and tracking the set of used lab
 
 ## 5. Experiments in order
 
-Use [nested, prompt-held-out evaluation](../plan.md). Produce inputs to every learned calibrator from models that have never fitted those prompts. Freeze the base predictions for each stage comparison. Keep all rows in a simulated batch together during inference, then compute the public-like and private-like scores separately. Do not give the decoder any label, prompt ID or split indicator from held-out data.
+Use [nested, prompt-held-out evaluation](../plan.md). Produce inputs to every learned calibrator from models that have never fitted those prompts. Freeze the base predictions for each stage comparison. Keep all rows in a simulated batch together during inference, then compute the public-like and private-like scores separately. Do not give the decoder any label, prompt ID or split indicator from held-out data. Only the explicitly labeled true-group oracle may use held-out prompt membership. Run retrieval and prediction independently inside each outer fold. Pool held-out predictions for each scenario across the five folds. Simulate the 40/60 scoring split on this pooled set, keeping prompts together for the prompt-level scenario. Score only draws with every class represented on both sides, and report the rejection rate and resulting conditioning. If coverage is infeasible or draws are rarely valid, report unsplit pooled results and mark the split comparison unsupported. For instance, 30 singleton prompts in one fold give only 12 public-like rows.
 
 | Order | Compare | What would change the decision |
 |---|---|---|

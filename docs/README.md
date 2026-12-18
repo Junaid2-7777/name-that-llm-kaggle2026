@@ -17,7 +17,9 @@ Identify which of 18 language models wrote each short passage. The principal cha
 
 ## Reading guide
 
-For the question of how to get beyond 0.752, start with [the leaders' public work](winning/leader-evidence.md), [the leaderboard distribution](winning/leaderboard.md) and [the size of the required gain](winning/gap-math.md). Two detailed proposals cover [learning from matched training answers](winning/data-strategy.md) and [using uncertain prompt groups at inference](winning/joint-inference.md).
+**[What still fails at 0.758](winning/final-stack.md)** compares a team’s published final training scores with [seven earlier readers](winning/reader-audit.md). The team posted its predictions separately from the public notebook listing. Its training score is optimistic. The two audits show where to look for improvements and how to tell when a proposed fix has too little room to matter.
+
+For the gap above 0.752, see [the leaders' public work](winning/leader-evidence.md), [the leaderboard distribution](winning/leaderboard.md) and [the size of the required gain](winning/gap-math.md). Two detailed proposals cover [learning from matched training answers](winning/data-strategy.md) and [using uncertain prompt groups at inference](winning/joint-inference.md).
 
 | Document | What it answers |
 |---|---|
@@ -30,8 +32,8 @@ For the question of how to get beyond 0.752, start with [the leaders' public wor
 
 ## Evidence and scope
 
-I reviewed all nine competition tabs through the browser, including the full competition-specific and foundational rules, and the linked notebook submission and debugging guidance. I screened 205 distinct [discussion topics](https://www.kaggle.com/competitions/name-that-llm/discussion) across 11 pages and the active feed, then opened 35 relevant threads. I checked the pinned starter, the public-score listing, a leading notebook's method, model listings, two pipeline releases and five external data cards. This is a prioritized review of community contributions. It does not cover every individual comment, notebook version or linked file.
+I reviewed all nine competition tabs through the browser, including the full competition-specific and foundational rules, and the linked notebook submission and debugging guidance. I screened 205 distinct [discussion topics](https://www.kaggle.com/competitions/name-that-llm/discussion) across 11 pages and the active feed, then opened more than 40 relevant threads across the two reviews. I checked the pinned starter, the public-score listing, a leading notebook's method, model listings, two pipeline releases and five external data cards. This is a prioritized review of community contributions. It does not cover every individual comment, notebook version or linked file.
 
-The three quantitative reports describe checks of the downloadable release. Other teams' results are labeled separately. The hidden test, private leaderboard and top teams' unpublished methods remain unknown. This repository is in **planning**. No live submission was made by this review. The public documents contain aggregate findings and links. Competition records, research scripts and model artifacts are excluded.
+The initial quantitative reports use the official release. Two additional audits analyze published prediction matrices aligned to that release. Other teams' results are labeled separately. The hidden test, private leaderboard and top teams' unpublished methods remain unknown. This repository is in **planning**. No live submission was made by this review. The public documents contain aggregate findings and links. Competition records, research scripts and model artifacts are excluded.
 
 Competition attribution follows the [official citation](https://www.kaggle.com/competitions/name-that-llm/overview/citation) for Yao Yan, Martyna Plomecka and Ashley Oldacre, *Name That LLM*, Kaggle, 2026. The [competition data](https://www.kaggle.com/competitions/name-that-llm/data) has its own CC BY-SA 4.0 terms and access restrictions.

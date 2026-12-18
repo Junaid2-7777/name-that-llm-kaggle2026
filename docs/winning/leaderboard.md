@@ -1,6 +1,6 @@
 # What the public standings actually tell us
 
-**0.752 would tie for positions 115–181.** The public notebook ceiling seen in the [Code listing](https://www.kaggle.com/competitions/name-that-llm/code?competitionId=170484&sortBy=scoreDescending&excludeNonAccessedDatasources=true) trails an entire group of teams. In the [official leaderboard export](https://www.kaggle.com/competitions/name-that-llm/leaderboard) 114 teams exceeded it, 48 reached 0.780, 22 reached 0.800 and 10 reached 0.818. The gap from tenth to the leader is only 2.4 points. From the strongest visible shared notebook to tenth it is 6.6 points.
+**67 teams displayed 0.752 at ranks 115–181.** The best notebook seen in the filtered [Code listing](https://www.kaggle.com/competitions/name-that-llm/code?competitionId=170484&sortBy=scoreDescending&excludeNonAccessedDatasources=true) trails an entire group of teams. In the [official leaderboard export](https://www.kaggle.com/competitions/name-that-llm/leaderboard) 114 teams exceeded it, 48 reached 0.780, 22 reached 0.800 and 10 reached 0.818. The gap from tenth to the leader is only 2.4 points. From the strongest visible shared notebook to tenth it is 6.6 points.
 
 ## Snapshot and audit trail
 
