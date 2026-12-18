@@ -8,7 +8,7 @@
 
 ## Next experiment
 
-**Check the [team submissions](evidence/kaggle.md) and continue the independent transfer tests.** The [Open Pool audit and CPU trial](evidence/open-pool.md) retained 43,561 rows. The [GPU training run](evidence/gpu-validation.md) produced the fallback encoder.
+**Paused at the [V25 handoff](evidence/kaggle.md#v25-handoff).** When the user resumes, check the [team submissions](evidence/kaggle.md) and the private V25 log. Verify the output digest and score the 120-prompt evaluation locally. V25 has no competition submission file. The [Open Pool audit and CPU trial](evidence/open-pool.md) retained 43,561 rows. The [GPU training run](evidence/gpu-validation.md) produced the fallback encoder.
 
 1. Best public score after checking run 3 is 0.710. The shortfall to 0.752 is 0.042. Evaluate transfer before committing another scoring attempt. Verify any outstanding results and recheck the quota before submitting.
 2. The [expanded rehearsal](evidence/kaggle.md#expanded-rehearsal) completed all stages. Check the remaining results for versions 11 and 19. The [larger offline diagnostic](evidence/kaggle.md#larger-offline-diagnostic) finished its Kimi pass. The [position test](evidence/kaggle.md#position-and-token-scores) did not establish a gain. The [GPT classifiers](evidence/kaggle.md#training-a-five-way-gpt-classifier) received zero weight. The [Claude classifiers](evidence/kaggle.md#claude-transfer) also fell short. The [combined rehearsal and Kimi retry](evidence/kaggle.md#combined-rehearsal) succeeded. All five scoring attempts for December 18 are used.

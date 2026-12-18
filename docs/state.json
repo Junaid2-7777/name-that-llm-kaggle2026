@@ -2,7 +2,7 @@
   "schema_version": 2,
   "competition": "name-that-llm",
   "as_of": "2026-12-18",
-  "phase": "private_kaggle_scoring",
+  "phase": "paused_at_v25",
   "score_policy": {
     "metric": "balanced_accuracy",
     "labels": 18,
@@ -95,7 +95,7 @@
   },
   "next_task": {
     "id": "check-team-score-and-extended-inference",
-    "status": "open",
+    "status": "paused",
     "instructions": "plan.md#next-experiment",
     "inputs": [
       "evidence/kaggle.md",
@@ -106,7 +106,7 @@
       "evaluation.md#validation-protocol",
       "reference/competition.md#notebook-submission-checklist"
     ],
-    "deliverable": "Check remaining attempts after run 5, support a better transferable model and verify the minimum within quota"
+    "deliverable": "On resumption verify V11 and V19 scores, evaluate V25 on the 120 held-out groups and recheck quota"
   },
   "constraints": {
     "tracked_scope": "docs/",

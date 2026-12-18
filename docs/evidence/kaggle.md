@@ -9,8 +9,8 @@ Check [team submissions](https://www.kaggle.com/competitions/name-that-llm/submi
 | 1 | NTL Calibrated Qwen ensemble v1 | Succeeded by 13:15 | 0.642 | 5 | None |
 | 2 | NTL Extended model validation v4 | Succeeded by 15:45 | 0.679 | 4 | None |
 | 3 | NTL Extended model validation v7 | Succeeded by 16:46 | 0.710 | 3 | None |
-| 4 | NTL Extended model validation v11 | Running at 20:00 | Pending | 2 | None |
-| 5 | NTL Extended model validation v19 | Running at 20:00 | Pending | 1 | None |
+| 4 | NTL Extended model validation v11 | Running at 21:02 | Pending | 2 | None |
+| 5 | NTL Extended model validation v19 | Running at 21:02 | Pending | 1 | None |
 
 The first offline preview on two T4 cards completed the [four readers](gpu-validation.md) and validated a three-row Parquet file against the preview IDs. The inference script took 190.5 seconds. Correlations between the three stage-one readers and published training log scores on 54 diagnostic passages were 0.96892, 0.97281 and 0.99995. The fourth reader uses full training weights for prediction, so we excluded it from that check. The preview verifies compatibility only. A scoring rerun receives a different test file.
 
@@ -309,3 +309,11 @@ The V19 reader blend lowered ungrouped log loss from 1.21575 to 1.16545 relative
 The extra e162 weight added one correct grouped answer. All three 95% accuracy intervals for that change contain zero. Transferring offsets fitted on official examples also showed no reliable gain. In reverse, offsets learned from this source reduced accuracy on official scores by 0.02445 on singletons. Keep the current calibration while testing unseen groups.
 
 Version 25 started a second offline evaluation at 20:33 UTC. It restricts 120 different prompts to 1–17 responses each before the readers run. None of the 1,080 passages or prompts overlap the first evaluation.
+
+## V25 handoff
+
+At 21:02 UTC [V25](https://www.kaggle.com/code/junaidahamed7777/ntl-extended-model-validation?scriptVersionId=384733728) was still running on Kaggle. This is a private test of the frozen readers. It produces a score archive for external evaluation only. The latest scoring submission is V19. Check the [team page](https://www.kaggle.com/competitions/name-that-llm/submissions) for both outstanding attempts on resumption.
+
+For a rough estimate we divided the 60 V22 groups into 120 smaller groups with the same size frequencies as V25. Three randomized layouts gave 0.66389, 0.66204 and 0.66019, averaging **0.66204**. This reuses scores computed with complete groups and splits only at assignment. V25 uses different prompts and removes responses before the models run. The range across layouts omits both sources of uncertainty. This estimate does not establish a V25 or leaderboard result.
+
+We also tested passing late style, version and ATLAS evidence to other members of the same inferred group. The mixed training replay gained 0.000363 [−0.000672, +0.001390] across three seeds, fixing 39 and losing 35 decisions across repeated samples. Pairs and fours lost 0.000375 and 0.000217 respectively. Leave this change out.
