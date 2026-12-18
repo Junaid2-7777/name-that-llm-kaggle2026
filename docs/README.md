@@ -2,7 +2,7 @@
 
 **Final objective ≥ 0.950 private balanced accuracy. Minimum ≥ 0.752.** Matching the minimum leaves 19.8 percentage points to gain on the same sample. Predict the exact author of each passage among 18 models. Kaggle scores the average of the 18 recalls.
 
-**Private local development.** The [CPU comparison](evidence/cpu-01.md) reached 0.3756 on the reference prompt split. The [41-input audit](evidence/inputs.md) explains why exact reproduction of the public pipeline remains unresolved. No verified Kaggle team score yet. Read [agent instructions](AGENTS.md) and [machine-readable state](state.json) first, then the [next experiment](plan.md#next-experiment).
+**Private local development.** On the reference prompt split the [official-only control](evidence/cpu-01.md) reached 0.3756. Adding two external specialists reached 0.3960 in an exploratory test. We rejected the [13k equal blend](evidence/cpu-01.md#all-author-transfer). The [41-input audit](evidence/inputs.md) explains why exact reproduction of the public pipeline remains unresolved. No verified Kaggle team score yet. Read [agent instructions](AGENTS.md) and [machine-readable state](state.json) first, then the [next experiment](plan.md#next-experiment).
 
 | Operating fact | Where to check |
 |---|---|

@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "competition": "name-that-llm",
   "as_of": "2026-12-18",
   "phase": "private_local_development",
@@ -40,16 +40,27 @@
     "balanced_accuracy": 0.37561272682078073,
     "evidence": "evidence/cpu-01.md"
   },
+  "local_exploratory": {
+    "run_id": "cpu-02",
+    "source": "local_grouped",
+    "model": "trees_blend_with_claude_and_gemini",
+    "split_seed": 2026,
+    "balanced_accuracy": 0.3959855828983347,
+    "evidence": "evidence/cpu-01.md#transfer-pilots",
+    "limitations": "Development-informed external sources and unresolved prompt ancestry",
+    "excluded_variant": "evidence/cpu-01.md#all-author-transfer"
+  },
   "next_task": {
-    "id": "broad-reader",
+    "id": "compact-encoder",
     "status": "open",
     "instructions": "plan.md#next-experiment",
     "inputs": [
       "evidence/cpu-01.md#candidate-coverage",
+      "evidence/cpu-01.md#all-author-transfer",
       "evaluation.md#validation-protocol",
       "reference/competition.md#data-protection-and-external-resources"
     ],
-    "deliverable": "A paired all-author comparison with candidate coverage, costs and source exclusions"
+    "deliverable": "Profile a compact encoder and compare its 18-label predictions alone and in the initial blend on frozen prompt folds"
   },
   "constraints": {
     "tracked_scope": "docs/",

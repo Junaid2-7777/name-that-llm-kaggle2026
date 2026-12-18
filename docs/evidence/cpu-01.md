@@ -52,7 +52,7 @@ These pilots screen the full official development texts for overlap. They cannot
 
 **Claude.** From [kaanefekeles V1](panels.md#claude), remove 3,857 replay and 200 pilot rows. Exclude 686 more roots covering 2,968 responses after checking normalized matches and instruction bigrams or response trigrams against bulk, replay, pilot and official material. These are precautionary exclusions. Keep 17,128 responses from 3,964 roots. Fit class-balanced word and character SVMs and style logistic regression on this external set alone. If the leading two models are both Claude, compare their scores in an equal blend of separately standardized five-Claude vectors. The standalone specialist achieved 64.61% on the 749 true Claude rows with all other providers excluded. That diagnostic uses privileged knowledge of the provider. The publisher used pilot settings informed by the official data.
 
-**Gemini.** Use the [c0nn1e V3 pairs](gemini.md#independent-audit-of-the-released-pairs) with the publisher's CC BY-SA 4.0 attribution. Exclude the six singletons. No further root met the normalized exact or five-word overlap thresholds of 0.20 Jaccard or 0.40 shorter-text containment. Use word and character SVM average margins only when the first two predictions are 3.7 and 3.8 Flash. Training on all 4,371 complete pairs or 3,418 clean pairs gave 53.98% and 54.13% respectively on the same 703 clean external holdout pairs when held out before fitting. After full refitting, the corresponding two-class scores on the 300 official rows were 57.67% and 58.33%. The external prompt ancestry and serving routes remain uncertain.
+**Gemini.** Use the [c0nn1e V3 pairs](gemini.md#independent-audit-of-the-released-pairs) with the publisher's CC BY-SA 4.0 attribution. Exclude the six singletons. No further root met the normalized exact or five-word overlap thresholds of 0.20 Jaccard or 0.40 shorter-text containment. Use word and character SVM average margins only when the first two predictions are 3.7 and 3.8 Flash. Hold back 875 complete pairs, including 703 clean ones. Training on 3,496 remaining complete pairs or 2,715 remaining clean pairs gave 53.98% and 54.13% respectively on the same 703 clean holdout pairs. After refitting on all 4,371 complete or 3,418 clean pairs, the corresponding two-class scores on the 300 official rows were 57.67% and 58.33%. The external prompt ancestry and serving routes remain uncertain.
 
 On seed 2026 Claude changed 101 of 406 eligible decisions and Gemini changed 72 of 148. Some swaps replace one wrong label with another. Eligibility depends only on predicted candidates. The disjoint gates were run together on aligned rows.
 
@@ -61,6 +61,26 @@ On seed 2026 Claude changed 101 of 406 eligible decisions and Gemini changed 72 
 | 2026 | 79 / 24 | +2.037 | +1.296 to +2.741 |
 | 2027 | 80 / 32 | +1.779 | +1.003 to +2.557 |
 | 2028 | 66 / 28 | +1.408 | +0.740 to +2.075 |
+
+## All-author transfer
+
+**Reject the equal blend with the 13k release.** Replacing half of the standardized control score with an external classifier reduced performance in all 15 folds. Recomputing the Claude and Gemini decisions on the new candidate pairs did not recover the loss.
+
+| Split | External only | Equal blend | Equal blend and both specialists | Earlier two-specialist model | Fixes / losses vs earlier model |
+|---|---:|---:|---:|---:|---:|
+| 2026 | 0.177852 | 0.300099 | 0.308250 | 0.395986 | 285 / 522 |
+| 2027 | 0.177852 | 0.291944 | 0.297502 | 0.400425 | 261 / 539 |
+| 2028 | 0.177852 | 0.301588 | 0.307139 | 0.402292 | 284 / 541 |
+
+**Source and changes.** [alisheryusufov V1, 13k API Responses with Provenance](https://www.kaggle.com/datasets/alisheryusufov/name-that-llm-13k-api-responses-with-provenance/versions/1), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The archive retains the Princeton WordNet 3.0 terms for lexical labels used by some prompts. ZIP SHA-256 `3fe944e95bb3fc6ee0d6d4ec7cfa16ad663515ac19f455f03e3688435d67aa19`. We screened and filtered this collection and trained on response text alone. We did not republish any records.
+
+- All 13,141 rows joined to provenance and competition-format tables. There are 1,997 prompts and 1,687 ancestry groups. Requested and returned model aliases mapped to the supplied labels. These are publisher records. They cannot certify the serving endpoint.
+- Drop 112 replay ancestry groups with 1,566 rows, 24 training-comparison groups with 286 rows and another 528 unverified gateway rows. Of 628 gateway records, 100 had already gone. No additional roots matched the normalized duplicate or official five-word screen. Retain 10,761 responses across 1,861 prompts and 1,551 ancestry groups. There are 535 extra responses to repeated prompt-author combinations. The publisher's historical development and audit roles were included as training data and provide no independent confirmation.
+- Fit class-balanced linear SVMs on word and character TF-IDF capped at 60k and 75k columns, plus a balanced style logistic model. Standardize the three channels separately across labels and then standardize the sum. The external score is identical across seeds because only the official folds change. Screening and fitting took 24.21 s including comparison, peak process working set 451 MB.
+
+On seed 2026 the new initial blend covered **49.13%, 64.32% and 75.40%** within its top two, three and four. Predicted-provider accuracy by balanced weight fell from 72.21% to 62.09%. Short-answer performance after both specialists fell from 31.91% to 23.86% using the slice weighting above. The paired 95% range for the overall loss against the earlier combined model was 7.04 to 10.52 points.
+
+Only 5, 7 and 6 examples remained for the three Opus labels and 18 for Sonnet. The external model never chose any of those four among 2,699 official rows. Just 51 decisions still qualified for the Claude specialist, down from 406. The same variant improved GLM-5.3 recall from 18% to 38%. Preserve this as a hypothesis for a separately evaluated GLM comparison. Keep the 13k model out of both notebooks.
 
 ## Sensitivity to scoring subsets
 
@@ -78,5 +98,7 @@ CPU runs used an AMD Ryzen 9 5900HX, Python 3.12.15, NumPy 2.5.5, SciPy 1.18.1, 
 | 4,000-row synthetic load using repeated local texts and new IDs | 12.84 s, peak 496 MB. Reversing the three original examples preserved their predictions. |
 | Seven output tests | Passed schema, leading zeros, repeated labels, missing and duplicate IDs, invalid values, truncation and failed replacement cases |
 | Joint specialist comparison and three-row preview | 54.18 s, peak 762 MB including external fits |
+| Two-specialist notebook with 4,000 synthetic rows | 65.51 s, peak 789 MB. The three preview predictions agreed after reversing their order. |
+| Two-specialist notebook with saved held-out control scores | All 2,699 score vectors and output labels matched the joint experiment exactly, including 101 Claude and 72 Gemini changes. |
 
-The notebook cells ran locally with relocated input and output paths. No package installation is embedded. These checks establish local execution and file integrity only. The synthetic batch has no accuracy interpretation. Actual Kaggle hardware, environment, cold starts and a scored run remain unverified.
+The notebook cells ran locally with relocated input and output paths. No package installation is embedded. The three examples alone would miss both specialist changes, so a separate parity check replaced the base reader with its held-out scores and exercised the packaged specialists. These checks establish local execution and file integrity only. The synthetic batch has no accuracy interpretation. Actual Kaggle hardware, environment, cold starts and a scored run remain unverified.

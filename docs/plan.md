@@ -10,9 +10,11 @@
 
 **Improve the first prediction across all 18 labels.** The [current tree blend](evidence/cpu-01.md) puts the right author in its first two only 56.16% of the time by balanced weight on seed 2026. Even perfect pair decisions would fall short of the minimum on these passages.
 
-1. Start with the [13k provenance set](reference/public-evidence.md#external-data-worth-auditing). Check the exact release, rights, served models, repeated generations, duplicates and relationships to official prompts. Keep uncertain sources in an exploratory arm. Exclude any official-informed filter from the independent arm.
-2. On the same three split seeds compare the fixed CPU control with one broad external text reader, first alone and then in the initial blend. Fit official-dependent components only within training folds. Report top-one through top-four coverage, provider errors, short passages, changes by class, paired uncertainty and costs. Preserve the CPU-only fallback.
-3. Retest the two specialists only after the new reader changes the candidate pairs. Report the combined result directly. Keep the independent control separate from exploratory results. For any future GPU run, first establish access, rights, memory and sustained throughput per stage.
+The [all-author linear reader](evidence/cpu-01.md#all-author-transfer) lost all 15 paired folds when blended equally. Keep the official-only CPU control and the separate exploratory two-specialist model. The private run instructions are in `docs/local/README.md` on the original workstation.
+
+1. Try one compact pretrained text encoder on the official folds. Verify the parent license, pinned revision, package availability and CPU footprint before scaling. Start with frozen embeddings plus a fold-trained classifier, and time a small mixed-length batch. Record errors by length and truncation.
+2. Compare the encoder alone and an initial blend with the fixed CPU control on the three frozen split seeds. Fit all official-dependent transforms and heads within the training partition. Report top-one through top-four coverage, provider errors, short passages, changes by class, paired uncertainty and costs. Require gains across splits before adding complexity.
+3. If the broader scores improve, rerun the Claude and Gemini decisions on the new pairs. Report the combined result directly. Keep exploratory inputs separate. A narrow GLM comparison is a secondary hypothesis from the failed broad blend. For a future GPU run first establish access, rights, memory and sustained throughput per stage.
 
 ## Milestones
 
