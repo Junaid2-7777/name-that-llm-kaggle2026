@@ -2,7 +2,7 @@
 
 **Final objective ≥ 0.950 private balanced accuracy. Minimum ≥ 0.752.** Matching the minimum leaves 19.8 percentage points to gain on the same sample. Predict the exact author of each passage among 18 models. Kaggle scores the average of the 18 recalls.
 
-**Private Kaggle validation.** The [first GPU training run](evidence/gpu-validation.md) finished with 0.4475 on five held-out prompt folds. The four-reader replay ranged from 0.8017 to 0.8054 on nearly complete panels and fell to 0.7167 on mixed sizes. It uses published training predictions. **No verified Kaggle team score yet.** Read [agent instructions](AGENTS.md) and [machine-readable state](state.json) first, then the [next experiment](plan.md#next-experiment).
+**The first [Kaggle submission](evidence/kaggle.md) is running.** The stronger six-reader model with GLM and a style adjustment scored 0.7478 on simulated mixed groups and 0.8345 on nearly complete groups. Those comparisons reuse published training predictions. **No verified team score yet.** Read [agent instructions](AGENTS.md), [state](state.json) and the [next experiment](plan.md#next-experiment).
 
 | Operating fact | Where to check |
 |---|---|

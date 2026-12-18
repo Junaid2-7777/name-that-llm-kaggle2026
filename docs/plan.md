@@ -8,11 +8,11 @@
 
 ## Next experiment
 
-**Rehearse an offline scoring notebook.** The [Open Pool audit and CPU trial](evidence/open-pool.md) retained 43,561 rows. External training improved all three prompt splits. The held-out collector score of 0.3118 makes cross-source transfer a concern.
+**Check the [first scoring run](evidence/kaggle.md) and rehearse the stronger candidate.** The [Open Pool audit and CPU trial](evidence/open-pool.md) retained 43,561 rows. The [GPU training run](evidence/gpu-validation.md) produced the fallback encoder.
 
-1. The [GPU training run](evidence/gpu-validation.md) finished. Use the adapted encoder as a fallback. Test the four calibrated readers against the pinned model versions and verify successful execution with internet disabled.
-2. Check that the intended readers completed, that the submitted labels align with all runtime IDs, and that scoring has a timing margin. Recheck the remaining daily team quota and record the official result.
-3. Evaluate additional readers and GLM likelihood features on the same held-out rows. Track independent and grouped gains separately under sparse layouts and monitor transfer to Kaggle.
+1. Record the first official team result once Kaggle finishes scoring. Preserve the best successful run and check the daily allowance before another attempt.
+2. Verify the likelihood reader against published features on released passages. Rehearse six readers, the likelihood correction and the relative style adjustment together with a complete fallback after each stage.
+3. Compare independent and grouped gains from scoring both GLM variants on the same passages. Include difficult distinctions involving Fable and the cost of widening the queue.
 
 The private notebook, verification and rebuild instructions are in `docs/local/README.md` on the original workstation.
 

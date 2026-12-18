@@ -2,7 +2,7 @@
   "schema_version": 2,
   "competition": "name-that-llm",
   "as_of": "2026-12-18",
-  "phase": "private_open_pool_training_and_kaggle_validation",
+  "phase": "private_kaggle_scoring",
   "score_policy": {
     "metric": "balanced_accuracy",
     "labels": 18,
@@ -89,17 +89,18 @@
     "evidence": "evidence/gpu-validation.md"
   },
   "next_task": {
-    "id": "offline-gpu-validation",
+    "id": "check-team-score-and-extended-inference",
     "status": "open",
     "instructions": "plan.md#next-experiment",
     "inputs": [
+      "evidence/kaggle.md",
       "evidence/gpu-validation.md",
       "evidence/open-pool.md",
       "evidence/inputs.md",
       "evaluation.md#validation-protocol",
       "reference/competition.md#notebook-submission-checklist"
     ],
-    "deliverable": "Verify private notebook inference, submit a complete candidate within quota and check the resulting team score"
+    "deliverable": "Check the first submission, verify extended inference and record the best official result within quota"
   },
   "constraints": {
     "tracked_scope": "docs/",
