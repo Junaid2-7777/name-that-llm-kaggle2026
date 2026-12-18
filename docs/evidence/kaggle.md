@@ -8,8 +8,8 @@ Check [team submissions](https://www.kaggle.com/competitions/name-that-llm/submi
 |---|---|---|---:|---:|---|
 | 1 | NTL Calibrated Qwen ensemble v1 | Succeeded by 13:15 | 0.642 | 5 | None |
 | 2 | NTL Extended model validation v4 | Succeeded by 15:45 | 0.679 | 4 | None |
-| 3 | NTL Extended model validation v7 | Running at 16:27 | Pending | 3 | None |
-| 4 | NTL Extended model validation v11 | Running at 16:27 | Pending | 2 | None |
+| 3 | NTL Extended model validation v7 | Succeeded by 16:46 | 0.710 | 3 | None |
+| 4 | NTL Extended model validation v11 | Running at 16:46 | Pending | 2 | None |
 
 The first offline preview on two T4 cards completed the [four readers](gpu-validation.md) and validated a three-row Parquet file against the preview IDs. The inference script took 190.5 seconds. Correlations between the three stage-one readers and published training log scores on 54 diagnostic passages were 0.96892, 0.97281 and 0.99995. The fourth reader uses full training weights for prediction, so we excluded it from that check. The preview verifies compatibility only. A scoring rerun receives a different test file.
 
@@ -18,6 +18,8 @@ The second preview completed in 16 min 31 s. It verified all six readers and the
 Version 4 gained 0.037 over the initial public score. The corresponding mixed-size replay increased by 0.03353. Several stages changed together. This one pair of scores cannot isolate how much came from the larger readers, GLM or the style comparison. In particular, the gap of 0.06882 between its replay and its public result is specific to this comparison.
 
 The third preview completed in 23 min 48 s. It verified both likelihood passes on the 449 relevant training passages and fitted the style adjustment. The three preview passages again left the optional queue empty. The output has the correct three IDs. The hidden runtime, queue size and actual use of optional stages are unknown.
+
+Version 7 improved our public score by 0.031 to **0.710**. The corresponding mixed-size training replay improved by 0.02822 to 0.77604. Across the first three runs, the difference between that replay and our public score ranged from 0.06604 to 0.07229. Three related experiments do not establish a reliable adjustment for future estimates.
 
 ## Additional readers
 

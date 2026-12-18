@@ -2,7 +2,7 @@
 
 **Final objective ≥ 0.950 private balanced accuracy. Minimum ≥ 0.752.** Matching the minimum leaves 19.8 percentage points to gain on the same sample. Predict the exact author of each passage among 18 models. Kaggle scores the average of the 18 recalls.
 
-**Our best [Kaggle public score](evidence/kaggle.md#team-submissions) is 0.679.** Below the minimum. The final private result is unknown. Read [agent instructions](AGENTS.md), [state](state.json) and the [next experiment](plan.md#next-experiment).
+**Our best [Kaggle public score](evidence/kaggle.md#team-submissions) is 0.710.** Below the minimum. The final private result is unknown. Read [agent instructions](AGENTS.md), [state](state.json) and the [next experiment](plan.md#next-experiment).
 
 | Operating fact | Where to check |
 |---|---|
