@@ -1,0 +1,27 @@
+# Local research, competition data and artifacts stay private.
+/local/
+/data/
+/inputs/
+/outputs/
+/artifacts/
+/checkpoints/
+name-that-llm*.zip
+train.csv
+test.csv
+*.parquet
+*.safetensors
+*.gguf
+*.joblib
+*.pkl
+*.pt
+*.npz
+*.npy
+
+# Local environments and access credentials
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.env
+.env.*
+.kaggle/
+kaggle.json
