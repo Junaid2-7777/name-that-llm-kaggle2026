@@ -8,8 +8,8 @@ Check [team submissions](https://www.kaggle.com/competitions/name-that-llm/submi
 |---|---|---|---:|---:|---|
 | 1 | NTL Calibrated Qwen ensemble v1 | Succeeded by 13:15 | 0.642 | 5 | None |
 | 2 | NTL Extended model validation v4 | Succeeded by 15:45 | 0.679 | 4 | None |
-| 3 | NTL Extended model validation v7 | Running at 15:45 | Pending | 3 | None |
-| 4 | NTL Extended model validation v11 | Running at 15:45 | Pending | 2 | None |
+| 3 | NTL Extended model validation v7 | Running at 16:27 | Pending | 3 | None |
+| 4 | NTL Extended model validation v11 | Running at 16:27 | Pending | 2 | None |
 
 The first offline preview on two T4 cards completed the [four readers](gpu-validation.md) and validated a three-row Parquet file against the preview IDs. The inference script took 190.5 seconds. Correlations between the three stage-one readers and published training log scores on 54 diagnostic passages were 0.96892, 0.97281 and 0.99995. The fourth reader uses full training weights for prediction, so we excluded it from that check. The preview verifies compatibility only. A scoring rerun receives a different test file.
 
@@ -131,6 +131,10 @@ Version 13 completed all 93 Kimi layers on 43,054 token positions. The read and 
 
 The alternative answer was sampled independently of the ensemble. Those examples may be easier than its actual mistakes. This two-class check establishes that the features contain useful information. A separate comparison must measure the benefit after other readers have already voted.
 
+Using one GLM prefix per GPU saved 42,812 positions on 1,531 training passages. The two likelihood models completed the comparison in 2,245.5 seconds, including setup. The three-author transfer check gave 0.77937 balanced accuracy. Both models covered all 150 Kimi pairs.
+
+A separate binary comparison used the whole-response and tail mean log probabilities alone. The tail omits the first 16 response tokens. Using Kimi's two means gave 0.63667 balanced accuracy and 0.67911 AUC. Adding GLM's two means and their differences increased balanced accuracy to 0.83000 and AUC to 0.90444. Log loss fell from 0.64406 to 0.38615. This comparison uses fewer Kimi features than the likelihood row in the table. It measures an easy-to-interpret contrast on randomly matched authors. Version 14 tests the harder decisions where six readers consider Kimi plausible.
+
 The separate handwriting hardware check finished both adapters on 108 training passages. The Qwen3 14B and Qwen2.5 14B adapters agreed on 90 of 108 decisions. Their respective inference times were 26.32 and 25.53 seconds after loading. Total elapsed time was 786.71 seconds including a slow search for model files. Use the specific dataset and model directories in subsequent jobs. No accuracy estimate is available for these two adapters.
 
 ## Comparing nearby versions
@@ -163,7 +167,15 @@ These local comparisons include the six readers, native embedding scores, assign
 
 The mixed comparison against the original fixed 96 decisions and spoiled 44 across repeated draws. The combined gain was +0.00322 [0.00104, 0.00558]. Increasing the sharpness of the incoming scores by 20% reduced it to +0.00148. Adding noise with a 0.35 standard deviation in log scores reduced it to +0.00161. Both stress intervals included zero. This comparison reuses the same upstream predictions and includes several development choices.
 
-The code intended for Kaggle matched the study within 2.1 × 10⁻¹⁰ in log probability over all 15 folds. A separate six-reader training replay using archived token scores and one five-fold split fixed 23 and lost 11, raising balanced accuracy from 0.73913 to 0.74357. Verify that comparison with fresh likelihoods before using a scoring attempt.
+The code intended for Kaggle matched the study within 2.1 × 10⁻¹⁰ in log probability over all 15 folds. A separate six-reader training replay using archived token scores and one five-fold split fixed 23 and lost 11, raising balanced accuracy from 0.73913 to 0.74357. Version 14 repeated the comparison with fresh model outputs. Each of the 150 prompts appears on exactly one validation fold. All 2,699 responses contribute to the final scores, including responses left unchanged. The upstream exposure caveat still applies.
+
+| Six-reader comparison on Kaggle | Balanced accuracy | Log loss | Brier score for GLM membership |
+|---|---:|---:|---:|
+| Original subset of the evaluation queue | 0.73838 | 0.74250 | 0.03529 |
+| Wider set, conditional only | 0.73838 | 0.73842 | 0.03511 |
+| Wider set, conditional and binary | 0.74320 | 0.72833 | 0.03187 |
+
+The added classifier fixed 20 responses and lost 7. The GLM run processed 1,542 responses in 1,459.6 seconds. Flash processed 1,377 in 913.0 seconds. Total time including setup and comparisons was 2,383.9 seconds. The auxiliary binary discrimination check was weak, with AUC falling from 0.58774 in the archive to 0.57524 on the live features. That comparison uses only the token summaries on selected anchors. It passed the prespecified transfer check. The paired improvement in the table supports including a bounded correction in the next candidate. Retain the conditional fallback in case the live transfer check fails.
 
 ## Running the two GPUs concurrently
 
@@ -177,8 +189,31 @@ In version 14 each 27B adapter scored the same 108 released passages twice. Whil
 
 Version 14's separate position test stopped at import because the packaged script omitted the layer loading helper. The local source directory had supplied it during development. A separate rebuild includes the dependency and passed import checks with the local directory excluded from the Python search path. Neither the speed check nor the import test measures accuracy.
 
+Version 15 repeated this test on the initial four readers. Scores matched exactly across all 64 batches. Timing for those batches fell from 153.66 to 85.73 seconds, a 44% reduction. This includes inference only. The set reader processes inferred answer groups together, so its row count refers to groups.
+
+| Reader | Examples or groups | Sequential seconds | Overlapped seconds | Identical batches |
+|---|---:|---:|---:|---:|
+| Qwen3 14B | 108 | 31.78 | 17.32 | 13/13 |
+| Qwen3 14B set | 26 | 80.39 | 44.93 | 25/25 |
+| Qwen3 8B | 108 | 17.45 | 10.22 | 13/13 |
+| Qwen2.5 14B | 108 | 24.04 | 13.26 | 13/13 |
+
+## Position and token scores
+
+Version 15 repeated the failed test in isolation. A frozen reader measured position and token statistics. We compared those features to six readers plus the native embedding and the two GLM models on all 2,699 released passages, with no group assignment or style adjustment. Three independent partitions each held out entire prompts in five folds. The 95% intervals resample prompts and do not cover the effects of selecting features or upstream training exposure.
+
+| Additional features | Balanced accuracy | Change, 95% interval | Change in log loss |
+|---|---:|---:|---:|
+| None | 0.74628 | — | — |
+| Joint token surprise | 0.74307 | −0.00321 [−0.00655, +0.00013] | +0.00469 |
+| Position moments | 0.74727 | +0.00099 [−0.00310, +0.00519] | −0.00441 |
+| Both | 0.74430 | −0.00198 [−0.00605, 0.00000] | +0.00518 |
+| Moments centered by training prompt | 0.74900 | +0.00271 [−0.00186, +0.00741] | −0.00278 |
+
+The joint token correction lost accuracy on all three splits. Centering during training helped on each split, but its interval includes a loss. We left these features out of the next candidate.
+
 ## Training a five-way GPT classifier
 
-The screened [Open Pool](open-pool.md) contains 415 complete five-author GPT prompt groups from arxitekton and 919 from willrice. The two sets have no shared prompt groups under our linking rules. A proposed test trains one 4B adapter per source, checks it on the other source and freezes both before measuring their contribution on released training prompts. A frozen lower-layer classifier provides a comparison.
+The screened [Open Pool](open-pool.md) contains 415 complete five-author GPT prompt groups from arxitekton and 919 from willrice. The two sets have no shared prompt groups under our linking rules. Version 16 trains one 4B adapter per source, checks it on the other source and freezes both before measuring their contribution on released training prompts. A frozen lower-layer classifier provides a comparison.
 
 Version 14 ran an initial hardware check on synthetic sequences 256 tokens long. Each GPU trained 1,595,392 parameters, processing 24 five-answer groups in 23.52 to 25.33 seconds. Peak allocation reached 9,798 MiB per card. This establishes that a training step fits. It says nothing about whether the adapters will improve the competition score.
