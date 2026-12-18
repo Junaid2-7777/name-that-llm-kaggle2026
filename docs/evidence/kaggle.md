@@ -7,8 +7,8 @@ Check [team submissions](https://www.kaggle.com/competitions/name-that-llm/submi
 | Attempt | Private notebook and version | Status | Public balanced accuracy | Quota before | Manual selection |
 |---|---|---|---:|---:|---|
 | 1 | NTL Calibrated Qwen ensemble v1 | Succeeded by 13:15 | 0.642 | 5 | None |
-| 2 | NTL Extended model validation v4 | Running at 12:59 | Pending | 4 | None |
-| 3 | NTL Extended model validation v7 | Running at 12:59 | Pending | 3 | None |
+| 2 | NTL Extended model validation v4 | Running at 13:46 | Pending | 4 | None |
+| 3 | NTL Extended model validation v7 | Running at 13:46 | Pending | 3 | None |
 
 The first offline preview on two T4 cards completed the [four readers](gpu-validation.md) and validated a three-row Parquet file against the preview IDs. The inference script took 190.5 seconds. Correlations between the three stage-one readers and published training log scores on 54 diagnostic passages were 0.96892, 0.97281 and 0.99995. The fourth reader uses full training weights for prediction, so we excluded it from that check. The preview verifies compatibility only. A scoring rerun receives a different test file.
 
@@ -67,3 +67,13 @@ In version 7 we recomputed both models on all 449 labeled responses from the thr
 | Three-author log loss | 0.57930 | 0.57500 |
 
 These diagnostics measure a conditional three-author comparison on released examples. They exclude the effect of missing the correct shortlist and the other 15 authors. They do not qualify for the team minimum.
+
+## Further checks on released examples
+
+Version 8 was a diagnostic run on two T4 GPUs. It did not write a submission. On 108 passages from six prompts, [Dhruv Tibarewal’s two-stage adapters](https://www.kaggle.com/datasets/dhruvtibarewal/nlm-l24-adapters-v5/versions/1) completed in 127 seconds for Qwen3 14B and 64 seconds for Qwen3 8B including loading. The [e162 adapter](https://www.kaggle.com/datasets/nischaydnk/ntl-27b-adapters-pub/versions/2) took another 80 seconds after the 27B backbone was resident. Peak allocation across the two-stage checks reached 10,139 MiB on the busier card. The 27B stage-one check still matched 70 of 72 decisions with log-score correlation 0.99993 after the attention change. Processing those 72 examples and three other passages took 50.3 seconds.
+
+The median top probabilities on those 108 answers were 0.993, 0.954 and above 0.999 respectively. None of these is an estimate of accuracy. These adapters may have trained on the same answers. Their full-training predictions cannot supply a calibration target. The proposed weights on their log scores are fixed, with a limit on how far each can move the existing prediction.
+
+The [ATLAS release](https://www.kaggle.com/datasets/harshitakumari256/ntl-atlas-bundle/versions/1) by Harshita Kumari provides held-out author likelihoods. A correction to close Claude, Gemini, Qwen and within-GPT decisions after style improved mixed-size simulation from 0.77604 to 0.78115. The paired 95% interval for this change was +0.00217 to +0.00814. The all-available result changed from 0.86594 to 0.86730 with an interval spanning zero. The deployed parameters are different from those behind the archived predictions. On the same 108 passages their likelihoods for the two highest archived authors had correlation 0.528, below the 0.90 check. The 30 answers with up to 64 words had correlation 0.491. Hold this correction until a second implementation can account for the discrepancy.
+
+In a separate stress test, rotating 25% of the inferred group memberships reduced mixed-size accuracy on short passages from 0.65265 to 0.61153. On passages over 157 words it fell from 0.87205 to 0.85425. These are pooled recalls over the draws with the archived ATLAS correction. Holding published logits fixed can understate the impact of changing neighbors for a reader that itself uses a set of responses. Limiting each of the six global coefficients to 0.40 failed to improve mixed-size accuracy, so we kept the existing calibration.
