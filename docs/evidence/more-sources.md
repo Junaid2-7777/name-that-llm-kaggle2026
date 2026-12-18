@@ -40,7 +40,7 @@ The new-only, screened word and character classifier scored 0.21484 balanced acc
 | Kimi K3 vs Claude Fable | 227 | 0.5454 | 0.6021 |
 | GLM 5.3 vs Claude Fable | 228 | 0.5387 | 0.5626 |
 
-The same Gemini fit on the reserved c0nn1e collection reached AUC 0.5393. Neither that result nor the official split warrants adding the classifier. The [collector’s account](https://www.kaggle.com/competitions/name-that-llm/discussion/763835) also describes how the Gemini length and punctuation cues shift. Test the separate 4B model with real and shuffled answer pairs before deciding whether the contrast supplies new information.
+The same Gemini fit on the reserved c0nn1e collection reached AUC 0.5393. Neither that result nor the official split warrants adding the classifier. The [collector’s account](https://www.kaggle.com/competitions/name-that-llm/discussion/763835) also describes how the Gemini length and punctuation cues shift. The [4B trial](kaggle.md#matched-gemini-training) also failed to establish a gain.
 
 For an external check of the existing readers, screen the 200 complete panels against both the prompts and passages of v25. The rule flags normalized five-word sequences with Jaccard overlap of at least 20% or containment of at least 40% of the smaller set. Seventeen panels failed. Sample 60 of the remaining 183 by a fixed hash, shuffle the 1,080 responses and compare all readers on the same rows. No prompt IDs, source fields or labels enter inference. This is an evaluation of frozen classifiers on different data. Some contextual readers still see the other texts, and the external dataset informed the preceding lexical study.
 
@@ -78,6 +78,30 @@ An isolated private CPU notebook with no competition inputs downloaded eight dat
 | [SILY-1](https://huggingface.co/datasets/M-o-r-p-h-e-u-s/SILY-1-system-prompt-chat-SFT-no-thinking-600k) | 601,704 | Apache 2.0 listing. Several generators. Audit provider quality, identity cues and overlap with Kimi. |
 
 The [24.4 GB Kimi K3 collection](https://huggingface.co/datasets/ZhuoBohang-AMD/Kimi-K3-Draft-mxfp4-training-data) filters and combines [nine categories](https://huggingface.co/datasets/slippedJim/ATOM-regen-nine-category-prompt), [Kimi MTP](https://huggingface.co/datasets/slippedJim/ATOM_regen_seeklight_kimi_mtp) and [OpenCodeInstruct](https://huggingface.co/datasets/slippedJim/ATOM_regen_nv_OpenCodeInstruct). Access requests were pending at the last check. Count the overlaps once, apply upstream restrictions and check equal accessibility before using any of these sources.
+
+## How much survived review
+
+We verified the downloaded archive against the remote manifest, including all 17 expected members. These are separate source checks. Do not add overlapping cohorts or treat screened bytes as fitted bytes.
+
+| Collection | What the audit found | Decision |
+|---|---|---|
+| SILY and jcudit | The 150,402 GLM Flash conversations contain 570,672 replies and 376.49 MB. Screening first replies retained 39,181 with 37.91 MB. Of 2,600 Kimi records, 933 passed format checks. Among 588 OASST2 questions shared by exact text and identifier, 68 pairs survived. Only two met the least restrictive steering condition. | A lexical classifier achieved 0.7132 balanced accuracy on held-out source data and 0.4967 [0.4633, 0.5300] on 300 official responses. The answers differ in length, provider and steering. Exclude it. |
+| GLM Flash rounds 1 and 2 | Removing hidden reasoning, likely truncations and repeats left 88.15 MB of unique clean English answers. Screening the relevant prose tasks and linking prior sources left 367 answers totaling 414,279 bytes. | Giving these answers a quarter of the positive training weight lowered official paired ordering against three alternatives from 0.5657 to 0.5523. |
+| GPT Luna | There were 67,078 unique English answers in the length band with 40.53 MB. Of 68,048 in-band answers before deduplication, 68,043 had mathematical markup. | Two passed the strict plain-prose screen. Even allowing Markdown left only five candidates. |
+| ELI5 and AITA | ELI5 retained 458 answers totaling 1,002,643 bytes from Gemini 3.7, GLM 5.3 and Qwen3.8 Max. Exclude AITA because 145 generations copy titles from unidentified people. | Fitting 370 ELI5 responses gave three-way balanced accuracy of 0.7472 on the other 88, 0.4378 on official answers and 0.4389 on Jessie. No matched Gemini sibling comparison. |
+| Shelter | 291 exact-label answers passed screening with 464,570 bytes. A further 62 have a reviewed alias. | One underlying scenario prevents a split by independent prompt. |
+
+## Additional public collections
+
+The second isolated run verified 44,889 raw records in 184,011,386 bytes of data files. The manifest SHA-256 is `dc514a1bf8759ceda4d8f4ad80558d5ac47725774a306e4475a8d266dce5bb89`. Its 55 local members matched. The raw count includes provenance rows and repeated examples.
+
+- [Zek-Takai rounds 3 and 4](https://huggingface.co/datasets/Zek-Takai/glm53-flash-harvest/tree/main/data) contributed 20,537 generations and an equal number of provenance rows. We linked 5,297 rows to earlier rounds. The 12,520 clean distinct visible answers total 46.71 MB. Only 61 multi-turn answers totaling 40,389 bytes passed the stricter prose, stop and prior-ID rules. The source name on some round 4 prompts also refers to GLM 5.2. Keep out.
+- [MMLU ProX Lite](https://huggingface.co/datasets/3ae3ae3ae/mmlu-prox-lite-evals) lists MIT. Its 588 English questions each have a Gemini 3.8, GLM 5.3 and GLM Flash Flex response. Removing a repeated stem and a near match with Jessie and trimming choice keys left 440 usable GLM pairs. A lexical fit reached AUC 0.6272 on held-out subjects and 0.5048 on official pairs. Adding it changed the version 7 mixed result by −0.000064 [−0.000322, +0.000167]. The Flex endpoint is also unverified as a substitute for Flash.
+- [Figinii emotion situations](https://huggingface.co/datasets/figinii/emotion-situation-pairs), CC BY 4.0, supplied 722 pairs of emotional and neutral narratives and 243 seeds. Of 1,444 narratives, 1,430 passed the screen. The three-way classifier for Kimi, Luna and Sonnet 5 scored 0.8449 on 49 held-out seeds but 0.4156 on official answers. The exact tasks differ across authors.
+- [Pyrod3v Kimi STEM](https://huggingface.co/datasets/pyrod3v/Kimi-K3-STEM-Reasoning-750), CC BY 4.0, has 338 checked examples already present among 748. The collector cannot establish which model served the API. Exclude from fitting.
+- [Wayne Workman's Kimi history split](https://huggingface.co/datasets/wayneworkman2012/ww2-synthetic-corpus/tree/main/data/ww2_safety_shaped) is available after accepting [the content warning and responsible-use terms](https://huggingface.co/datasets/wayneworkman2012/ww2-synthetic-corpus). The corpus includes hate speech, sexual content, violence, atrocities and deliberately offensive prompts. Retain an equivalent warning on any derivative dataset. Respect upstream attribution and share-alike requirements. The 18,224,714-byte file matched its published SHA-256. All 56,635 records specify Kimi K3 and Apache 2.0 in metadata. Screen the 21,540 answer records separately from refusals and corrections.
+
+The two archives and this one extra split therefore cover 888,331 raw records and 2,894,257,398 bytes of data files before deduplication. These sizes exclude archives, documentation, model weights and earlier sources. They are not the encoder training volume.
 
 ## Other sources checked
 
