@@ -116,3 +116,22 @@ The combination gained eight correct answers but increased log loss by 0.00260. 
 Version 12 is a training-only trial. It mounts all eight parts of [NguyenThanhNhan’s Kimi K3 conversion](https://www.kaggle.com/models/andy2709/kimi-k3-int3-t4), using V1 for parts 0–6 and V2 for part 7. The weights stay on Kaggle under the Moonshot AI Kimi K3 license. We use the [released prefix and model specification](https://www.kaggle.com/datasets/siddhantrajhans/name-that-llm-pipeline-code/versions/1) and the [reference notebook](https://www.kaggle.com/code/paysis/ntl-743-pub27lp20?scriptVersionId=383651168) for timing and comparison conventions. The validation classifiers use freshly computed features and hold out prompts. They exclude the released fitted classifier.
 
 The local packing check kept all 150 Kimi responses and one alternative author per prompt. Reusing the GLM prefix packed 1,531 responses into 219,995 positions, saving 42,812. The [additional two-stage adapters](https://www.kaggle.com/datasets/nishantdahal/ntl-handwriting-blend/versions/1) by Nishant Dahal have a separate timing check. These adapters may have seen all released responses. No hidden score comes from this trial.
+
+Version 12 verified the eight manifests, loaded the tokenizer and produced 43,054 positions from 300 training responses. The Kimi computation then failed during concurrent initialization of the triangular solver. Both other GPU workers tried to reset memory counters before their first GPU allocation. Kaggle marked the notebook complete because it catches individual worker exceptions. We excluded its model results and did not submit it. Version 13 preallocates a tensor before each reset. For the small triangular systems it uses a finite matrix product, which is exact in real arithmetic because a strictly triangular matrix of width 16 has zero sixteenth power.
+
+## Comparing nearby versions
+
+For Claude, Gemini and GPT, we tested 26 comparisons within the same provider. Each comparison takes the differences between two candidates’ six reader scores, word count and scores for the other labels. It fits a linear discriminant with a shared covariance matrix on the training side of each split. We reduce the adjustment as the family's two leading scores separate. The adjustment preserves the provider’s total probability.
+
+The baseline is six readers, a 30% share of the [native embedding scores](#independent-likelihood-and-embedding-checks), both likelihood tables, grouping and relative style. The table uses three prompt splits. Each thinned layout has eight draws per split. Intervals resample the 150 prompts, averaging the repeated measurements for each prompt before resampling.
+
+| Layout | Baseline | With version comparisons | Change after also applying ATLAS to both | 95% interval after ATLAS |
+|---|---:|---:|---:|---:|
+| One | 0.74727 | 0.74998 | +0.00197 | −0.00124 to +0.00531 |
+| Two | 0.74454 | 0.74799 | +0.00065 | −0.00323 to +0.00441 |
+| Four | 0.76492 | 0.76742 | +0.00182 | −0.00068 to +0.00433 |
+| Mixed sizes | 0.78074 | 0.78318 | +0.00242 | −0.00001 to +0.00490 |
+
+Before ATLAS all 12 split and layout combinations improved. After ATLAS the mixed gain reversed to −0.00076 in a stress test that reduced the differences within two pairs of readers by 75%. These are exploratory comparisons after testing several alternatives. They use archived reader scores with uncertain upstream exposure and exclude e162, L24, the GPT specialist and Kimi. The mixed-size gain is small enough that the other readers could reverse it.
+
+A separate calibration using the sharpness and agreement of reader scores failed to improve both singleton and mixed layouts consistently. Replacing the existing style fit with an average incorporating punctuation and expression overlap moved mixed accuracy from 0.78074 to 0.78088. We retained the existing style fit.
