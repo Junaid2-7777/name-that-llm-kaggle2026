@@ -260,3 +260,15 @@ Version 19 started on two T4 cards at 17:33 UTC. It retains the six base readers
 Version 14 ended after 2 hours and 32 minutes. The Kimi worker reported a read timeout after layer 80 of 93. The comparison produced no final Kimi estimate. Version 20 started at 17:58 UTC and repeats the GLM and Kimi comparison in isolation with a 9,900-second Kimi budget and concurrent reads. This experiment has no competition output.
 
 The [additional dataset trials](more-sources.md) cover Gemini, Qwen and the full set of 18 labels. Do not combine those estimates with a public score.
+
+## Additional calibration check
+
+The [scored version 66 by areebbb](https://www.kaggle.com/code/areebbb/0-754-every-model-leaves-a-fingerprint?scriptVersionId=384539072) displayed 0.754. Its description discusses fitting a three-feature comparison for Claude and Gemini on matched prompts. We tested our own regularized logistic version on the same 150 prompt groups as the earlier local replay. Each fit used only complete response pairs on the training side of its split. We kept the 1.75 margin, the 0.40 contribution and the decision limits fixed.
+
+The current Gaussian adjustment gave 0.789237 on the mixed simulation. The logistic version gave 0.788731, a change of −0.000506 [−0.001590, +0.000542]. It reduced accuracy in each seed and increased log loss on singletons, pairs, fours and mixed layouts. It corrected three Claude decisions but lost twelve across repeated masks. For Gemini the counts were 21 and 20. Rescaling the likelihood differences by 25% in either direction did not give a reliable improvement. Keep the current adjustment. These are local comparisons of archived evidence and omit the independent fixed votes, GPT classifier and Kimi.
+
+## Timing safeguards
+
+Version 19 verified the initial readers, all five native folds, both full L24 adapters and ten additional fold passes, both Handwriting classifiers and DeBERTa on the three preview rows. The additional readers finished after 2,322.8 seconds of notebook inference. Throughput on larger files can differ substantially.
+
+A separate private candidate keeps completed first-stage predictions when a second 14B or 27B reader fails validation or times out. Corrections that require all six predictions still require all six. Simulated reader failures and normal runs verified rejection of malformed checkpoints and identical results when all readers succeeded. The candidate also stops optional L24 folds earlier on slower machines. A fatal stop of the main process can still invalidate the entire run. No hidden execution or score is available for these changes.
