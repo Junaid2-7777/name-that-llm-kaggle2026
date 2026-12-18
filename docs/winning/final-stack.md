@@ -15,8 +15,8 @@ I checked the two-file ZIP (SHA-256 `842203157d168719c329b7ef42da31bfa7e3205ba67
 | Exact hits | 1,822 | 2,151 |
 | Balanced accuracy | 67.496% | **79.693%** |
 | Correct provider, with the same 18-label weights | 87.094% | 94.513% |
-| True label in top 2 | 84.538% | 92.442% |
-| True label in top 3 | 92.102% | 96.703% |
+| True label in top 2 | 84.538% | 92.441% |
+| True label in top 3 | 92.102% | 96.702% |
 | True label in top 4 | 96.330% | 98.629% |
 | True label in top 5 | 97.961% | 99.333% |
 
@@ -36,7 +36,7 @@ The author gives .7966 before the reduced-precision cast, .797 rounded after it.
 
 The last two columns count mistakes that perfect selection from the indicated shortlist could repair. An automated method never sees the true family.
 
-There are only **142 errors worth 5.265 points** with GLM, Flash, Kimi or Qwen at either end. This is an upper bound for fixing those confusions on this file. The other 406 errors split into 398 sibling mistakes worth 14.747 points and eight cross-provider mistakes worth 0.296. New features computed using open models may still improve comparisons between closed authors. Restricting changes to the four open targets would throw that possibility away.
+There are only **142 errors worth 5.264 points** with GLM, Flash, Kimi or Qwen at either end. This is an upper bound for fixing those confusions on this file. The other 406 errors split into 398 sibling mistakes worth 14.747 points and eight cross-provider mistakes worth 0.296. New features computed using open models may still improve comparisons between closed authors. Restricting changes to the four open targets would throw that possibility away.
 
 | True versus predicted pair | First → second | Second → first | Pair margin AUC | Correctly ordered same-prompt pairs |
 |---|---:|---:|---:|---:|
@@ -63,7 +63,7 @@ Sort by the difference between the two largest log scores, smallest first. For a
 | 540 | 275 | 6.558 | 8.597 | 9.820 |
 | 900 | 399 | 9.301 | 12.451 | 18.566 |
 | 1,350 | 497 | 11.562 | 15.489 | 31.609 |
-| 2,699 | 548 | 12.749 | 17.010 | 79.692 |
+| 2,699 | 548 | 12.749 | 17.010 | 79.693 |
 
 For scale, the public difference from .758 to .842 is 8.4 points. If we imposed **the same size improvement** in this diagnostic, a top-three method on the closest 20% would have to recover 97.7% of available errors with zero losses. A top-two tie-breaker on 10% cannot even supply four points. A broader, cheap improvement to the initial scores has far more room.
 
@@ -78,7 +78,7 @@ An alternative gate accepts any row with the first two predictions in the same G
 | 102–157 | 676 | 102 | 3.779 | 1.297 |
 | 158–274 | 673 | 75 | 2.780 | 0.407 |
 
-The shortest quarter carries **42% of errors** and **55% of the loss below rank two**. It overlaps the closed-family work. Exactly 143 of its 230 errors are wrong siblings within Google, OpenAI or Anthropic. Treat length as a second breakdown of the same mistakes. Use wider retrieval for short answers, preserve boundary punctuation and match short generations during training. Check that the effect survives conditioning on the prompt’s requested length.
+The shortest quarter carries **42% of errors** and **55% of the loss below rank two**. It overlaps the closed-family work. Exactly 143 of its 230 errors are wrong siblings within Google, OpenAI or Anthropic. Treat length as a second breakdown of the same mistakes. Use wider retrieval for short answers, preserve boundary punctuation and match short generations during training. Check requested length where recorded externally. On official folds, stratify by observed length only.
 
 Among 548 V2 misses, the weaker mean-log ensemble is correct on 108, worth at most 4.002 points. The stronger file is correct on 437 that the mean missed. Both miss 440, including 313 identical wrong answers. Even selecting perfectly between these two final choices caps this diagnostic at **83.694%**. Allowing all seven separate top choices would offer more alternatives, but all seven also miss on 265 V2 errors. The gate would have to recognize useful dissenting votes without labels. This comparison cannot justify averaging two scores at test time.
 

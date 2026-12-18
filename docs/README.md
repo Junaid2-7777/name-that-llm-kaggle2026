@@ -13,9 +13,11 @@ Identify which of 18 language models wrote each short passage. The principal cha
 | What is available? | 2,699 labeled passages across 150 prompts. Three example test rows. About 4,000 hidden passages on new prompts with unequal model counts. |
 | What runs on Kaggle? | A committed offline notebook with a nine-hour CPU or GPU limit writes `submission.parquet` containing exactly one `id` and `model` pair per test row. |
 | What are the limits? | Five team members, five submissions per team per day including failed scoring attempts, up to two final selections. |
-| What should be tested first? | Keep each prompt in one validation fold. Preserve punctuation. Audit external data before training. Compare independent predictions with any joint adjustment on several plausible group sizes. |
+| What should be tested first? | Establish a strong reference and honest prompt-held-out comparison. Test whether the remaining errors concentrate within model families and on short passages. |
 
 ## Reading guide
+
+**[Start with the strategy for closing the gap](winning/README.md).** It ranks the experiments, explains what teams above .80 have publicly disclosed and sets criteria for continuing or dropping each proposal.
 
 **[What still fails at 0.758](winning/final-stack.md)** compares a team’s published final training scores with [seven earlier readers](winning/reader-audit.md). The team posted its predictions separately from the public notebook listing. Its training score is optimistic. The two audits show where to look for improvements and how to tell when a proposed fix has too little room to matter.
 
@@ -35,6 +37,6 @@ For the gap above 0.752, see [the leaders' public work](winning/leader-evidence.
 
 I reviewed all nine competition tabs through the browser, including the full competition-specific and foundational rules, and the linked notebook submission and debugging guidance. I screened 205 distinct [discussion topics](https://www.kaggle.com/competitions/name-that-llm/discussion) across 11 pages and the active feed, then opened more than 40 relevant threads across the two reviews. I checked the pinned starter, the public-score listing, a leading notebook's method, model listings, two pipeline releases and five external data cards. This is a prioritized review of community contributions. It does not cover every individual comment, notebook version or linked file.
 
-The initial quantitative reports use the official release. Two additional audits analyze published prediction matrices aligned to that release. Other teams' results are labeled separately. The hidden test, private leaderboard and top teams' unpublished methods remain unknown. This repository is in **planning**. No live submission was made by this review. The public documents contain aggregate findings and links. Competition records, research scripts and model artifacts are excluded.
+The initial quantitative reports use the official release. Additional audits analyze two prediction releases aligned to it and three external generation archives. Other teams' results are labeled separately. The hidden test, private leaderboard and top teams' unpublished methods remain unknown. This repository is in **planning**. No live submission was made by this review. The public documents contain aggregate findings and links. Competition records, research scripts and model artifacts are excluded.
 
 Competition attribution follows the [official citation](https://www.kaggle.com/competitions/name-that-llm/overview/citation) for Yao Yan, Martyna Plomecka and Ashley Oldacre, *Name That LLM*, Kaggle, 2026. The [competition data](https://www.kaggle.com/competitions/name-that-llm/data) has its own CC BY-SA 4.0 terms and access restrictions.

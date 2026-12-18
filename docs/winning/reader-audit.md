@@ -1,6 +1,6 @@
 # Where seven published readers actually fail
 
-**The best lead is the difference between an author's own token likelihood and a close rival's.** In a static replay on released training predictions, a two-model GLM comparison corrected **80 errors and broke five correct predictions**. The opposite finding also matters. Even a perfect fix to every error touching GLM, Kimi or Qwen in this replay would yield only **83.14%**. Reaching 84.2% on these examples also requires better discrimination among the closed-model labels.
+**Before specialized scoring, the best lead is the difference between an author's own token likelihood and a close rival's.** In a static replay on released training predictions, a two-model GLM comparison corrected **80 errors and broke five correct predictions**. The opposite finding also matters. Even a perfect fix to every error touching GLM, Kimi or Qwen in this replay would yield only **83.14%**. Reaching 84.2% on these examples also requires better discrimination among the closed-model labels. In the [separate final stack](final-stack.md) only two GLM swaps remain.
 
 This is an analysis of **existing predictions**, with no new model fitting. The diagnostic uses seven released reader matrices. It starts at 67.496%, before the author's stacker and multiple specialized stages. It is **not** a reproduction of the 0.752 submission. Its errors, upper bounds and gains cannot be transferred to that submission or the hidden leaderboard. They identify tests worth buying with scarce GPU time.
 
