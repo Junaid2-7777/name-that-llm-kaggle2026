@@ -8,12 +8,11 @@ The [two original 0.752 notebooks](reference/public-evidence.md#the-exact-0752-v
 
 ## Next experiment
 
-**Paused at the [V25 handoff](evidence/kaggle.md#v25-handoff).** Resume only when requested. Work through these checks in order.
+**Kaggle runs are paused after [V25](evidence/kaggle.md#v25-handoff).** Resume only when requested. Work through these checks in order.
 
-1. Refresh [team submissions](https://www.kaggle.com/competitions/name-that-llm/submissions). Reconcile V11 and V19 with the [attempt table](evidence/kaggle.md#team-submissions) and update [state.json](state.json) from successful scores. Record failures separately. Confirm the actual daily quota and final selections.
-2. Check V25. Verify its private output against the logged digest and run the local evaluator on all 120 prompt groups. If a worker failed, record the failed stage and leave the validation result unknown. Keep the [V22 comparison](evidence/kaggle.md#external-reader-results) separate because it used different prompts.
-3. Decide whether the [V24 rehearsal](evidence/kaggle.md#large-batch-rehearsal) warrants a scoring attempt. It tested recovery and timing safeguards. The three preview rows never exercised the Kimi queue. Check the completed submissions for timing issues and compare the available evidence before using quota. V25 produces no submission.
-4. For a further model change, start from the [tested and rejected ideas](winning/README.md#experiment-priorities). Require an improvement on comparable held-out data. Consult the [dataset register](data-sources.md) for source overlap, permission and pending access.
+1. Refresh [team submissions](https://www.kaggle.com/competitions/name-that-llm/submissions). Reconcile V19 with the [attempt table](evidence/kaggle.md#team-submissions) and update [state.json](state.json). Record failures separately. Confirm the actual daily quota and final selections. Preserve V11 as a scored fallback.
+2. Decide whether the [V24 rehearsal](evidence/kaggle.md#large-batch-rehearsal) warrants a scoring attempt. It tested recovery and timing safeguards. The three preview rows never exercised the Kimi queue. Check the completed submissions for timing issues and compare the available evidence before using quota.
+3. Use the [V25 error counts](evidence/kaggle.md#sparse-reader-results) to prioritize Gemini 3.7 versus 3.8 and the GLM, Kimi and Fable confusions. Measure changes against the full pipeline wherever possible. Check the [tested ideas](winning/README.md#experiment-priorities) and [dataset register](data-sources.md) before fitting more data.
 
 Private commands, manifests and artifacts live on the original workstation. The runbook is `docs/local/README.md`. The shared repository contains the documentation.
 

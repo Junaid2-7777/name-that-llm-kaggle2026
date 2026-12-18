@@ -2,7 +2,7 @@
 
 ## Team submissions
 
-**Checked December 18, 2026 at 21:07 UTC** on [team submissions](https://www.kaggle.com/competitions/name-that-llm/submissions). V7 leads the three completed submissions at **0.710**, 0.042 below the minimum. All five attempts for December 18 were used. No manual final selection was shown. Check the live quota before any further attempt.
+**Checked December 18, 2026 at 23:33 UTC** on [team submissions](https://www.kaggle.com/competitions/name-that-llm/submissions). V11 leads the four completed submissions at **0.721**, up 0.011 from V7 and 0.031 below the minimum. V19 was still running. All five attempts for December 18 were used. No manual final selection was shown. Check the live quota before any further attempt.
 
 All times below are UTC on December 18. A notebook version number identifies a saved run. The attempt column counts only notebooks submitted for competition scoring.
 
@@ -11,25 +11,25 @@ All times below are UTC on December 18. A notebook version number identifies a s
 | 1 | NTL Calibrated Qwen ensemble v1 | Succeeded by 13:15 | 0.642 | 5 | None |
 | 2 | NTL Extended model validation v4 | Succeeded by 15:45 | 0.679 | 4 | None |
 | 3 | NTL Extended model validation v7 | Succeeded by 16:46 | 0.710 | 3 | None |
-| 4 | NTL Extended model validation v11 | Running | Pending | 2 | None |
+| 4 | NTL Extended model validation v11 | Succeeded by 23:33 | 0.721 | 2 | None |
 | 5 | NTL Extended model validation v19 | Running | Pending | 1 | None |
 
 ## V25 handoff
 
-Work is paused. At the check above, [private V25](https://www.kaggle.com/code/junaidahamed7777/ntl-extended-model-validation?scriptVersionId=384733728) was running. It started at 20:33, confirmed 1,080 texts on 120 prompts and completed the first reader stage. The saved version writes `jbench_sparse.npz` for local evaluation. It has no competition submission file.
+The [private V25 run](https://www.kaggle.com/code/junaidahamed7777/ntl-extended-model-validation?scriptVersionId=384733728) succeeded in 7,526.4 seconds. We verified the saved archive against the SHA-256 in the job log, checked all 20 score matrices and reproduced the reported model blend and group assignments. It has no competition submission file.
 
 | Version | Role | How to interpret it |
 |---|---|---|
 | [V19](#combined-rehearsal) | Latest scoring attempt | Full inference pipeline. Only the team submissions page can confirm its public score. |
 | [V22](#external-reader-results) | External reader comparison | 0.57037 before assignment and 0.72870 after grouping on 60 complete prompts. These scores exclude the late specialists. |
 | [V24](#large-batch-rehearsal) | Unsubmitted scoring candidate | Passed a three-row preview with recovery and timing changes. Hidden runtime remains unknown. |
-| V25 | External reader comparison | Same V19 reader blend as V22. We kept 1–17 answers per prompt **before inference** on 120 different prompts. The measured result is pending. |
+| V25 | External reader comparison | Same V19 reader blend as V22. We kept 1–17 answers per prompt **before inference** on 120 different prompts. [Measured 0.64216 after assignment](#sparse-reader-results). |
 
 V25 uses 12 prompts at each width of 1, 2, 4, 6, 8, 10, 12, 14, 16 and 17 answers. The two 1,080-passage samples have no prompts in common.
 
 **Why the estimate was about 0.66.** We kept V22’s reader predictions fixed, split each of its 60 actual prompts into two subsets and respected the original inferred group boundaries during assignment. Matching V25’s group sizes gave 0.66389, 0.66204 and 0.66019 across three layouts, averaging **0.66204**. The models still saw the original context. V25 changes both the prompts and the context available to the readers. The replay estimates sensitivity to grouping. It cannot establish a regression or predict a leaderboard result.
 
-On resumption, reconcile V11 and V19 first. Verify V25’s output SHA-256 against the successful job log before measuring balanced accuracy. Compare weights **within** the same 1,080 passages. Record the result under [external reader results](#external-reader-results) and keep the submission table limited to official attempts. See [next steps](../plan.md#next-experiment).
+The measurement was 0.01988 below that projection. Compare weights **within** the same 1,080 passages. On resumption check V19 first. See [next steps](../plan.md#next-experiment).
 
 ## First three scoring runs
 
@@ -328,6 +328,25 @@ Version 22 ran the frozen readers on [60 screened Jessie prompts](more-sources.m
 The V19 reader blend lowered ungrouped log loss from 1.21575 to 1.16545 relative to six plus native. Its grouped accuracy gain was +0.01574 [0.00093, 0.03056] when resampling prompts. From 60 actual prompts the algorithm inferred 61 groups. It recovered 59 complete sets of 18 and split the last set into groups of 13 and five. The sparse replay breaks up inferred groups after computing contextual scores. It cannot measure the full effect of removing answers before inference.
 
 The extra e162 weight added one correct grouped answer. All three 95% accuracy intervals for that change contain zero. Transferring offsets fitted on official examples also showed no reliable gain. In reverse, offsets learned from this source reduced accuracy on official scores by 0.02445 on singletons. Keep the current calibration while testing unseen groups.
+
+## Sparse reader results
+
+V25 measured 1,080 responses across 120 [Jessie prompts](more-sources.md#fresh-openrouter-collection) with 52–66 examples per label. Each model contributes equally to balanced accuracy. The grouping code inferred 124 groups. It missed 17 true links and introduced 16 false ones. The table compares changes to the V19 reader blend on the **same** sample. Intervals resample whole prompts 5,000 times and recompute class denominators. Later likelihood checks, style corrections and specialists are absent.
+
+| Reader configuration | Before assignment | After assignment | Grouped change and 95% interval |
+|---|---:|---:|---|
+| V19 reader blend | 0.57941 | 0.64216 | Reference |
+| First six | 0.57383 | 0.64981 | +0.00764 [−0.01078, +0.02606] |
+| First six plus 30% native | 0.56881 | 0.64966 | +0.00750 [−0.00588, +0.02119] |
+| 10% more relative e162 weight, same cap | 0.57668 | 0.64389 | +0.00172 [0.00000, +0.00432] |
+| 40% native | 0.57654 | 0.64156 | −0.00060 [−0.00941, +0.00807] |
+| Both weight changes | 0.57832 | 0.64324 | +0.00108 [−0.00700, +0.00925] |
+| Half the additional reader weights | 0.58347 | 0.64586 | +0.00370 [−0.00659, +0.01406] |
+| Omit Handwriting and DeBERTa | 0.58482 | 0.64442 | +0.00226 [−0.00549, +0.01003] |
+
+The V19 blend got 695 answers right. Grouped log loss was 0.90946, compared with 0.95406 for the first six readers. Every accuracy interval includes zero. Keep the reader weights unchanged.
+
+Kimi K3 had the lowest grouped recall at 10/58. The readers assigned 18 Kimi responses to Fable and 11 to each GLM version. Gemini 3.7 and 3.8 exchanged 44 answers, followed by the GLM pair with 31. In the complete V22 groups, those pairs exchanged 35 and 18 respectively. These are reader errors on external data. The later Kimi and GLM checks can change them in the scoring notebook.
 
 ## Checking late corrections
 

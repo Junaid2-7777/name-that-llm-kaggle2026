@@ -15,29 +15,30 @@
   },
   "verified_team_results": {
     "best_public": {
-      "balanced_accuracy": 0.71,
-      "version": "NTL Extended model validation v7",
-      "observed_at_utc": "2026-12-18T16:46Z",
+      "balanced_accuracy": 0.721,
+      "version": "NTL Extended model validation v11",
+      "observed_at_utc": "2026-12-18T23:33Z",
       "evidence": "evidence/kaggle.md#team-submissions"
     },
     "final_private": null,
     "selected_versions": []
   },
   "last_check": {
-    "observed_at_utc": "2026-12-18T21:07Z",
+    "observed_at_utc": "2026-12-18T23:33Z",
     "attempts_on_utc_date": 5,
     "latest_submitted_version": 19,
-    "scoring_in_progress": [11, 19],
+    "scoring_in_progress": [19],
     "attempts": "evidence/kaggle.md#team-submissions",
     "validation": {
       "version": 25,
       "source": "external_validation",
       "submitted": false,
-      "status": "running",
+      "status": "succeeded",
       "prompt_groups": 120,
       "passages": 1080,
-      "balanced_accuracy": null,
-      "evidence": "evidence/kaggle.md#v25-handoff"
+      "before_assignment": 0.57941,
+      "balanced_accuracy": 0.6421615218300292,
+      "evidence": "evidence/kaggle.md#sparse-reader-results"
     }
   },
   "submission_limits": {
@@ -48,15 +49,15 @@
     "details": "evaluation.md#submissions-and-selection"
   },
   "next_task": {
-    "id": "reconcile-submissions-and-external-validation",
+    "id": "reconcile-v19-and-check-scoring-readiness",
     "status": "paused",
     "instructions": "plan.md#next-experiment",
     "inputs": [
       "evidence/kaggle.md#team-submissions",
-      "evidence/kaggle.md#v25-handoff",
+      "evidence/kaggle.md#sparse-reader-results",
       "evaluation.md#record-a-result"
     ],
-    "deliverable": "On resumption reconcile the pending scores, verify and evaluate V25 separately, then check quota before considering V24."
+    "deliverable": "On resumption verify V19 and quota. Assess runtime evidence before considering V24. Keep V11 available as a scored fallback."
   },
   "reference_inventory": {
     "status": "complete",

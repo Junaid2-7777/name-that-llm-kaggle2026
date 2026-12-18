@@ -2,7 +2,7 @@
 
 Predict which of 18 models wrote each passage. Kaggle averages the 18 per-model recalls. Our minimum is **0.752** and our goal is **0.950 on the final private leaderboard**.
 
-**Paused at [V25](evidence/kaggle.md#v25-handoff).** At the [December 18 check](evidence/kaggle.md#team-submissions), V7 led with **0.710**, 0.042 below the minimum. V19 was the latest submission. V25 tests readers on a separate collection and cannot receive a competition score. Use [state.json](state.json) for the latest verified status.
+**Best verified public score is [0.721 on V11](evidence/kaggle.md#team-submissions), 0.031 below the minimum.** V19 was still scoring at the December 18 check. Kaggle work is paused after [V25](evidence/kaggle.md#v25-handoff), which measured 0.64216 on a separate collection of incomplete groups. Use [state.json](state.json) for the latest verified status.
 
 To resume, follow the [next steps](plan.md#next-experiment). The [agent instructions](AGENTS.md) cover privacy, permissions and how to keep the record current.
 
