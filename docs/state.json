@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
   "competition": "name-that-llm",
-  "as_of": "2026-12-18",
-  "phase": "paused_at_v25",
+  "as_of": "2026-12-19",
+  "phase": "pair_likelihood_validation",
   "score_policy": {
     "metric": "balanced_accuracy",
     "labels": 18,
@@ -17,19 +17,26 @@
     "best_public": {
       "balanced_accuracy": 0.721,
       "version": "NTL Extended model validation v11",
-      "observed_at_utc": "2026-12-18T23:33Z",
+      "observed_at_utc": "2026-12-19T00:10Z",
       "evidence": "evidence/kaggle.md#team-submissions"
     },
     "final_private": null,
     "selected_versions": []
   },
   "last_check": {
-    "observed_at_utc": "2026-12-18T23:48Z",
-    "attempts_on_utc_date": 5,
+    "observed_at_utc": "2026-12-19T00:10Z",
+    "attempts_on_utc_date": 0,
     "latest_submitted_version": 19,
     "scoring_in_progress": [19],
     "attempts": "evidence/kaggle.md#team-submissions",
     "validation": {
+      "version": 26,
+      "source": "external_and_training_validation",
+      "submitted": false,
+      "status": "running",
+      "evidence": "evidence/kaggle.md#pair-likelihoods"
+    },
+    "previous_external_validation": {
       "version": 25,
       "source": "external_validation",
       "submitted": false,
@@ -49,15 +56,16 @@
     "details": "evaluation.md#submissions-and-selection"
   },
   "next_task": {
-    "id": "reconcile-v19-and-check-scoring-readiness",
-    "status": "paused",
+    "id": "evaluate-gemini-then-kimi-glm",
+    "status": "in_progress",
     "instructions": "plan.md#next-experiment",
     "inputs": [
       "evidence/kaggle.md#team-submissions",
+      "evidence/kaggle.md#pair-likelihoods",
       "evidence/kaggle.md#sparse-reader-results",
       "evaluation.md#record-a-result"
     ],
-    "deliverable": "On resumption verify V19 and quota. Assess runtime evidence before considering V24. Keep V11 available as a scored fallback."
+    "deliverable": "Verify V26 outputs, measure Gemini and Kimi changes on identical rows, and reconcile V19 before another scoring attempt. Keep V11 as a scored fallback."
   },
   "reference_inventory": {
     "status": "complete",

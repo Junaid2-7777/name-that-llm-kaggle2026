@@ -2,7 +2,7 @@
 
 Predict which of 18 models wrote each passage. Kaggle averages the 18 per-model recalls. Our minimum is **0.752** and our goal is **0.950 on the final private leaderboard**.
 
-**Best verified public score is [0.721 on V11](evidence/kaggle.md#team-submissions), 0.031 below the minimum.** V19 was still scoring at the December 18 check. Kaggle work is paused after [V25](evidence/kaggle.md#v25-handoff), which measured 0.64216 on a separate collection of incomplete groups. Use [state.json](state.json) for the latest verified status.
+**Best verified public score is [0.721 on V11](evidence/kaggle.md#team-submissions), 0.031 below the minimum.** V19 was still scoring at the December 19 check. [V26](evidence/kaggle.md#pair-likelihoods) is a private diagnostic for Gemini 3.7 versus 3.8 and Kimi versus GLM. Use [state.json](state.json) for the latest verified status.
 
 To resume, follow the [next steps](plan.md#next-experiment). The [agent instructions](AGENTS.md) cover privacy, permissions and how to keep the record current.
 
@@ -20,7 +20,7 @@ Read only the row relevant to the decision. Dates, data sources and evaluation m
 | Task | Read first | Follow up when needed |
 |---|---|---|
 | Resume work or hand it off | [State](state.json) · [Next steps](plan.md#next-experiment) | [Record a result](evaluation.md#record-a-result) |
-| Check a submission, rehearsal or diagnostic | [Team submissions](evidence/kaggle.md#team-submissions) · [V25 handoff](evidence/kaggle.md#v25-handoff) | [External reader results](evidence/kaggle.md#external-reader-results) |
+| Check a submission, rehearsal or diagnostic | [Team submissions](evidence/kaggle.md#team-submissions) · [Pair likelihoods](evidence/kaggle.md#pair-likelihoods) | [External reader results](evidence/kaggle.md#external-reader-results) · [V25 handoff](evidence/kaggle.md#v25-handoff) |
 | Decide whether a result qualifies | [Score decisions](evaluation.md#score-decisions) | [Validation protocol](evaluation.md#validation-protocol) |
 | Check official labels, rules or timing | [Competition guide](reference/competition.md) | [Official archive audit](reference/data-audit.md) |
 | Reconstruct the shared pipeline | [41 inputs, rights and workarounds](evidence/inputs.md) | [Exact .752 versions](reference/public-evidence.md#the-exact-0752-versions) |

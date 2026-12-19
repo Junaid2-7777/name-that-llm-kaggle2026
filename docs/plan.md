@@ -8,11 +8,8 @@ The [two original 0.752 notebooks](reference/public-evidence.md#the-exact-0752-v
 
 ## Next experiment
 
-**Kaggle runs are paused after [V25](evidence/kaggle.md#v25-handoff).** Resume only when requested. Work through these checks in order.
-
-1. Refresh [team submissions](https://www.kaggle.com/competitions/name-that-llm/submissions). Reconcile V19 with the [attempt table](evidence/kaggle.md#team-submissions) and update [state.json](state.json). Record failures separately. Confirm the actual daily quota and final selections. Preserve V11 as a scored fallback.
-2. Decide whether the [V24 rehearsal](evidence/kaggle.md#large-batch-rehearsal) warrants a scoring attempt. It tested recovery and timing safeguards. The three preview rows never exercised the Kimi queue. Check the completed submissions for timing issues and compare the available evidence before using quota.
-3. Test how the model chooses between Gemini 3.7 and 3.8 on close calls. In the [synthetic pilot](evidence/synthetic.md#what-the-new-data-can-address) the correct version already ranked second for about 90% of the weighted swaps in the local replay. Compare a new version check with the existing ATLAS comparison at equal cost. Also track GLM, Kimi and Fable separately using the [V25 error counts](evidence/kaggle.md#sparse-reader-results). Check the [tested ideas](winning/README.md#experiment-priorities) and [dataset register](data-sources.md) before fitting more data.
+1. Verify both numerical outputs from [V26](evidence/kaggle.md#pair-likelihoods) against the run log. Measure Gemini 3.7 versus 3.8 on complete and partial external prompts separately. Test the Kimi and GLM comparison on released passages using exact token costs. Retain the existing rule unless the change survives the prompt, seed, loss and singleton checks.
+2. Reconcile V19 with [team submissions](https://www.kaggle.com/competitions/name-that-llm/submissions) before using another attempt. Check quota and final selections again. Preserve V11 as the scored fallback. The [V24 rehearsal](evidence/kaggle.md#large-batch-rehearsal) is an option if timing or recovery failed. Its three preview rows did not exercise the Kimi queue.
 
 Private commands, manifests and artifacts live on the original workstation. The runbook is `docs/local/README.md`. The shared repository contains the documentation.
 

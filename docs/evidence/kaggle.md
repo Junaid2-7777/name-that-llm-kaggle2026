@@ -2,7 +2,7 @@
 
 ## Team submissions
 
-**Checked December 18, 2026 at 23:48 UTC** on [team submissions](https://www.kaggle.com/competitions/name-that-llm/submissions). V11 leads the four completed submissions at **0.721**, up 0.011 from V7 and 0.031 below the minimum. V19 was still running. All five attempts for December 18 were used. No manual final selection was shown. Check the live quota before any further attempt.
+**Checked December 19, 2026 at 00:10 UTC** on [team submissions](https://www.kaggle.com/competitions/name-that-llm/submissions). V11 leads the four completed submissions at **0.721**, up 0.011 from V7 and 0.031 below the minimum. V19 was still running. All five December 18 attempts were used. Kaggle showed five available after the UTC reset and no manual final selection. Check the live quota before any further attempt.
 
 All times below are UTC on December 18. A notebook version number identifies a saved run. The attempt column counts only notebooks submitted for competition scoring.
 
@@ -13,6 +13,23 @@ All times below are UTC on December 18. A notebook version number identifies a s
 | 3 | NTL Extended model validation v7 | Succeeded by 16:46 | 0.710 | 3 | None |
 | 4 | NTL Extended model validation v11 | Succeeded by 23:33 | 0.721 | 2 | None |
 | 5 | NTL Extended model validation v19 | Running | Pending | 1 | None |
+
+## Pair likelihoods
+
+On December 19 the [private V26 run](https://www.kaggle.com/code/junaidahamed7777/ntl-extended-model-validation?scriptVersionId=384784345) began on two T4s with internet off. It produces private numerical evidence and uses no scoring attempt.
+
+The first comparison used only scores already available on the workstation. A regularized adjustment combined disagreements between six readers, relative scores for the other labels, length and the available ATLAS or GLM evidence. Training folds excluded entire prompts. We kept the same pair shortlist and inference cost, preserved pair mass and left the other scores unchanged. The unchanged six-reader replay reproduced **0.789237** across 24 mixed layouts. It omits some live components and may inherit upstream training exposure. These are repeated development comparisons on 150 released prompts.
+
+| Combined adjustment | Eligible decisions | Fixed | Lost | Change in balanced accuracy | 95% prompt interval |
+|---|---:|---:|---:|---:|---:|
+| Gemini 3.7 vs 3.8 | 1,282 | 42 | 67 | −0.001429 | [−0.003364, +0.000550] |
+| Kimi vs either GLM | 150 | 2 | 3 | −0.000037 | [−0.000411, +0.000303] |
+| GLM vs GLM Flash | 15 | 0 | 0 | 0 | [0, 0] |
+| Kimi vs Fable | 118 | 0 | 4 | −0.000317 | [−0.000675, −0.000056] |
+
+The intervals resample whole prompts 5,000 times across three seeds and eight layouts per seed. The same passage can appear more than once. None earned a change to inference. The [synthetic pilot](synthetic.md#what-the-new-data-can-address) identified the Gemini confusion but did not supply the missing 3.7 comparison.
+
+V26 measures the actual token likelihoods. The Gemini comparison reuses [V22](#external-reader-results) and [V25](#sparse-reader-results) passages. Only reader scores route decisions. Extra true Gemini rows support a separate discrimination check. The Kimi pass prioritizes 334 potential contrasts on released training data. Its published layer-69 classifier may have seen training labels, so both sides omit that classifier. Test top-two changes first using the same 54,000-position allowance. Report smaller and larger budgets and third-place changes separately.
 
 ## V25 handoff
 
@@ -29,7 +46,7 @@ V25 uses 12 prompts at each width of 1, 2, 4, 6, 8, 10, 12, 14, 16 and 17 answer
 
 **Why the estimate was about 0.66.** We kept V22’s reader predictions fixed, split each of its 60 actual prompts into two subsets and respected the original inferred group boundaries during assignment. Matching V25’s group sizes gave 0.66389, 0.66204 and 0.66019 across three layouts, averaging **0.66204**. The models still saw the original context. V25 changes both the prompts and the context available to the readers. The replay estimates sensitivity to grouping. It cannot establish a regression or predict a leaderboard result.
 
-The measurement was 0.01988 below that projection. Compare weights **within** the same 1,080 passages. On resumption check V19 first. See [next steps](../plan.md#next-experiment).
+The measurement was 0.01988 below that projection. Compare weights **within** the same 1,080 passages. See [next steps](../plan.md#next-experiment).
 
 ## First three scoring runs
 
