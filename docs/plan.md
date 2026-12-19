@@ -8,9 +8,11 @@ The [two original 0.752 notebooks](reference/public-evidence.md#the-exact-0752-v
 
 ## Next experiment
 
-**The [private dataset](evidence/corpus.md) is ready. Training waits until the agent redesign.** The source register and both private archives are complete for this batch. Keep the [V26 measurements](evidence/kaggle.md#pair-likelihoods) separate. No fitting or new submissions in this phase.
+**Plan the redesign from first principles.** The [private dataset](evidence/corpus.md) is frozen. Use existing evidence and keep the [V26 measurements](evidence/kaggle.md#pair-likelihoods) separate. Stop after presenting the plan. Defer implementation, training, refits, new collection, API spending and Kaggle runs.
 
-Discuss the redesign before writing a handoff prompt. [Candidate coverage](evidence/kaggle.md#candidate-coverage) suggests two different problems. Gemini often ranks second, while Kimi can miss the shortlist entirely. Compare designs that address both, including ways to avoid counting repeated answers as independent evidence. The [comparison sets](evidence/corpus.md#matched-questions) contain 6,388 Gemini 3.7 versus 3.8 pairs and 1,702 questions shared by Kimi and both GLMs. Keep V11 as the scored fallback. Check quota and final selections on [team submissions](https://www.kaggle.com/competitions/name-that-llm/submissions) when scoring resumes.
+[Candidate coverage](evidence/kaggle.md#candidate-coverage) suggests two different problems. Gemini often ranks second, while Kimi can miss the shortlist entirely. Compare designs that address both, including ways to avoid counting repeated answers as independent evidence. The [comparison sets](evidence/corpus.md#matched-questions) contain 6,388 Gemini 3.7 versus 3.8 pairs and 1,702 questions shared by Kimi and both GLMs. Keep V11 as the scored fallback.
+
+Recommend one architecture and rank the experiments by likely impact, uncertainty and cost. Give separate arguments for clearing 0.752 and for whether [0.950 is plausible](evidence/gap-math.md#what-0950-requires). Define validation, rejection criteria and an offline runtime budget for each major change. Check quota and final selections on [team submissions](https://www.kaggle.com/competitions/name-that-llm/submissions) when scoring resumes.
 
 Private commands, manifests and artifacts live on the original workstation. The runbook is `docs/local/README.md`. The shared repository contains the documentation.
 

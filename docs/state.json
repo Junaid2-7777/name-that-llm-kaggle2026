@@ -2,7 +2,7 @@
   "schema_version": 2,
   "competition": "name-that-llm",
   "as_of": "2026-12-19",
-  "phase": "redesign_ideation_only",
+  "phase": "redesign_planning_only",
   "score_policy": {
     "metric": "balanced_accuracy",
     "labels": 18,
@@ -64,7 +64,7 @@
   },
   "next_task": {
     "id": "redesign-before-training",
-    "status": "brainstorming",
+    "status": "ready_to_plan",
     "instructions": "plan.md#next-experiment",
     "inputs": [
       "evidence/corpus.md#matched-questions",
@@ -73,9 +73,11 @@
       "evidence/kaggle.md#candidate-coverage",
       "evidence/kaggle.md#pair-likelihoods",
       "evidence/kaggle.md#sparse-reader-results",
+      "evidence/gap-math.md#what-0950-requires",
+      "evaluation.md#validation-protocol",
       "evaluation.md#record-a-result"
     ],
-    "deliverable": "Discuss alternative designs with the user before writing the new-chat prompt. Use existing evidence only. Keep prompt groups intact and V26 measurements separate. No training, generation or new submissions."
+    "deliverable": "Propose a first-principles redesign for the 18-way attribution system. Compare alternatives, recommend one and rank the experiments needed to exceed 0.752 and investigate 0.950. Present the plan and stop. No implementation, training, refitting, collection, API spending or Kaggle runs."
   },
   "reference_inventory": {
     "status": "complete",
