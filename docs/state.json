@@ -17,14 +17,14 @@
     "best_public": {
       "balanced_accuracy": 0.721,
       "version": "NTL Extended model validation v11",
-      "observed_at_utc": "2026-12-19T01:24Z",
+      "observed_at_utc": "2026-12-19T01:44Z",
       "evidence": "evidence/kaggle.md#team-submissions"
     },
     "final_private": null,
     "selected_versions": []
   },
   "last_check": {
-    "observed_at_utc": "2026-12-19T01:24Z",
+    "observed_at_utc": "2026-12-19T01:44Z",
     "attempts_on_utc_date": 0,
     "latest_submitted_version": 19,
     "scoring_in_progress": [19],
@@ -33,7 +33,13 @@
       "version": 26,
       "source": "external_and_training_validation",
       "submitted": false,
-      "status": "running",
+      "status": "succeeded",
+      "duration_s": 5578.8,
+      "measurements_verified": true,
+      "gemini_external_passages": 473,
+      "kimi_measured_passages": 504,
+      "kimi_priority_covered": 334,
+      "refit": false,
       "evidence": "evidence/kaggle.md#pair-likelihoods"
     },
     "previous_external_validation": {

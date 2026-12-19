@@ -2,7 +2,7 @@
 
 ## Team submissions
 
-**Checked December 19, 2026 at 01:24 UTC** on [team submissions](https://www.kaggle.com/competitions/name-that-llm/submissions). V11 leads the four completed submissions at **0.721**, up 0.011 from V7 and 0.031 below the minimum. V19 was still running. All five December 18 attempts were used. Kaggle showed five available after the UTC reset and no manual final selection. Check the live quota before any further attempt.
+**Checked December 19, 2026 at 01:44 UTC** on [team submissions](https://www.kaggle.com/competitions/name-that-llm/submissions). V11 leads the four completed submissions at **0.721**, up 0.011 from V7 and 0.031 below the minimum. V19 was still running. All five December 18 attempts were used. Kaggle showed five available after the UTC reset and no manual final selection. Check the live quota before any further attempt.
 
 All times below are UTC on December 18. A notebook version number identifies a saved run. The attempt column counts only notebooks submitted for competition scoring.
 
@@ -16,7 +16,11 @@ All times below are UTC on December 18. A notebook version number identifies a s
 
 ## Pair likelihoods
 
-On December 19 the [private V26 run](https://www.kaggle.com/code/junaidahamed7777/ntl-extended-model-validation?scriptVersionId=384784345) began on two T4s with internet off. It produces private numerical evidence and uses no scoring attempt.
+On December 19 the [private V26 run](https://www.kaggle.com/code/junaidahamed7777/ntl-extended-model-validation?scriptVersionId=384784345) completed all three stages in 5,578.8 seconds on two T4s with internet off. Both numerical files matched the SHA-256 digests in the log. We verified positions, lengths, shapes, finite values and the Gemini token means. The run used no scoring attempt. The measurements remain separate from the [private text corpus](corpus.md). Refitting and further comparisons wait for the redesign.
+
+The Gemini stage measured both versions on 473 external passages from [V22](#external-reader-results) and [V25](#sparse-reader-results). Only reader scores route decisions. Extra true Gemini rows support a separate discrimination check. GLM supplied 512 references on released training data. The Kimi pass covered 504 of those rows, including all 334 priority contrasts, within 67,486 token positions. Both sides omitted the published layer-69 classifier because it may have seen the training labels. These counts measure coverage. They give no accuracy estimate.
+
+### Earlier local comparisons
 
 The first comparison used only scores already available on the workstation. A regularized adjustment combined disagreements between six readers, relative scores for the other labels, length and the available ATLAS or GLM evidence. Training folds excluded entire prompts. We kept the same pair shortlist and inference cost, preserved pair mass and left the other scores unchanged. The unchanged six-reader replay reproduced **0.789237** across 24 mixed layouts. It omits some live components and may inherit upstream training exposure. These are repeated development comparisons on 150 released prompts.
 
@@ -30,8 +34,6 @@ The first comparison used only scores already available on the workstation. A re
 The intervals resample whole prompts 5,000 times across three seeds and eight layouts per seed. The same passage can appear more than once. None earned a change to inference. The [synthetic pilot](synthetic.md#what-the-new-data-can-address) identified the Gemini confusion but did not supply the missing 3.7 comparison.
 
 Before the dataset-only phase, a second local comparison added two reference versions to the Gemini likelihood calculation. On mixed layouts it fixed 13 decisions and lost six. The gain was +0.000447 [−0.000097, +0.001035], log loss rose 0.000244 and groups of four lost 0.000460. Four reference scores for Kimi against GLM lost 0.000263. The GLM siblings showed no change. The position budget used character-based length estimates. Keep the deployed rule.
-
-V26 measures token likelihoods. The Gemini comparison reuses [V22](#external-reader-results) and [V25](#sparse-reader-results) passages. Only reader scores route decisions. Extra true Gemini rows support a separate discrimination check. The Kimi pass prioritizes 334 potential contrasts on released training data. Its published layer-69 classifier may have seen training labels, so both sides omit that classifier. Keep the measurements outside the new text dataset. Refitting waits for the redesign.
 
 ## V25 handoff
 
