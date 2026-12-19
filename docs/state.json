@@ -2,7 +2,7 @@
   "schema_version": 2,
   "competition": "name-that-llm",
   "as_of": "2026-12-19",
-  "phase": "pair_likelihood_validation",
+  "phase": "dataset_preparation",
   "score_policy": {
     "metric": "balanced_accuracy",
     "labels": 18,
@@ -56,16 +56,17 @@
     "details": "evaluation.md#submissions-and-selection"
   },
   "next_task": {
-    "id": "evaluate-gemini-then-kimi-glm",
+    "id": "prepare-private-attribution-corpus",
     "status": "in_progress",
     "instructions": "plan.md#next-experiment",
     "inputs": [
+      "data-sources.md#direct-sources",
       "evidence/kaggle.md#team-submissions",
       "evidence/kaggle.md#pair-likelihoods",
       "evidence/kaggle.md#sparse-reader-results",
       "evaluation.md#record-a-result"
     ],
-    "deliverable": "Verify V26 outputs, measure Gemini and Kimi changes on identical rows, and reconcile V19 before another scoring attempt. Keep V11 as a scored fallback."
+    "deliverable": "Package screened sources and exact API responses, verify disjoint prompt families and publish only aggregate documentation to Git. Defer model training until after the redesign."
   },
   "reference_inventory": {
     "status": "complete",
@@ -136,7 +137,8 @@
     "tracked_scope": "docs/",
     "paid_api_budget_usd": 0,
     "implementation": true,
-    "training": true,
+    "training": false,
+    "training_deferred_until": "agent_redesign",
     "execution_scope": "private_local_and_free_kaggle",
     "kaggle_upload": "necessary_private_inputs_only",
     "free_kaggle_gpu": true,
@@ -151,12 +153,22 @@
     "original_questions_with_eligible_answers": 164,
     "training_rows": 181,
     "held_out_rows": 57,
-    "decision": "stop_collection_no_reliable_gain",
+    "decision": "pilot_closed_no_reliable_gain",
     "style_mixed_change_vs_unmodified_readers": 0.00006221789643974138,
     "style_mixed_change_interval_95": [-0.0007479412791290081, 0.0009194055016121962],
     "scoring_model_changed": false,
     "submitted": false,
     "evidence": "evidence/synthetic.md"
+  },
+  "private_dataset": {
+    "run_id": "attribution-corpus-v1",
+    "status": "collecting",
+    "fresh_question_plan": 512,
+    "fresh_models": ["gemini-3.6-flash", "gemini-3.8-flash", "glm-5.3-flash"],
+    "shares_original_limits_with": "synthetic-flash-01",
+    "trained_on_this_build": false,
+    "published": false,
+    "evidence": "data-sources.md#direct-sources"
   },
   "routes": {
     "agent_instructions": "AGENTS.md",

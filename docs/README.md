@@ -4,7 +4,7 @@ Predict which of 18 models wrote each passage. Kaggle averages the 18 per-model 
 
 **Best verified public score is [0.721 on V11](evidence/kaggle.md#team-submissions), 0.031 below the minimum.** V19 was still scoring at the December 19 check. [V26](evidence/kaggle.md#pair-likelihoods) is a private diagnostic for Gemini 3.7 versus 3.8 and Kimi versus GLM. Use [state.json](state.json) for the latest verified status.
 
-To resume, follow the [next steps](plan.md#next-experiment). The [agent instructions](AGENTS.md) cover privacy, permissions and how to keep the record current.
+**Current work is [private dataset preparation](plan.md#next-experiment).** Training waits for the agent redesign. The [agent instructions](AGENTS.md) cover privacy, permissions and how to keep the record current.
 
 | Operating fact | Where to check |
 |---|---|

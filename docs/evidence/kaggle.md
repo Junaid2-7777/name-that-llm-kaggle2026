@@ -29,7 +29,9 @@ The first comparison used only scores already available on the workstation. A re
 
 The intervals resample whole prompts 5,000 times across three seeds and eight layouts per seed. The same passage can appear more than once. None earned a change to inference. The [synthetic pilot](synthetic.md#what-the-new-data-can-address) identified the Gemini confusion but did not supply the missing 3.7 comparison.
 
-V26 measures the actual token likelihoods. The Gemini comparison reuses [V22](#external-reader-results) and [V25](#sparse-reader-results) passages. Only reader scores route decisions. Extra true Gemini rows support a separate discrimination check. The Kimi pass prioritizes 334 potential contrasts on released training data. Its published layer-69 classifier may have seen training labels, so both sides omit that classifier. Test top-two changes first using the same 54,000-position allowance. Report smaller and larger budgets and third-place changes separately.
+Before the dataset-only phase, a second local comparison added two reference versions to the Gemini likelihood calculation. On mixed layouts it fixed 13 decisions and lost six. The gain was +0.000447 [−0.000097, +0.001035], log loss rose 0.000244 and groups of four lost 0.000460. Four reference scores for Kimi against GLM lost 0.000263. The GLM siblings showed no change. The position budget used character-based length estimates. Keep the deployed rule.
+
+V26 measures token likelihoods. The Gemini comparison reuses [V22](#external-reader-results) and [V25](#sparse-reader-results) passages. Only reader scores route decisions. Extra true Gemini rows support a separate discrimination check. The Kimi pass prioritizes 334 potential contrasts on released training data. Its published layer-69 classifier may have seen training labels, so both sides omit that classifier. Keep the measurements outside the new text dataset. Refitting waits for the redesign.
 
 ## V25 handoff
 

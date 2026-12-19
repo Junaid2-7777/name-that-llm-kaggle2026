@@ -1,6 +1,6 @@
 # Dataset register
 
-Updated December 18, 2026 UTC. [Pending access](#access-requests) · [Collection queue](#collection-queue) · [Direct sources](#direct-sources) · [Bulk downloads](#bulk-downloads) · [Open Pool contributors](#open-pool-contributors) · [Model inputs](#model-inputs)
+Updated December 19, 2026 UTC. [Pending access](#access-requests) · [Collection queue](#collection-queue) · [Direct sources](#direct-sources) · [Bulk downloads](#bulk-downloads) · [Open Pool contributors](#open-pool-contributors) · [Model inputs](#model-inputs)
 
 **Fine-tuning our [fallback encoder](evidence/gpu-validation.md#encoder-training) used 43,561 screened Open Pool responses from nine original datasets and 2,699 competition responses.** The [answer text](evidence/more-sources.md#measuring-training-volume) totals 33.84 MB. The [six bulk collections](#bulk-downloads) total 3.85 GB on disk, including duplicates and metadata. Only selected subsets entered [separate experiments](evidence/more-sources.md#transfer-tests-on-the-additional-collections). See the [scoring record](evidence/kaggle.md#team-submissions) for deployed versions.
 
@@ -35,6 +35,7 @@ A fit means a private training experiment. Evaluation uses frozen models. An aud
 | [Kaggle competition](https://www.kaggle.com/competitions/name-that-llm/data) | [Competition rules](reference/competition.md) | Official training and validation, 150 prompt groups. Preview rows only for output checks. |
 | [Private Flash pilot](evidence/synthetic.md), Google AI Studio, December 18 | [Gemini terms](https://aistudio.google.com/docs/terms) | 40 screened 3.6 Flash and 48 screened 3.8 Flash answers. Fitted 34 and 36 respectively. No new 3.7 labels. |
 | [Private Flash pilot](evidence/synthetic.md), Adaption, December 18 | [Adaption terms](https://adaptionlabs.ai/terms-of-service) | 150 screened GLM 5.3 Flash answers. Fitted 111. Eight other models probed once each and excluded. Shared original questions with the Google collection. |
+| Private collection, December 19 | [Gemini terms](https://aistudio.google.com/docs/terms) and [Adaption terms](https://adaptionlabs.ai/terms-of-service) | 512 original questions planned across 128 families. Collecting exact returned IDs for Gemini 3.6, Gemini 3.8 and GLM 5.3 Flash. Dataset only. |
 | [crtproduction/name-that-llm-open-pool](https://www.kaggle.com/datasets/crtproduction/name-that-llm-open-pool/versions/25) | BY-SA | 482,593 responses. [Screen and training](evidence/open-pool.md). Kaggle dataset version 25 carries internal release v23. See [contributors](#open-pool-contributors). |
 | [alisheryusufov/name-that-llm-13k-api-responses-with-provenance](https://www.kaggle.com/datasets/alisheryusufov/name-that-llm-13k-api-responses-with-provenance/versions/1) | BY and WordNet | 13,141 rows. [CPU fits](evidence/cpu-01.md) and matched diagnostics. |
 | [kaanefekeles/ntl-claude-api-generations](https://www.kaggle.com/datasets/kaanefekeles/ntl-claude-api-generations/versions/1) | CC0 | 24,153 Claude generations. [Panel checks](evidence/panels.md) and specialist tests. |

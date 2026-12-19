@@ -8,8 +8,9 @@ The [two original 0.752 notebooks](reference/public-evidence.md#the-exact-0752-v
 
 ## Next experiment
 
-1. Verify both numerical outputs from [V26](evidence/kaggle.md#pair-likelihoods) against the run log. Measure Gemini 3.7 versus 3.8 on complete and partial external prompts separately. Test the Kimi and GLM comparison on released passages using exact token costs. Retain the existing rule unless the change survives the prompt, seed, loss and singleton checks.
-2. Reconcile V19 with [team submissions](https://www.kaggle.com/competitions/name-that-llm/submissions) before using another attempt. Check quota and final selections again. Preserve V11 as the scored fallback. The [V24 rehearsal](evidence/kaggle.md#large-batch-rehearsal) is an option if timing or recovery failed. Its three preview rows did not exercise the Kimi queue.
+**Prepare the dataset first. Training waits until the agent redesign.** Keep the [source register](data-sources.md) current. Verify the private Parquet files, model identifiers, provenance and split boundaries. Preserve [V26 measurements](evidence/kaggle.md#pair-likelihoods) separately. No further fitting or submission in this phase.
+
+After redesign, evaluate Gemini 3.7 versus 3.8 and Kimi versus both GLMs on fixed prompt groups. Reconcile V19 with [team submissions](https://www.kaggle.com/competitions/name-that-llm/submissions) before another attempt. Verify team quota and final selections again. Keep V11 as a scored fallback.
 
 Private commands, manifests and artifacts live on the original workstation. The runbook is `docs/local/README.md`. The shared repository contains the documentation.
 
@@ -52,7 +53,7 @@ Apply the [validation protocol](evaluation.md#validation-protocol) and [run reco
 
 ## API keys and compute
 
-**Default spend is $0.** For the [private synthetic pilot](evidence/synthetic.md), the owner authorized separate ceilings of $10 for Gemini and $300 for Adaption. Collection stopped after the pilot failed to show a reliable gain. There were no purchases of credits or billing changes. Keep all competition records and reconstructed prompts off external generation services. Use independently written questions.
+**Default spend is $0.** The [private synthetic pilot](evidence/synthetic.md) and December 19 dataset collection share the original $10 Gemini and $300 Adaption ceilings. The second batch is authorized only within the remainder. Its maximum reservations including the pilot are $9.501 and 1.500 Adaption credits, rounded up. Provider credits have no independently verified dollar conversion here. No purchases or billing changes. Send only original questions to generation services.
 
 **Gemini API setup.** The owner reports four individually paid projects and prefers switching between authorized projects if limited. Each project received its own fixed question set. The pilot paused limited requests and kept each question on its assigned project. All four returned 3.6 and 3.8 Flash answers. The [3.7 routing warning](evidence/gemini.md#verify-the-actual-endpoint) rules out using a requested alias as evidence for that label.
 
