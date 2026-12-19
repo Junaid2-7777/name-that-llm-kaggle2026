@@ -2,7 +2,7 @@
   "schema_version": 2,
   "competition": "name-that-llm",
   "as_of": "2026-12-19",
-  "phase": "dataset_preparation",
+  "phase": "dataset_ready_awaiting_redesign",
   "score_policy": {
     "metric": "balanced_accuracy",
     "labels": 18,
@@ -17,14 +17,14 @@
     "best_public": {
       "balanced_accuracy": 0.721,
       "version": "NTL Extended model validation v11",
-      "observed_at_utc": "2026-12-19T00:10Z",
+      "observed_at_utc": "2026-12-19T01:24Z",
       "evidence": "evidence/kaggle.md#team-submissions"
     },
     "final_private": null,
     "selected_versions": []
   },
   "last_check": {
-    "observed_at_utc": "2026-12-19T00:10Z",
+    "observed_at_utc": "2026-12-19T01:24Z",
     "attempts_on_utc_date": 0,
     "latest_submitted_version": 19,
     "scoring_in_progress": [19],
@@ -56,17 +56,18 @@
     "details": "evaluation.md#submissions-and-selection"
   },
   "next_task": {
-    "id": "prepare-private-attribution-corpus",
-    "status": "in_progress",
+    "id": "redesign-before-training",
+    "status": "deferred",
     "instructions": "plan.md#next-experiment",
     "inputs": [
+      "evidence/corpus.md#matched-questions",
       "data-sources.md#direct-sources",
       "evidence/kaggle.md#team-submissions",
       "evidence/kaggle.md#pair-likelihoods",
       "evidence/kaggle.md#sparse-reader-results",
       "evaluation.md#record-a-result"
     ],
-    "deliverable": "Package screened sources and exact API responses, verify disjoint prompt families and publish only aggregate documentation to Git. Defer model training until after the redesign."
+    "deliverable": "Define the redesigned attribution approach and its comparison protocol before training. Preserve the held-out groups and keep V26 measurements separate. No training, generation or new submissions in this phase."
   },
   "reference_inventory": {
     "status": "complete",
@@ -143,6 +144,7 @@
     "kaggle_upload": "necessary_private_inputs_only",
     "free_kaggle_gpu": true,
     "submission": true,
+    "new_submissions_deferred_until": "agent_redesign",
     "authorized_attempts_per_day": 5
   },
   "synthetic_pilot": {
@@ -162,13 +164,27 @@
   },
   "private_dataset": {
     "run_id": "attribution-corpus-v1",
-    "status": "collecting",
+    "status": "verified_private",
+    "built_utc": "2026-12-19T01:26:51Z",
+    "collection_closed_utc": "2026-12-19T01:22:51Z",
+    "manifest_sha256": "174177e1f039b27d6c69e21d4d2cb51001979d1aeb2638fec885ff1831faa50c",
+    "local_archives": ["outputs/attribution-corpus-v1.zip", "outputs/flash-answers-v1.zip"],
+    "rows": 79959,
+    "train": 61528,
+    "validation": 18431,
+    "labels": 18,
+    "questions": 19562,
+    "families": 18094,
+    "answer_utf8_bytes": 58226017,
+    "api_rows_including_pilot": 746,
     "fresh_question_plan": 512,
-    "fresh_models": ["gemini-3.6-flash", "gemini-3.8-flash", "glm-5.3-flash"],
+    "fresh_attempts": 551,
+    "fresh_rows": 508,
+    "fresh_rows_by_model": {"gemini-3.6-flash": 15, "gemini-3.8-flash": 15, "glm-5.3-flash": 478},
     "shares_original_limits_with": "synthetic-flash-01",
     "trained_on_this_build": false,
     "published": false,
-    "evidence": "data-sources.md#direct-sources"
+    "evidence": "evidence/corpus.md"
   },
   "routes": {
     "agent_instructions": "AGENTS.md",

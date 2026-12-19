@@ -4,7 +4,7 @@ Predict which of 18 models wrote each passage. Kaggle averages the 18 per-model 
 
 **Best verified public score is [0.721 on V11](evidence/kaggle.md#team-submissions), 0.031 below the minimum.** V19 was still scoring at the December 19 check. [V26](evidence/kaggle.md#pair-likelihoods) is a private diagnostic for Gemini 3.7 versus 3.8 and Kimi versus GLM. Use [state.json](state.json) for the latest verified status.
 
-**Current work is [private dataset preparation](plan.md#next-experiment).** Training waits for the agent redesign. The [agent instructions](AGENTS.md) cover privacy, permissions and how to keep the record current.
+**The [private dataset](evidence/corpus.md) is ready.** It contains 79,959 answers across all 18 labels, including 508 new API answers. Training and new submissions wait for the [agent redesign](plan.md#next-experiment). The [agent instructions](AGENTS.md) cover privacy and permissions.
 
 | Operating fact | Where to check |
 |---|---|
@@ -26,6 +26,7 @@ Read only the row relevant to the decision. Dates, data sources and evaluation m
 | Reconstruct the shared pipeline | [41 inputs, rights and workarounds](evidence/inputs.md) | [Exact .752 versions](reference/public-evidence.md#the-exact-0752-versions) |
 | Revisit the fallback encoder and first four readers | [Training and reader validation](evidence/gpu-validation.md) | [Assignment risks](winning/joint-inference.md) |
 | Track data and pending requests | [Dataset register](data-sources.md) | [Transfer tests](evidence/more-sources.md) |
+| Locate the private corpus and check matched questions | [Dataset and screening](evidence/corpus.md) | [API coverage and costs](evidence/corpus.md#api-collection) |
 | Decide whether to generate more answers | [Synthetic pilot](evidence/synthetic.md) | [Errors on sparse groups](evidence/kaggle.md#sparse-reader-results) |
 | Resume Open Pool training | [Screening and transfer](evidence/open-pool.md) | [Source history](reference/public-evidence.md#how-uneven-is-the-pool) |
 | Resume local training | [Encoder results and limitations](evidence/encoder.md) | [CPU control and transfer pilots](evidence/cpu-01.md) · [Compute](plan.md#api-keys-and-compute) |

@@ -2,7 +2,7 @@
 
 ## Team submissions
 
-**Checked December 19, 2026 at 00:10 UTC** on [team submissions](https://www.kaggle.com/competitions/name-that-llm/submissions). V11 leads the four completed submissions at **0.721**, up 0.011 from V7 and 0.031 below the minimum. V19 was still running. All five December 18 attempts were used. Kaggle showed five available after the UTC reset and no manual final selection. Check the live quota before any further attempt.
+**Checked December 19, 2026 at 01:24 UTC** on [team submissions](https://www.kaggle.com/competitions/name-that-llm/submissions). V11 leads the four completed submissions at **0.721**, up 0.011 from V7 and 0.031 below the minimum. V19 was still running. All five December 18 attempts were used. Kaggle showed five available after the UTC reset and no manual final selection. Check the live quota before any further attempt.
 
 All times below are UTC on December 18. A notebook version number identifies a saved run. The attempt column counts only notebooks submitted for competition scoring.
 

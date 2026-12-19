@@ -1,6 +1,8 @@
 # Do new API answers improve attribution?
 
-**December 18, 2026 UTC.** Keep the current scoring model and stop this collection. StyleDistance with synthetic data gained just 0.00006 over the unchanged readers in the local mixed replay. The 95% interval spanned a loss and a gain. The [verified public score](kaggle.md#team-submissions) is separate from every comparison below. None of this pilot's data entered a Kaggle submission.
+**December 18, 2026 UTC.** This pilot closed with the scoring model unchanged. StyleDistance with synthetic data gained just 0.00006 over the unchanged readers in the local mixed replay. The 95% interval spanned a loss and a gain. The [verified public score](kaggle.md#team-submissions) is separate from every comparison below. None of this pilot's data entered a Kaggle submission.
+
+The [December 19 dataset](corpus.md) retains these 238 pilot answers alongside 508 additional accepted answers. That build has no training results. See the [combined cost record](corpus.md#api-collection) for both batches.
 
 ## What the new data can address
 
