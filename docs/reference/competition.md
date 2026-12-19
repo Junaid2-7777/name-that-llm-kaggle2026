@@ -4,6 +4,8 @@ Checked on **18 December 2026**. Kaggle hosts this Featured Code Competition. Go
 
 ## Dates to plan around
 
+Rechecked the [written timeline and code requirements](https://www.kaggle.com/competitions/name-that-llm/overview/timeline) on December 19 at 07:11 UTC. The January deadlines below, nine-hour CPU and GPU notebook limits and disabled internet requirement were unchanged.
+
 | Event | UTC | India Standard Time |
 |---|---|---|
 | Launch | 14 Oct 2026, 13:15 | 14 Oct 2026, 18:45 |

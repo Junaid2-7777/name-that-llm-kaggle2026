@@ -10,7 +10,7 @@ The [two original 0.752 notebooks](reference/public-evidence.md#the-exact-0752-v
 
 **The [private dataset](evidence/corpus.md) is ready. Training waits until the agent redesign.** The source register and both private archives are complete for this batch. Keep the [V26 measurements](evidence/kaggle.md#pair-likelihoods) separate. No fitting or new submissions in this phase.
 
-For the redesign, choose how to handle repeat answers within a common question and how to isolate source effects. The [comparison sets](evidence/corpus.md#matched-questions) contain 6,388 Gemini 3.7 versus 3.8 pairs and 1,702 questions shared by Kimi and both GLMs. After redesign, compare changes on fixed groups and recheck V19, quota and final selections on [team submissions](https://www.kaggle.com/competitions/name-that-llm/submissions). Keep V11 as a scored fallback.
+Discuss the redesign before writing a handoff prompt. [Candidate coverage](evidence/kaggle.md#candidate-coverage) suggests two different problems. Gemini often ranks second, while Kimi can miss the shortlist entirely. Compare designs that address both, including ways to avoid counting repeated answers as independent evidence. The [comparison sets](evidence/corpus.md#matched-questions) contain 6,388 Gemini 3.7 versus 3.8 pairs and 1,702 questions shared by Kimi and both GLMs. Keep V11 as the scored fallback. Check quota and final selections on [team submissions](https://www.kaggle.com/competitions/name-that-llm/submissions) when scoring resumes.
 
 Private commands, manifests and artifacts live on the original workstation. The runbook is `docs/local/README.md`. The shared repository contains the documentation.
 
@@ -30,7 +30,7 @@ These are internal planning windows in UTC. The [competition guide](reference/co
 
 | Internal dates | Work | Decision |
 |---|---|---|
-| Dec 18–20 | Reconcile the five December 18 attempts and the separate validation jobs. | Preserve the strongest verified notebook and record which parts of hidden inference remain unknown. |
+| Dec 18–20 | All five December 18 results are recorded. Discuss the redesign using the completed diagnostic runs. | Preserve V11 and distinguish measured errors from unobserved hidden inference. |
 | Dec 21–24 | Compare V22 and V25 failure patterns, then test one change with identical prompts and scoring conditions. | Keep timing improvements separate from model changes. Measure both under representative load. |
 | Dec 25–29 | Aim to verify the provisional minimum. Test broad versus selective changes on the same held-out examples. | Use successful official scores for the minimum. Check complementarity and short-answer recall before expanding a method. |
 | Dec 30–Jan 3 | Compare wider candidate lists and token-level version checks at equal cost. | Keep improvements that survive shifts in source, prompt size and author mix. |

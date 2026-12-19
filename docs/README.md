@@ -2,7 +2,7 @@
 
 Predict which of 18 models wrote each passage. Kaggle averages the 18 per-model recalls. Our minimum is **0.752** and our goal is **0.950 on the final private leaderboard**.
 
-**Best verified public score is [0.721 on V11](evidence/kaggle.md#team-submissions), 0.031 below the minimum.** V19 was still scoring at the December 19 check. [V26](evidence/kaggle.md#pair-likelihoods) completed its private measurements for Gemini 3.7 versus 3.8 and Kimi versus GLM. It has no competition score. Use [state.json](state.json) for the latest verified status.
+**Best verified public score is [0.721 on V11](evidence/kaggle.md#team-submissions), 0.031 below the minimum.** V19 scored 0.719. [V26](evidence/kaggle.md#pair-likelihoods) completed its private measurements for Gemini 3.7 versus 3.8 and Kimi versus GLM. It has no competition score. Use [state.json](state.json) for the latest verified status.
 
 **The [private dataset](evidence/corpus.md) is ready.** It contains 79,959 answers across all 18 labels, including 508 new API answers. Training and new submissions wait for the [agent redesign](plan.md#next-experiment). The [agent instructions](AGENTS.md) cover privacy and permissions.
 

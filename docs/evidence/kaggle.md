@@ -2,9 +2,9 @@
 
 ## Team submissions
 
-**Checked December 19, 2026 at 01:44 UTC** on [team submissions](https://www.kaggle.com/competitions/name-that-llm/submissions). V11 leads the four completed submissions at **0.721**, up 0.011 from V7 and 0.031 below the minimum. V19 was still running. All five December 18 attempts were used. Kaggle showed five available after the UTC reset and no manual final selection. Check the live quota before any further attempt.
+**Checked December 19, 2026 at 07:11 UTC** on [team submissions](https://www.kaggle.com/competitions/name-that-llm/submissions). All five December 18 submissions succeeded. V11 leads at **0.721**, up 0.011 from V7 and 0.031 below the minimum. V19 scored **0.719**, down 0.002 from V11. Several stages changed together and their hidden execution remains unknown. The difference cannot identify which stages helped. No new submission appeared on December 19 and no final version was manually selected. Check live quota before any further attempt.
 
-All times below are UTC on December 18. A notebook version number identifies a saved run. The attempt column counts only notebooks submitted for competition scoring.
+Times are UTC on December 18 unless marked otherwise. They record when success was observed. A notebook version number identifies a saved run. The attempt column counts only notebooks submitted for competition scoring.
 
 | Attempt | Private notebook and version | Status | Public balanced accuracy | Quota before | Manual selection |
 |---|---|---|---:|---:|---|
@@ -12,7 +12,7 @@ All times below are UTC on December 18. A notebook version number identifies a s
 | 2 | NTL Extended model validation v4 | Succeeded by 15:45 | 0.679 | 4 | None |
 | 3 | NTL Extended model validation v7 | Succeeded by 16:46 | 0.710 | 3 | None |
 | 4 | NTL Extended model validation v11 | Succeeded by 23:33 | 0.721 | 2 | None |
-| 5 | NTL Extended model validation v19 | Running | Pending | 1 | None |
+| 5 | NTL Extended model validation v19 | Succeeded by Dec 19, 07:11 | 0.719 | 1 | None |
 
 ## Pair likelihoods
 
@@ -41,7 +41,7 @@ The [private V25 run](https://www.kaggle.com/code/junaidahamed7777/ntl-extended-
 
 | Version | Role | How to interpret it |
 |---|---|---|
-| [V19](#combined-rehearsal) | Latest scoring attempt | Full inference pipeline. Only the team submissions page can confirm its public score. |
+| [V19](#combined-rehearsal) | Latest scoring attempt | [0.719 public](#team-submissions). Actual coverage of optional stages remains unknown. |
 | [V22](#external-reader-results) | External reader comparison | 0.57037 before assignment and 0.72870 after grouping on 60 complete prompts. These scores exclude the late specialists. |
 | [V24](#large-batch-rehearsal) | Unsubmitted scoring candidate | Passed a three-row preview with recovery and timing changes. Hidden runtime remains unknown. |
 | V25 | External reader comparison | Same V19 reader blend as V22. We kept 1–17 answers per prompt **before inference** on 120 different prompts. [Measured 0.64216 after assignment](#sparse-reader-results). |
@@ -368,6 +368,19 @@ V25 measured 1,080 responses across 120 [Jessie prompts](more-sources.md#fresh-o
 The V19 blend got 695 answers right. Grouped log loss was 0.90946, compared with 0.95406 for the first six readers. Every accuracy interval includes zero. Keep the reader weights unchanged.
 
 Kimi K3 had the lowest grouped recall at 10/58. The readers assigned 18 Kimi responses to Fable and 11 to each GLM version. Gemini 3.7 and 3.8 exchanged 44 answers, followed by the GLM pair with 31. In the complete V22 groups, those pairs exchanged 35 and 18 respectively. These are reader errors on external data. The later Kimi and GLM checks can change them in the scoring notebook.
+
+## Candidate coverage
+
+On December 19 we counted the true label’s rank in the archived grouped reader scores. Coverage is the mean across the 18 labels of the fraction present in the first *k* choices. It bounds what perfect selection within that list could achieve on the given sample. These runs omit the late specialists. They cannot tell us the leaderboard ceiling.
+
+| External sample | Top 1 | Top 2 | Top 3 | Top 4 | Top 5 |
+|---|---:|---:|---:|---:|---:|
+| V22 complete groups | 0.72870 | 0.89907 | 0.95556 | 0.98148 | 0.99352 |
+| V25 incomplete groups | 0.64216 | 0.82456 | 0.91389 | 0.96248 | 0.97895 |
+
+When Gemini 3.7 and 3.8 swapped, the true label was second in 31 of 35 V22 cases and 36 of 44 V25 cases. For Kimi, the true label appeared in the top three for 49 of 60 V22 passages and only 29 of 58 V25 passages. Top five covered 58 and 51 respectively.
+
+One idea is to check Kimi whenever Fable or either GLM leads and Kimi is outside the top three. On V25 that would add 124 checks, restoring Kimi to consideration on 22 of the 29 misses. The original winner was correct on 55 of those 124 passages. On V22 the same rule would add 81 checks, recover eight candidates and expose 42 correct decisions. These are retrospective counts. No rule was fitted or deployed. Compare any such proposal against a wider shortlist at equal runtime and measure both corrections and losses.
 
 ## Checking late corrections
 

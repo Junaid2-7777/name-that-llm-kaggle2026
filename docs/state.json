@@ -2,7 +2,7 @@
   "schema_version": 2,
   "competition": "name-that-llm",
   "as_of": "2026-12-19",
-  "phase": "dataset_ready_awaiting_redesign",
+  "phase": "redesign_ideation_only",
   "score_policy": {
     "metric": "balanced_accuracy",
     "labels": 18,
@@ -17,17 +17,18 @@
     "best_public": {
       "balanced_accuracy": 0.721,
       "version": "NTL Extended model validation v11",
-      "observed_at_utc": "2026-12-19T01:44Z",
+      "observed_at_utc": "2026-12-19T07:11Z",
       "evidence": "evidence/kaggle.md#team-submissions"
     },
     "final_private": null,
     "selected_versions": []
   },
   "last_check": {
-    "observed_at_utc": "2026-12-19T01:44Z",
+    "observed_at_utc": "2026-12-19T07:11Z",
     "attempts_on_utc_date": 0,
     "latest_submitted_version": 19,
-    "scoring_in_progress": [19],
+    "latest_public_score": 0.719,
+    "scoring_in_progress": [],
     "attempts": "evidence/kaggle.md#team-submissions",
     "validation": {
       "version": 26,
@@ -63,17 +64,18 @@
   },
   "next_task": {
     "id": "redesign-before-training",
-    "status": "deferred",
+    "status": "brainstorming",
     "instructions": "plan.md#next-experiment",
     "inputs": [
       "evidence/corpus.md#matched-questions",
       "data-sources.md#direct-sources",
       "evidence/kaggle.md#team-submissions",
+      "evidence/kaggle.md#candidate-coverage",
       "evidence/kaggle.md#pair-likelihoods",
       "evidence/kaggle.md#sparse-reader-results",
       "evaluation.md#record-a-result"
     ],
-    "deliverable": "Define the redesigned attribution approach and its comparison protocol before training. Preserve the held-out groups and keep V26 measurements separate. No training, generation or new submissions in this phase."
+    "deliverable": "Discuss alternative designs with the user before writing the new-chat prompt. Use existing evidence only. Keep prompt groups intact and V26 measurements separate. No training, generation or new submissions."
   },
   "reference_inventory": {
     "status": "complete",

@@ -1,5 +1,7 @@
 # What the public standings actually tell us
 
+**December 19, 2026 at 07:11 UTC.** The [live public leaderboard](https://www.kaggle.com/competitions/name-that-llm/leaderboard) showed the team at rank 3,654 with five entries and a best of 0.721. First was 0.844 and tenth was 0.818. This was a live check of the displayed rows. The detailed distribution below comes from the earlier export.
+
 **In the December 18 export, 67 teams displayed 0.752 at ranks 115–181.** In the [official leaderboard CSV](https://www.kaggle.com/competitions/name-that-llm/leaderboard), 114 teams exceeded that minimum, 48 reached 0.780, 22 reached 0.800 and 10 reached 0.818. The gap from our minimum to tenth was 6.6 percentage points.
 
 The [later notebook and leaderboard check](../reference/public-evidence.md) found shared notebooks at 0.754. First and tenth held at 0.842 and 0.818. Rank 11 moved from 0.814 to 0.815. All tables below use the original export.
